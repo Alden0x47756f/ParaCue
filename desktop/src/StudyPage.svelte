@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr, observation } from './i18n.svelte'
   import { onMount, tick, untrack } from 'svelte'
   import {
     AudioLines,
@@ -69,9 +70,9 @@
     following && !data && high <= low
       ? ''
       : !(start >= low && end <= high && end > start)
-        ? '请选择这个连续段内已分析的范围。'
+        ? tr('请选择这个连续段内已分析的范围。')
         : end - start > 600000
-          ? '一次最多查看 10 分钟，请缩短选段。'
+          ? tr('一次最多查看 10 分钟，请缩短选段。')
           : '',
   )
   let changed = $derived(
@@ -173,22 +174,22 @@
       await navigator.clipboard.writeText(observationText(data))
       copied = true
     } catch {
-      error = '无法写入剪贴板，请检查系统权限。'
+      error = tr('无法写入剪贴板，请检查系统权限。')
     }
   }
 </script>
 
-<section class="trace" aria-label="动作与变化">
+<section class="trace" aria-label={tr("动作与变化")}>
   <header>
-    <strong>动作与变化</strong>
+    <strong>{tr("动作与变化")}</strong>
     {#if data}
-      <nav class="filters" aria-label="观察类别">
+      <nav class="filters" aria-label={tr("观察类别")}>
         <button
           aria-pressed={!channel}
           onclick={() => {
             channel = ''
             selected = undefined
-          }}>全部 {data.marks.length}</button
+          }}>{tr("全部")} {data.marks.length}</button
         >
         {#each channels as key}
           {#if data.counts[key]}<button
@@ -196,7 +197,7 @@
               onclick={() => {
                 channel = key
                 selected = undefined
-              }}>{channelNames[key]} {data.counts[key]}</button
+              }}>{tr(channelNames[key])} {data.counts[key]}</button
             >{/if}
         {/each}
       </nav>
@@ -208,7 +209,7 @@
         aria-pressed={following}
         onclick={() => (following ? freeze() : s.inspect(undefined, true))}
       >
-        {following ? '停止跟随' : '跟随分析'}
+        {following ? tr('停止跟随') : tr('跟随分析')}
       </button>
     {/if}
     {#if data}<small class="span time" title={timeSpan(data.from_ms, data.to_ms)}
@@ -217,61 +218,61 @@
   </header>
   <div class="marks" bind:this={list}>
     {#if pending}
-      <p class="empty"><LoaderCircle size={17} class="spin" /> 正在读取</p>
+      <p class="empty"><LoaderCircle size={17} class="spin" /> {tr("正在读取")}</p>
     {:else if marks.length}
       {#each marks as m}
         <button
           class="mark"
           class:selected={selected === m}
           onclick={() => pick(m)}
-          title={timeSpan(m.from_ms, m.to_ms) + '　' + m.tip}
+          title={timeSpan(m.from_ms, m.to_ms) + tr('　') + tr(m.tip)}
         >
           <span class="time">{formatTime(m.at_ms)}</span>
           {#if m.channel === 'face'}<ScanFace size={15} color="var(--visual)" />
           {:else if m.channel === 'body'}<Hand size={15} color="var(--control,var(--visual))" />
           {:else}<AudioLines size={15} color="var(--audio)" />{/if}
-          <b>{cueName(m.kind)}{m.brief ? ' 短时' : m.continued ? ' 延续' : ''}</b>
+          <b>{cueName(m.kind)}{m.brief ? tr(' 短时') : m.continued ? tr(' 延续') : ''}</b>
           <small>{durationLabel(m)}</small>
-          <span class="tip ellipsis">{m === selected ? timeSpan(m.from_ms, m.to_ms) : m.tip}</span>
+          <span class="tip ellipsis">{m === selected ? timeSpan(m.from_ms, m.to_ms) : tr(m.tip)}</span>
           <ChevronRight size={14} />
         </button>
-        {#if m === selected}<p class="selected-tip">{m.tip}</p>{/if}
+        {#if m === selected}<p class="selected-tip">{tr(m.tip)}</p>{/if}
       {/each}
     {:else}
       <p class="empty">
         {data?.flags.includes('multiple') && !data.face
-          ? '在本地观察中选择要查看的人脸。'
+          ? tr('在本地观察中选择要查看的人脸。')
           : data
-            ? '选段内没有记录到动作或明显的语气变化。'
-            : '请选择已分析的片段。'}
+            ? tr('选段内没有记录到动作或明显的语气变化。')
+            : tr('请选择已分析的片段。')}
       </p>
     {/if}
   </div>
 </section>
 
-<section class="study-pane" aria-label="测谎模式">
+<section class="study-pane" aria-label={tr("测谎模式")}>
   <header>
-    <nav class="methods" aria-label="复核方式">
-      <button class:active={tab === 'local'} onclick={() => (tab = 'local')}>本地观察</button>
+    <nav class="methods" aria-label={tr("复核方式")}>
+      <button class:active={tab === 'local'} onclick={() => (tab = 'local')}>{tr("本地观察")}</button>
       <button
         class:active={tab === 'model'}
         onclick={() => {
           opened = true
           tab = 'model'
-        }}>大模型复核</button
+        }}>{tr("大模型复核")}</button
       >
     </nav>
     <span class="spacer"></span>
     {#if tab === 'local'}
       {#if context.episode}
         <button class="text-button" onclick={() => (process = !process)}>
-          {process ? '选段观察' : '反应过程'}
+          {process ? tr('选段观察') : tr('反应过程')}
         </button>
       {/if}
       <button
         class="text-button follow"
         onclick={() => s.inspect(undefined, true)}
-        title="以当前播放位置重新选段"><Crosshair size={15} />按播放位置</button
+        title={tr("以当前播放位置重新选段")}><Crosshair size={15} />{tr("按播放位置")}</button
       >
     {/if}
   </header>
@@ -290,20 +291,20 @@
   {:else if tab === 'local'}
     <div class="content">
       <div class="range">
-        {#if item.segment_id}<small>片段 {segment + 1}</small>{/if}
+        {#if item.segment_id}<small>{tr("片段")} {segment + 1}</small>{/if}
         <input
           class="time"
-          aria-label="观察起点"
+          aria-label={tr("观察起点")}
           oninput={freeze}
           bind:value={begin}
           onkeydown={(e) => {
             if (e.key === 'Enter') void refresh()
           }}
         />
-        <span>至</span>
+        <span>{tr("至")}</span>
         <input
           class="time"
-          aria-label="观察终点"
+          aria-label={tr("观察终点")}
           oninput={freeze}
           bind:value={finish}
           onkeydown={(e) => {
@@ -316,17 +317,17 @@
           onclick={() => {
             freeze()
             void refresh()
-          }}>{changed ? '应用' : '刷新'}</button
+          }}>{changed ? tr('应用') : tr('刷新')}</button
         >
       </div>
-      {#if invalid || error}<div class="risk" role="alert">{invalid || error}</div>
-      {:else if changed}<p class="muted">应用后更新选段。</p>{/if}
+      {#if invalid || error}<div class="risk" role="alert">{tr(invalid || error)}</div>
+      {:else if changed}<p class="muted">{tr("应用后更新选段。")}</p>{/if}
       {#if known.length || data?.face}
         <div class="row">
           <label
-            >观察对象
+            >{tr("观察对象")}
             <select
-              aria-label="本地观察人脸"
+              aria-label={tr("本地观察人脸")}
               value={face}
               disabled={pending || !!invalid}
               onchange={(e) => {
@@ -335,22 +336,22 @@
                 void refresh()
               }}
             >
-              <option value="">自动{!face && data?.face ? ' ' + data.face.toUpperCase() : ''}</option>
-              {#each known as f}<option value={f}>人脸 {f.toUpperCase()}</option>{/each}
+              <option value="">{tr("自动")}{!face && data?.face ? ' ' + data.face.toUpperCase() : ''}</option>
+              {#each known as f}<option value={f}>{tr("人脸")} {f.toUpperCase()}</option>{/each}
             </select>
           </label>
-          {#if data?.flags.includes('absent')}<small>选段内没有这张脸</small>
-          {:else if data?.flags.includes('gap')}<small>画面有中断</small>{/if}
+          {#if data?.flags.includes('absent')}<small>{tr("选段内没有这张脸")}</small>
+          {:else if data?.flags.includes('gap')}<small>{tr("画面有中断")}</small>{/if}
         </div>
       {/if}
       {#if data && !pending && !changed}
         <article>
           <div class="row">
-            <h2>{data.title}</h2>
+            <h2>{observation(data.title)}</h2>
             <span class="spacer"></span>
             {#if highlight}<button
                 class="text-button time"
-                title="定位到这次变化"
+                title={tr("定位到这次变化")}
                 onclick={() => {
                   if (highlight) {
                     channel = ''
@@ -359,40 +360,40 @@
                 }}>{formatTime(highlight.at_ms)} ↗</button
               >{/if}
           </div>
-          <p>{data.meaning}</p>
+          <p>{observation(data.meaning)}</p>
         </article>
         <div>
           <div class="row">
-            <strong>前后对照</strong><span class="spacer"></span>
-            {#if data.phases.some((p) => p.pitch_hz)}<small>音高取自全音轨</small>{/if}
+            <strong>{tr("前后对照")}</strong><span class="spacer"></span>
+            {#if data.phases.some((p) => p.pitch_hz)}<small>{tr("音高取自全音轨")}</small>{/if}
           </div>
           {#each data.phases as p, i}
             <button
               class="phase"
               class:focus={i === 1}
               disabled={p.to_ms <= p.from_ms}
-              title={timeSpan(p.from_ms, p.to_ms) + ' ' + p.n + ' 帧'}
+              title={timeSpan(p.from_ms, p.to_ms) + ' ' + p.n + tr(' 帧')}
               onclick={() => jump(p.from_ms)}
             >
-              <span>{periodNames[i]}</span><span>{topPair(p.scores)}</span><span
+              <span>{tr(periodNames[i])}</span><span>{topPair(p.scores)}</span><span
                 >{p.pitch_hz ? p.pitch_hz + ' Hz' : '—'}</span
               >
             </button>
           {/each}
         </div>
         {#if data.personal}<PersonalChange data={data.personal} />{/if}
-        {#if data.face && !item.request.modules.includes('body.action')}<small>本次未启用肢体动作。</small
+        {#if data.face && !item.request.modules.includes('body.action')}<small>{tr("本次未启用肢体动作。")}</small
           >{/if}
         <div class="row bottom">
           <button class="text-button" onclick={() => s.leaveInspection()}
-            ><ChevronLeft size={14} />返回情绪分析</button
+            ><ChevronLeft size={14} />{tr("返回情绪分析")}</button
           >
           <span class="spacer"></span>
           <button class="secondary compact" onclick={copy}
-            >{#if copied}<Check size={14} />已复制{:else}<Copy size={14} />复制观察{/if}</button
+            >{#if copied}<Check size={14} />{tr("已复制")}{:else}<Copy size={14} />{tr("复制观察")}{/if}</button
           >
         </div>
-      {:else if pending}<p class="empty"><LoaderCircle size={16} class="spin" /> 正在读取</p>{/if}
+      {:else if pending}<p class="empty"><LoaderCircle size={16} class="spin" /> {tr("正在读取")}</p>{/if}
     </div>
   {/if}
   {#if opened}
@@ -591,6 +592,9 @@
     gap: 5px;
     font-size: 13px;
     font-variant-numeric: tabular-nums;
+  }
+  :global(html[lang='en']) .phase {
+    grid-template-columns: 72px minmax(0, 1fr) 60px;
   }
   .phase span:last-child {
     text-align: right;

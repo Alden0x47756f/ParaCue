@@ -26,7 +26,7 @@ from .storage.chunks import pack
 
 MAX = 32 * 1024 * 1024
 PROTOCOL = 1
-PIPE_PREFIX = "\\\\.\\pipe\\EmotionScope."
+PIPE_PREFIX = "\\\\.\\pipe\\ParaCue."
 INFO = DATA / "engine.json"
 CREDENTIALS = DATA / "control.json"
 
@@ -132,7 +132,7 @@ def ensure():
             info = get_info()
             identity = request("hello", info=info)
             if (
-                identity["app"] == "EmotionScope"
+                identity["app"] == "ParaCue"
                 and identity["v"] == 1
                 and identity["pid"] == info["pid"]
             ):
@@ -248,7 +248,7 @@ class Server:
                 self.last_call = time.monotonic()
                 method = payload["method"]
                 if method == "hello":
-                    result = dict(v=1, pid=os.getpid(), app="EmotionScope")
+                    result = dict(v=1, pid=os.getpid(), app="ParaCue")
                 else:
                     result = self.dispatcher.call(method, payload.get("params", {}), admin)
                 answer = (

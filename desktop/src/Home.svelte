@@ -1,4 +1,5 @@
  <script lang="ts">
+  import { tr } from './i18n.svelte'
   import {
     Scan,
     Camera,
@@ -51,19 +52,19 @@
   <section class="recent">
     <div class="section-head">
       {#if history}
-        <h1>会话记录</h1>
-        <button class="primary" onclick={() => s.choose()}><FilePlus2 size={16} />导入文件</button>
+        <h1>{tr("会话记录")}</h1>
+        <button class="primary" onclick={() => s.choose()}><FilePlus2 size={16} />{tr("导入文件")}</button>
       {:else}
-        <h2>最近会话</h2>
+        <h2>{tr("最近会话")}</h2>
         {#if s.jobs.length}<button class="text-button" onclick={() => s.navigate('history')}
-            >查看全部 <ArrowRight size={15} /></button
+            >{tr("查看全部")} <ArrowRight size={15} /></button
           >{/if}
       {/if}
     </div>
     {#if history}
       <div class="filters">
         <div class="tabs">
-          {#each [['all', '全部'], ['active', '进行中'], ['video', '视频'], ['audio', '声音'], ['image', '图片']] as [val, title]}
+          {#each [['all', tr('全部')], ['active', tr('进行中')], ['video', tr('视频')], ['audio', tr('声音')], ['image', tr('图片')]] as [val, title]}
             <button class:active={filter === val} onclick={() => (filter = val)}>{title}</button>
           {/each}
         </div>
@@ -71,8 +72,8 @@
           ><Search size={16} /><input
             type="search"
             bind:value={search}
-            placeholder="搜索会话名称"
-            aria-label="搜索会话"
+            placeholder={tr("搜索会话名称")}
+            aria-label={tr("搜索会话")}
           /></label
         >
       </div>
@@ -107,13 +108,13 @@
                       size={14}
                     />{/if}
                   {job.interrupted
-                    ? '等待恢复'
+                    ? tr('等待恢复')
                     : job.repairing
-                      ? '补转写中'
+                      ? tr('补转写中')
                       : !active && modelBusy(job)
                         ? job.model_run?.state === 'checking'
-                          ? '整体核对中'
-                          : '分段分析中'
+                          ? tr('整体核对中')
+                          : tr('分段分析中')
                         : zh(job.status)}
                   {#if active && job.duration_ms > 0 && job.request.mode === 'batch'}
                     {percent(completion(job))}
@@ -125,23 +126,23 @@
                 {#if active}
                   <button
                     class="icon"
-                    aria-label={job.status === 'paused' ? '恢复任务' : '暂停任务'}
-                    title={job.status === 'paused' ? '恢复' : '暂停'}
+                    aria-label={job.status === 'paused' ? tr('恢复任务') : tr('暂停任务')}
+                    title={job.status === 'paused' ? tr('恢复') : tr('暂停')}
                     onclick={() => s.control(job.status === 'paused' ? 'resume' : 'pause', {}, job)}
                   >
                     {#if job.status === 'paused'}<Play size={15} />{:else}<Pause size={15} />{/if}
                   </button>
                   <button
                     class="icon"
-                    aria-label="取消任务"
-                    title="取消任务"
+                    aria-label={tr("取消任务")}
+                    title={tr("取消任务")}
                     onclick={() => s.control('cancel', {}, job)}><Square size={15} /></button
                   >
                 {:else}
                   <button
                     class="icon trash"
-                    title="删除会话"
-                    aria-label="删除会话"
+                    title={tr("删除会话")}
+                    aria-label={tr("删除会话")}
                     onclick={() => remove(job)}><Trash2 size={16} /></button
                   >
                 {/if}
@@ -151,14 +152,14 @@
         </div>
       {:else if !history && !capacity}{:else if s.settings}
         <div class="empty-list">
-          {#if s.jobs.length}<Search size={24} />没有匹配的会话
-          {:else}<Clock3 size={23} strokeWidth={1.6} />暂无会话记录{/if}
+          {#if s.jobs.length}<Search size={24} />{tr("没有匹配的会话")}
+          {:else}<Clock3 size={23} strokeWidth={1.6} />{tr("暂无会话记录")}{/if}
         </div>
       {:else if !s.error}
-        <div class="empty-list"><LoaderCircle class="spin" size={19} />正在打开本机引擎</div>
+        <div class="empty-list"><LoaderCircle class="spin" size={19} />{tr("正在打开本机引擎")}</div>
       {/if}
       {#if history && s.hasMore}
-        <button class="secondary compact more" onclick={() => s.loadMore()}>加载更多会话</button>
+        <button class="secondary compact more" onclick={() => s.loadMore()}>{tr("加载更多会话")}</button>
       {/if}
     </div>
   </section>

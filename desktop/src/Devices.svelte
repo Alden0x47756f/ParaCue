@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { deviceLabels, type Settings, type Request, type DeviceMap, type Backend } from './api'
 
   type Policy = Pick<Settings, 'backend' | 'devices' | 'speech_backend'>
@@ -16,17 +17,17 @@
     video?: boolean
   } = $props()
   type Key = keyof DeviceMap | 'sensevoice'
-  const fields: [Key, string][] = [
-    ['decoder', '视频解码'],
-    ['yunet', 'YuNet 检测'],
-    ['pyfeat', 'Py-Feat 表情'],
-    ['mediapipe', 'MediaPipe 关键点'],
-    ['sface', 'SFace 分组'],
-    ['silero', 'Silero 语音活动'],
-    ['sensevoice', 'SenseVoice 识别'],
-    ['pyannote', 'pyannote 分段'],
-    ['campplus', 'CAM++ 声纹'],
-  ]
+  const fields: [Key, string][] = $derived([
+    ['decoder', tr('视频解码')],
+    ['yunet', tr('YuNet 检测')],
+    ['pyfeat', tr('Py-Feat 表情')],
+    ['mediapipe', tr('MediaPipe 关键点')],
+    ['sface', tr('SFace 分组')],
+    ['silero', tr('Silero 语音活动')],
+    ['sensevoice', tr('SenseVoice 识别')],
+    ['pyannote', tr('pyannote 分段')],
+    ['campplus', tr('CAM++ 声纹')],
+  ])
   function used(key: Key) {
     if (key === 'decoder') return visual && video
     if (key === 'mediapipe') return visual && config.vision !== 'pyfeat'
@@ -42,13 +43,13 @@
 
 <div class="devices">
   <label class="policy"
-    >推理设备
+    >{tr("推理设备")}
     <select
-      aria-label="推理设备"
+      aria-label={tr("推理设备")}
       value={config.backend}
       onchange={(e) => set({ backend: e.currentTarget.value as Backend })}
     >
-      {#each Object.entries(deviceLabels) as [id, title]}<option value={id}>{title}</option>{/each}
+      {#each Object.entries(deviceLabels) as [id, title]}<option value={id}>{tr(title)}</option>{/each}
     </select>
   </label>
   {#if config.backend === 'mixed'}
@@ -72,8 +73,7 @@
   {/if}
   {#if config.backend !== 'cpu'}
     <small
-      >{visual && config.vision !== 'pyfeat' ? 'Windows 版 MediaPipe 使用 CPU。' : ''}GPU
-      不可用时自动回退，实际设备见分析详情。</small
+      >{visual && config.vision !== 'pyfeat' ? tr('Windows 版 MediaPipe 使用 CPU。') : ''}{tr("GPU 不可用时自动回退，实际设备见分析详情。")}</small
     >
   {/if}
 </div>

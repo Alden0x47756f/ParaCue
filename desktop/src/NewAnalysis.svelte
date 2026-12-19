@@ -1,15 +1,16 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { Scan, Camera, Mic, Link2, ArrowUpRight, ArrowRight, Upload } from '@lucide/svelte'
   import { studio as s } from './studio.svelte'
   import { appearance } from './theme.svelte'
   import SourceArt from './SourceArt.svelte'
   import Film from './Film.svelte'
-  const sources = [
-    { icon: Scan, key: 'roi', title: '屏幕选区' },
-    { icon: Camera, key: 'camera', title: '摄像头' },
-    { icon: Mic, key: 'mic', title: '录制声音' },
-    { icon: Link2, key: 'url', title: '网页视频' },
-  ]
+  const sources = $derived([
+    { icon: Scan, key: 'roi', title: tr('屏幕选区') },
+    { icon: Camera, key: 'camera', title: tr('摄像头') },
+    { icon: Mic, key: 'mic', title: tr('录制声音') },
+    { icon: Link2, key: 'url', title: tr('网页视频') },
+  ])
   let { dragging = false }: { dragging?: boolean } = $props()
   let skin = $derived(appearance.theme)
 </script>
@@ -22,15 +23,15 @@
 
 {#snippet tip()}
   <span class="tip">
-    <span aria-hidden={dragging}>拖入视频、音频或图片</span>
-    <span class="release" aria-hidden={!dragging}>松开即可导入</span>
+    <span aria-hidden={dragging}>{tr("拖入视频、音频或图片")}</span>
+    <span class="release" aria-hidden={!dragging}>{tr("松开即可导入")}</span>
   </span>
 {/snippet}
 
 <section class="welcome {skin}" class:dragging>
   {#if skin !== 'pine'}
     <header>
-      <h1>新建分析</h1>
+      <h1>{tr("新建分析")}</h1>
       {#if skin === 'coral'}<p>{@render tip()}</p>{/if}
     </header>
   {/if}
@@ -38,14 +39,14 @@
     <div class="feature">
       {@render dropBorder()}
       <Film />
-      <h1>新建分析</h1>
+      <h1>{tr("新建分析")}</h1>
       <p>{@render tip()}</p>
       <button class="primary" onclick={() => s.choose()} disabled={!s.settings || !!s.busy}
-        ><Upload size={16} />导入文件</button
+        ><Upload size={16} />{tr("导入文件")}</button
       >
     </div>
   {:else if skin === 'studio'}
-    <button class="drop" aria-label="导入文件" onclick={() => s.choose()} disabled={!s.settings || !!s.busy}>
+    <button class="drop" aria-label={tr("导入文件")} onclick={() => s.choose()} disabled={!s.settings || !!s.busy}>
       {@render dropBorder()}
       <svg class="paper" aria-hidden="true" viewBox="0 0 138 78" fill="none">
         <defs>
@@ -70,14 +71,14 @@
         <path d="M39 60Q62 60 75 50Q89 41 99 42V62Q99 67 94 67H44Q39 67 39 62Z" fill="#446cbc" />
         <path d="M64 38Q64 36 66 37L79 45Q80 46 79 47L66 55Q64 56 64 54Z" fill="white" />
       </svg>
-      <span class="import"><Upload size={17} />导入文件</span>
+      <span class="import"><Upload size={17} />{tr("导入文件")}</span>
       <span class="hint">{@render tip()}</span>
     </button>
   {:else}
     <button class="source file" onclick={() => s.choose()} disabled={!s.settings || !!s.busy}>
       {@render dropBorder()}
       <span class="art"><SourceArt kind="file" /></span>
-      <span class="name">导入文件</span>
+      <span class="name">{tr("导入文件")}</span>
       <ArrowUpRight class="go" size={18} />
     </button>
   {/if}

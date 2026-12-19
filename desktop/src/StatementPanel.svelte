@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount, onDestroy, untrack } from 'svelte'
   import { studio as s } from './studio.svelte'
   import { CloudEditor, cancelCloud } from './cloud.svelte'
@@ -52,9 +53,9 @@
     right = $derived(parseTime(finish))
   let validation = $derived(
     !(left >= low && right <= high && right > left)
-      ? '请选取同一连续段内已分析的时段。'
+      ? tr('请选取同一连续段内已分析的时段。')
       : right - left > 600000
-        ? '一次最多复核 10 分钟。'
+        ? tr('一次最多复核 10 分钟。')
         : '',
   )
   let editor = new CloudEditor()
@@ -88,7 +89,7 @@
     saving = true
     error = ''
     try {
-      if (!editor.dirty && !editor.active) throw Error('请填写模型名称和接口地址。')
+      if (!editor.dirty && !editor.active) throw Error(tr('请填写模型名称和接口地址。'))
       await editor.save()
       await editor.load()
       editing = false
@@ -104,7 +105,7 @@
   {#if editing}
     <div class="panel-scroll">
       <CloudForm {editor} />
-      {#if error}<div class="risk" role="alert">{error}</div>{/if}
+      {#if error}<div class="risk" role="alert">{tr(error)}</div>{/if}
     </div>
     <footer>
       <button
@@ -113,10 +114,10 @@
         onclick={() => {
           editor.choose(editor.active?.slot ?? editor.active?.protocol ?? 'openai')
           editing = false
-        }}>返回复核</button
+        }}>{tr("返回复核")}</button
       >
       <button class="primary" disabled={!!editor.ticket || saving || editor.invalid} onclick={save}
-        >{saving ? '保存中' : '保存模型'}</button
+        >{saving ? tr('保存中') : tr('保存模型')}</button
       >
     </footer>
   {:else}

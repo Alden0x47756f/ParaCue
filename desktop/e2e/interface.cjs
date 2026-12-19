@@ -5,7 +5,7 @@ const fs=require('node:fs')
 const net=require('node:net')
 const assert=require('node:assert/strict')
 const cp=require('node:child_process')
-const exe=path.join(path.dirname(process.env.EMOTIONSCOPE_QA_EXE||path.join(root,'desktop/src-tauri/target/release/EmotionScope.exe')),'emotionscope-cli.exe')
+const exe=path.join(path.dirname(process.env.EMOTIONSCOPE_QA_EXE||path.join(root,'desktop/src-tauri/target/release/ParaCue.exe')),'paracue-cli.exe')
 function cli(...args){
  const r=cp.spawnSync(exe,args,{encoding:'utf8',windowsHide:true,cwd:scratch,timeout:25000,maxBuffer:10*1024**2})
  if(r.error)throw r.error

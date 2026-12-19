@@ -1,3 +1,4 @@
+import { tr } from './i18n.svelte'
 import { rpc, problem } from './api'
 import { confirm } from './prompts.svelte'
 
@@ -158,8 +159,8 @@ export class CloudEditor {
 
   async remove() {
     const ok = await confirm(
-      this.invalid ? '清除本机保存的全部模型配置？' : '清除所选配置的地址、模型和密钥？',
-      { title: '清除模型配置', okLabel: '清除', cancelLabel: '取消' },
+      this.invalid ? tr('清除本机保存的全部模型配置？') : tr('清除所选配置的地址、模型和密钥？'),
+      { title: tr('清除模型配置'), okLabel: tr('清除'), cancelLabel: tr('取消') },
     )
     if (!ok) return
     try {
@@ -183,7 +184,7 @@ export class CloudEditor {
         profile: { ...this.draft, key: this.key, clear_key: this.clearKey },
       })
       this.success = true
-      this.message = '连接正常'
+      this.message = tr('连接正常')
     } catch (e) {
       if (problem(e).code !== 'CANCELLED') this.message = problem(e).message
     } finally {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { changeLabel, timeSpan, type Personal } from './reaction'
   let { data }: { data: Personal } = $props()
   const entries = $derived(Object.entries(data.center).filter(([key]) => data.current[key] != null))
@@ -6,11 +7,11 @@
 
 {#if entries.length}
   <details class="personal">
-    <summary>个人参照　{data.changes.length ? changeLabel(data.changes[0]) : '未见明显偏移'}</summary>
+    <summary>{tr("个人参照")}　{data.changes.length ? changeLabel(data.changes[0]) : tr('未见明显偏移')}</summary>
     <p>
       {data.from_ms != null && data.to_ms != null
         ? timeSpan(data.from_ms, data.to_ms) + ' '
-        : ''}同一轨迹此前 {data.n} 个有效秒的中位数 → 选段均值
+        : ''}{tr("同一轨迹此前")} {data.n} {tr("个有效秒的中位数 → 选段均值")}
     </p>
     <div>
       {#each entries as [key, from]}
@@ -21,7 +22,7 @@
     </div>
   </details>
 {:else}
-  <p class="hint">个人参照还缺少连续读数，需在同一轨迹上积累至少 5 个有效秒。</p>
+  <p class="hint">{tr("个人参照还缺少连续读数，需在同一轨迹上积累至少 5 个有效秒。")}</p>
 {/if}
 
 <style>

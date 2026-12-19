@@ -1,3 +1,4 @@
+import { tr } from './i18n.svelte'
 import { percent, zh, type Signal } from './api'
 import { covers, type Span } from './coverage'
 import type { rankScores } from './expressionChart'
@@ -24,7 +25,7 @@ export function expressionHeadline(rows: ReturnType<typeof rankScores>) {
   return {
     text: a + ' / ' + b,
     paired: true,
-    tip: scoreText(rows, 2) + ' ' + (close ? '分数接近' : '首选分数低'),
+    tip: scoreText(rows, 2) + ' ' + (close ? tr('分数接近') : tr('首选分数低')),
   }
 }
 
@@ -35,7 +36,7 @@ export function expressionReadout(rows: ReturnType<typeof rankScores>, smile?: n
   if (!heading) return
   return {
     ...heading,
-    primary: smile != null ? '有笑容' : heading.paired ? '暂难区分' : heading.text,
+    primary: smile != null ? tr('有笑容') : heading.paired ? tr('暂难区分') : heading.text,
     score: smile != null ? percent(smile) : heading.paired ? undefined : rows[0].percent + '%',
     secondary: smile != null || heading.paired ? scoreText(rows, heading.paired ? 2 : 1) : undefined,
   }

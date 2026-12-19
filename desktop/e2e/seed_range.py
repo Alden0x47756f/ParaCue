@@ -9,7 +9,7 @@ from emotionscope.service import SessionService, Settings
 
 root = Path(__file__).resolve().parents[2]
 qa = root / ".dev/workbench-1217/qa"
-if (qa / "data").resolve() != qa / "data" or not (qa / "EmotionScope.exe").is_file():
+if (qa / "data").resolve() != qa / "data" or not (qa / "ParaCue.exe").is_file():
     raise SystemExit("Set up the isolated QA root first.")
 svc = SessionService(
     (qa / "data").resolve(), settings=Settings(backend="cpu"), start_worker=False

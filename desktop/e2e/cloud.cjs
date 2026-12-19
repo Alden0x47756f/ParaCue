@@ -5,7 +5,7 @@ const path = require('node:path')
 const http = require('node:http')
 
 async function test() {
-  assert.equal(process.env.EMOTIONSCOPE_QA_EXE, path.join(scratch, 'work-qa016', 'EmotionScope.exe'))
+  assert.equal(process.env.EMOTIONSCOPE_QA_EXE, path.join(scratch, 'work-qa016', 'ParaCue.exe'))
   const { page, rpc, shot, importFile, quit, errors } = await openApp()
   const button = (name) => page.getByRole('button', { name, exact: true })
   const field = (name) => page.getByLabel(name, { exact: true })

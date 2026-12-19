@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import RollingNumber from './RollingNumber.svelte'
   import { CloudDownload, FileWarning, LoaderCircle } from '@lucide/svelte'
   import { onDestroy } from 'svelte'
@@ -68,34 +69,34 @@
 {#if active}
   <LoaderCircle class="spin" size={24} />
   <p role="status">
-    {#if error}{error}{:else if asset.status === 'resolving'}正在读取视频信息{:else}正在获取视频 <RollingNumber
+    {#if error}{tr(error)}{:else if asset.status === 'resolving'}{tr("正在读取视频信息")}{:else}{tr("正在获取视频")} <RollingNumber
         value={percent(asset.progress ?? 0)}
       />{/if}
   </p>
   <div class="row">
-    {#if error}<button class="secondary compact" onclick={() => (error = '')}>刷新进度</button>{/if}
-    <button class="secondary compact" disabled={submitting} onclick={cancel}>取消获取</button>
+    {#if error}<button class="secondary compact" onclick={() => (error = '')}>{tr("刷新进度")}</button>{/if}
+    <button class="secondary compact" disabled={submitting} onclick={cancel}>{tr("取消获取")}</button>
   </div>
 {:else}
   <FileWarning size={30} strokeWidth={1.5} />
   {#if asset.web_source}
     <p role="status">
-      {error || (asset.error?.code !== 'CANCELLED' && asset.error?.message) || '网页素材已清理'}
+      {tr(error || (asset.error?.code !== 'CANCELLED' && asset.error?.message) || '网页素材已清理')}
     </p>
     {#if asset.candidates?.length}
-      <select aria-label="选择原视频" bind:value={selected}>
-        <option value={undefined}>选择原视频</option>
+      <select aria-label={tr("选择原视频")} bind:value={selected}>
+        <option value={undefined}>{tr("选择原视频")}</option>
         {#each asset.candidates as item}<option value={item.index}>{item.title}</option>{/each}
       </select>
     {/if}
     <button
       class="secondary compact"
-      title="从原链接重新获取视频"
+      title={tr("从原链接重新获取视频")}
       disabled={submitting || (!!asset.candidates?.length && selected === undefined)}
-      onclick={recover}><CloudDownload size={15} />重新获取</button
+      onclick={recover}><CloudDownload size={15} />{tr("重新获取")}</button
     >
   {:else}
-    <p>网页素材已清理，此会话未保存原链接</p>
+    <p>{tr("网页素材已清理，此会话未保存原链接")}</p>
   {/if}
 {/if}
 

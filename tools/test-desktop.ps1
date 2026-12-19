@@ -21,7 +21,7 @@ Push-Location $root
 try {
     & "$root\engine\.venv\Scripts\python.exe" tools/package.py --only stage --qa
     if ($LASTEXITCODE -ne 0) {throw 'QA staging failed'}
-    $env:EMOTIONSCOPE_QA_EXE = "$root\.dev\portable\EmotionScope\EmotionScope.exe"
+    $env:EMOTIONSCOPE_QA_EXE = "$root\.dev\portable\ParaCue\ParaCue.exe"
     $env:EMOTIONSCOPE_ROOT = $null
     $env:PYTHONPATH = $null
     $env:ES_LATENCY_COUNT = '60'

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { tick, untrack } from 'svelte'
   import {
     AudioLines,
@@ -65,7 +66,7 @@
   })
   let manualUntil = 0
   let index = $derived(entries.findIndex((m) => m.id === s.focusId))
-  const who = (t: Turn) => (t.speaker_id ? speakerLabel(t.speaker_id, s.item?.speaker_names) : '发言人待定')
+  const who = (t: Turn) => (t.speaker_id ? speakerLabel(t.speaker_id, s.item?.speaker_names) : tr('发言人待定'))
   function jump(m: Moment) {
     manualUntil = 0
     s.focusOn(m, text ? m.start : m.at)
@@ -109,8 +110,8 @@
       <label class="find">
         <Search size={14} /><input
           type="search"
-          placeholder="搜索台词"
-          aria-label="搜索台词"
+          placeholder={tr("搜索台词")}
+          aria-label={tr("搜索台词")}
           bind:value={query}
           oninput={() => {
             manualUntil = 0
@@ -121,9 +122,9 @@
       </label>
     {/if}
   {:else}
-    <button class="now" onclick={() => open('current')} title="展开当前读数">
+    <button class="now" onclick={() => open('current')} title={tr("展开当前读数")}>
       {#if s.pendingFrame}
-        <span class="live-face"><Clock3 size={16} />当前画面待解析</span>
+        <span class="live-face"><Clock3 size={16} />{tr("当前画面待解析")}</span>
       {:else}
         {#if face}<span class="live-face" class:paired={!!faceTip} title={faceTip}
             ><ScanFace size={16} /><b class="ellipsis">{face}</b></span
@@ -134,7 +135,7 @@
       <ChevronRight size={14} />
     </button>
     {#if body}
-      <button class="live-body" onclick={() => open('actions')} title="查看肢体动作记录">
+      <button class="live-body" onclick={() => open('actions')} title={tr("查看肢体动作记录")}>
         <Hand size={15} /><b>{body}</b><span class="spacer"></span><ChevronRight size={14} />
       </button>
     {/if}
@@ -150,16 +151,16 @@
         <Cloud size={14} /><span
           >{s.currentInsight ??
             (s.item.model_run.state === 'failed'
-              ? '模型请求中断'
+              ? tr('模型请求中断')
               : s.global
-                ? '查看整体核对'
-                : '分段分析 ' + s.item.model_run.done + ' / ' + s.item.model_run.total)}</span
+                ? tr('查看整体核对')
+                : tr('分段分析 ') + s.item.model_run.done + ' / ' + s.item.model_run.total)}</span
         ><ChevronRight size={13} />
       </button>
     {/if}
   {/if}
   <div class="stream" bind:this={container} onwheel={() => (manualUntil = performance.now() + 6500)}>
-    {#if s.item?.status === 'failed' && s.item.error}<p class="risk">{s.item.error.message}</p>{/if}
+    {#if s.item?.status === 'failed' && s.item.error}<p class="risk">{tr(s.item.error.message)}</p>{/if}
     {#if entries.length}
       {#each entries.slice(0, size) as m, i (m.id)}
         {@const afterQuestion = m.question && entries[i - 1]?.turn === m.question}
@@ -192,7 +193,7 @@
             <span class="stamp time">{formatTime(text ? m.start : m.at, false)}</span>
             <span class="copy">
               {#if text && m.turn}
-                <span class="by">{who(m.turn)}{m.turn.edited ? ' 已校订' : ''}</span>
+                <span class="by">{who(m.turn)}{m.turn.edited ? tr(' 已校订') : ''}</span>
                 <span class="line">{m.turn.text}</span>
               {:else}
                 <span class="headline">
@@ -228,8 +229,8 @@
           {#if s.asset?.path && !s.capturing}
             <button
               class="listen"
-              title={m.question ? '回放问答' : '回放这段'}
-              aria-label={'回放 ' + formatTime(m.start)}
+              title={m.question ? tr('回放问答') : tr('回放这段')}
+              aria-label={tr('回放 ') + formatTime(m.start)}
               disabled={s.playLocked}
               onclick={() => {
                 jump(m)
@@ -240,25 +241,25 @@
         </div>
       {/each}
       {#if entries.length > size}<button class="text-button extra" onclick={() => (size += 100)}
-          >显示更多</button
+          >{tr("显示更多")}</button
         >{/if}
     {:else}
       <div class="empty">
         {#if text}
-          {#if needle}没有匹配的台词{:else if speaker}该发言人暂无台词{:else}<CaptionRepair />{/if}
+          {#if needle}{tr("没有匹配的台词")}{:else if speaker}{tr("该发言人暂无台词")}{:else}<CaptionRepair />{/if}
         {:else if s.running || (s.followPlayback && s.position < s.duration)}
-          {#if action}<strong>{action}</strong>{:else if !body}等待下一处变化{/if}
+          {#if action}<strong>{action}</strong>{:else if !body}{tr("等待下一处变化")}{/if}
         {:else}
-          暂无明显变化
+          {tr("暂无明显变化")}
         {/if}
       </div>
     {/if}
   </div>
   {#if !text}
     <div class="foot">
-      <button onclick={() => open('events')}><ListFilter size={14} />全部事件</button>
+      <button onclick={() => open('events')}><ListFilter size={14} />{tr("全部事件")}</button>
       {#if s.followPlayback && (s.item?.progress_ms ?? 0) > s.axisHigh + 500}<button
-          onclick={() => s.toggleScope()}>查看全部结果 <ChevronRight size={13} /></button
+          onclick={() => s.toggleScope()}>{tr("查看全部结果")} <ChevronRight size={13} /></button
         >{/if}
     </div>
   {/if}

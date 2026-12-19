@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { untrack } from 'svelte'
   import {
     ArrowLeft,
@@ -33,7 +34,7 @@
   let editing = $state(untrack(() => s.takeResponseEdit(m)))
   const t = $derived(m.turn)
   const prior = $derived(m.question)
-  const name = (v: Turn) => (v.speaker_id ? speakerLabel(v.speaker_id, s.item?.speaker_names) : '发言人待定')
+  const name = (v: Turn) => (v.speaker_id ? speakerLabel(v.speaker_id, s.item?.speaker_names) : tr('发言人待定'))
   const play = $derived(s.replayTo != null && s.playing)
   const metricKeys = $derived(Object.keys(t?.metrics ?? {}) as MetricKey[])
   const known = $derived(metricKeys.filter((k) => t?.metrics[k]?.center != null))
@@ -75,14 +76,14 @@
 
 <div class="detail">
   <div class="head">
-    <button class="icon small" aria-label="返回列表" onclick={back}><ArrowLeft size={16} /></button>
+    <button class="icon small" aria-label={tr("返回列表")} onclick={back}><ArrowLeft size={16} /></button>
     <span class="time">{formatTime(m.start)} – {formatTime(m.end)}</span>
     <span class="spacer"></span>
     {#if !editing}
-      <button class="icon small" aria-label="上一条" disabled={prevDisabled} onclick={() => next(-1)}
+      <button class="icon small" aria-label={tr("上一条")} disabled={prevDisabled} onclick={() => next(-1)}
         ><ChevronUp size={16} /></button
       >
-      <button class="icon small" aria-label="下一条" disabled={nextDisabled} onclick={() => next(1)}
+      <button class="icon small" aria-label={tr("下一条")} disabled={nextDisabled} onclick={() => next(1)}
         ><ChevronDown size={16} /></button
       >
     {/if}
@@ -101,13 +102,13 @@
         <section class="quotes">
           {#if prior}
             <button class="question" onclick={() => go(prior!.start_ms)}>
-              <span class="caption">{t.pair_status === 'confirmed' ? '提问' : '上句'} {name(prior)}</span>
+              <span class="caption">{t.pair_status === 'confirmed' ? tr('提问') : tr('上句')} {name(prior)}</span>
               <span class="word">{prior.text}</span>
             </button>
             {#if t.latency_ms != null || t.overlap_ms != null}
               <button
                 class="gap"
-                title="跳到问答交界"
+                title={tr("跳到问答交界")}
                 onclick={() =>
                   go(
                     Math.max(
@@ -122,7 +123,7 @@
           {/if}
           <div class="row">
             <button class="caption" onclick={() => go(t!.start_ms)}
-              >{name(t)}{t.edited ? ' 已校订' : ''}</button
+              >{name(t)}{t.edited ? tr(' 已校订') : ''}</button
             >
             <span class="spacer"></span>
             <button
@@ -130,21 +131,21 @@
               onclick={() => {
                 s.play = false
                 editing = true
-              }}><Pencil size={13} />校订</button
+              }}><Pencil size={13} />{tr("校订")}</button
             >
           </div>
           <button class="word answer" onclick={() => go(t!.start_ms)}>{t.text}</button>
-          {#if t.stale}<small>原话已更新，需重新核对。</small>{/if}
-          {#if t.face_changed}<small>人脸轨迹有变化，请重新核对范围。</small>{/if}
+          {#if t.stale}<small>{tr("原话已更新，需重新核对。")}</small>{/if}
+          {#if t.face_changed}<small>{tr("人脸轨迹有变化，请重新核对范围。")}</small>{/if}
           {#if t.face_id && t.face_ranges}
             <button
               class="link"
-              title={t.face_ranges.map(([a, b]) => formatTime(a) + ' – ' + formatTime(b)).join('、')}
+              title={t.face_ranges.map(([a, b]) => formatTime(a) + ' – ' + formatTime(b)).join(tr('、'))}
               onclick={() => go(t!.face_ranges![0][0])}
             >
-              <ScanFace size={14} />{t.face_id.toUpperCase()} 已确认 {(
+              <ScanFace size={14} />{t.face_id.toUpperCase()} {tr("已确认")} {(
                 t.face_ranges.reduce((total, [a, b]) => total + b - a, 0) / 1000
-              ).toFixed(2)} 秒
+              ).toFixed(2)} {tr("秒")}
             </button>
           {/if}
         </section>
@@ -154,14 +155,14 @@
           <button
             class="cue contrast"
             onclick={() => s.compareTurn(t!)}
-            aria-label="这句的声画对照"
-            title="查看这句的声画对照"
+            aria-label={tr("这句的声画对照")}
+            title={tr("查看这句的声画对照")}
           >
             <span>
-              <b>{(report && evidenceText(report)) || '声画对照'}</b>
+              <b>{(report && evidenceText(report)) || tr('声画对照')}</b>
               {#if aligned}
                 <small
-                  >{[aligned.face_id?.toUpperCase(), attribution(aligned), report?.smile && '有笑容']
+                  >{[aligned.face_id?.toUpperCase(), attribution(aligned), report?.smile && tr('有笑容')]
                     .filter(Boolean)
                     .join(' ')}</small
                 >
@@ -190,13 +191,13 @@
             <button class="cue" onclick={() => go(stats!.at_ms)}>
               <AudioLines size={15} color="var(--audio)" />
               <span
-                >{metricName[stats.key]}
+                >{tr(metricName[stats.key])}
                 {stats.key === 'pitch' ? Math.round(stats.from) : stats.from.toFixed(1)} → {measure(
                   stats.key,
                   stats.to,
                 )}</span
               >
-              <small>句首至句尾</small>
+              <small>{tr("句首至句尾")}</small>
             </button>
           {/if}
           {#each cues as c}
@@ -225,7 +226,7 @@
       {#if t && metricKeys.length}
         <section class="stats">
           <details open={known.length > 0}>
-            <summary>{known.length ? '与本人此前对比' : '声音读数'}</summary>
+            <summary>{known.length ? tr('与本人此前对比') : tr('声音读数')}</summary>
             {#each metricKeys as k}
               {@const value = t.metrics[k]!}
               <button
@@ -233,18 +234,18 @@
                 disabled={!value.n}
                 onclick={() => (history = history === k ? undefined : k)}
               >
-                <span>{metricName[k]}</span>
+                <span>{tr(metricName[k])}</span>
                 <b>{measure(k, value.value)}</b>
                 {#if value.delta != null}<span class:strong={value.changed}
                     >{measure(k, value.delta, true)}</span
                   >
-                {:else if value.status === 'insufficient_coverage'}<small>覆盖不足</small>
-                {:else if value.status === 'warming_up'}<small>积累中</small>{/if}
-                {#if value.n}<small>前 {value.n} 次</small>{/if}
+                {:else if value.status === 'insufficient_coverage'}<small>{tr("覆盖不足")}</small>
+                {:else if value.status === 'warming_up'}<small>{tr("积累中")}</small>{/if}
+                {#if value.n}<small>{tr("前")} {value.n} {tr("次")}</small>{/if}
               </button>
               {#if history === k && historyRows?.length}
                 <div class="past">
-                  {#if value.center != null}中位数 {measure(k, value.center)}{/if}
+                  {#if value.center != null}{tr("中位数")} {measure(k, value.center)}{/if}
                   {#each historyRows as sample}
                     <button onclick={() => s.focusOn(s.moments.byId.get(sample.id)!, sample.start_ms)}>
                       <span class="time">{formatTime(sample.start_ms, false)}</span>
@@ -261,7 +262,7 @@
       {#if context.length}
         <section>
           <details>
-            <summary>前后文</summary>
+            <summary>{tr("前后文")}</summary>
             {#each context as line}
               <button class="related" onclick={() => s.focusOn(s.moments.byId.get(line.id)!, line.start_ms)}>
                 <small>{formatTime(line.start_ms, false)} {name(line)}</small>{line.text}
@@ -275,19 +276,19 @@
   {#if !editing}
     <div class="actions">
       {#if t}
-        <button class="plain" onclick={() => s.showResponses(m)}><Activity size={15} />反应过程</button>
+        <button class="plain" onclick={() => s.showResponses(m)}><Activity size={15} />{tr("反应过程")}</button>
       {/if}
       {#if t?.text}
-        <button class="plain" onclick={() => s.reviewTurn(m)}><BookOpenCheck size={15} />核对原话</button>
+        <button class="plain" onclick={() => s.reviewTurn(m)}><BookOpenCheck size={15} />{tr("核对原话")}</button>
       {/if}
       <span class="spacer"></span>
       {#if s.asset?.path && !s.capturing}
         <button class="primary compact" disabled={s.playLocked} onclick={() => s.replay(m)}>
-          {#if play}<Pause size={13} />暂停{:else}<Play size={13} fill="currentColor" />{prior
-              ? '回放问答'
-              : '回放这段'}{/if}
+          {#if play}<Pause size={13} />{tr("暂停")}{:else}<Play size={13} fill="currentColor" />{prior
+              ? tr('回放问答')
+              : tr('回放这段')}{/if}
         </button>
-      {:else}<button class="secondary compact" onclick={() => go(m.at)}>定位</button>{/if}
+      {:else}<button class="secondary compact" onclick={() => go(m.at)}>{tr("定位")}</button>{/if}
     </div>
   {/if}
 </div>

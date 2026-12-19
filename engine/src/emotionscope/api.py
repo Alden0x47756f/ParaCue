@@ -79,7 +79,7 @@ def asset_view(item):
 
 def make_app(svc, tokens: Tokens):
     app = FastAPI(
-        title="EmotionScope", version="1.0.0", docs_url=None, redoc_url=None, openapi_url=None
+        title="ParaCue", version="1.0.0", docs_url=None, redoc_url=None, openapi_url=None
     )
     app.state.tokens = tokens
 

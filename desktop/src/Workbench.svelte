@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import RollingNumber from './RollingNumber.svelte'
   import {
     PictureInPicture2,
@@ -73,17 +74,17 @@
 {#if item || src}
   <main class="work">
     <div class="strip">
-      <button class="icon back" title="返回工作台" aria-label="返回工作台" onclick={() => s.navigate('home')}
+      <button class="icon back" title={tr("返回工作台")} aria-label={tr("返回工作台")} onclick={() => s.navigate('home')}
         ><ArrowLeft size={18} /></button
       >
       {#if item && item.kind !== 'image'}
-        <nav class="work-modes" aria-label="分析页面">
-          <button aria-pressed={!s.inspection} onclick={() => s.leaveInspection()}>情绪分析</button>
+        <nav class="work-modes" aria-label={tr("分析页面")}>
+          <button aria-pressed={!s.inspection} onclick={() => s.leaveInspection()}>{tr("情绪分析")}</button>
           <button
             aria-pressed={!!s.inspection}
             onclick={() => {
               if (!s.inspection) s.inspect()
-            }}>测谎模式<small>Beta</small></button
+            }}>{tr("测谎模式")}<small>Beta</small></button
           >
         </nav>
       {/if}
@@ -108,13 +109,13 @@
                     size={15}
                   />{/if}
                 {item.ending
-                  ? '正在结束'
+                  ? tr('正在结束')
                   : s.ahead && item.status === 'running'
                     ? s.buffering
-                      ? '预解析中'
+                      ? tr('预解析中')
                       : s.pendingFrame
-                        ? '等待解析，已到'
-                        : '已解析至'
+                        ? tr('等待解析，已到')
+                        : tr('已解析至')
                     : zh(item.status)}
                 {#if s.ahead && item.status === 'running'}{formatTime(item.progress_ms, false)}
                 {:else if item.duration_ms && item.request.mode === 'batch'}<RollingNumber
@@ -131,24 +132,24 @@
           {#if !item.ending}
             {#if s.capturing}<button
                 class="icon small"
-                title="置顶小窗"
-                aria-label="置顶小窗"
+                title={tr("置顶小窗")}
+                aria-label={tr("置顶小窗")}
                 onclick={() => s.setCompact(true)}><PictureInPicture2 size={18} /></button
               >{/if}
             <button
               class="secondary compact"
               onclick={() => s.control(item?.status === 'paused' ? 'resume' : 'pause')}
             >
-              {#if item.status === 'paused'}<Play size={14} />恢复{:else}<Pause size={14} />暂停{/if}
+              {#if item.status === 'paused'}<Play size={14} />{tr("恢复")}{:else}<Pause size={14} />{tr("暂停")}{/if}
             </button>
             {#if s.isRealtime}<button class="primary compact" onclick={() => s.control('finish')}
-                ><Square size={13} fill="currentColor" />结束</button
+                ><Square size={13} fill="currentColor" />{tr("结束")}</button
               >
             {:else}<button
                 class="icon small"
                 onclick={() => s.control('cancel')}
-                aria-label="取消分析"
-                title="取消分析"><X size={16} /></button
+                aria-label={tr("取消分析")}
+                title={tr("取消分析")}><X size={16} /></button
               >{/if}
           {/if}
         {:else if src?.path && !s.inspection}
@@ -164,34 +165,34 @@
           <span class="badge">{zh(item.status)}</span>
         {/if}
         {#if !s.inspection}
-          <button class="secondary compact tools" popovertarget="analysis-tools" aria-label="分析工具">
-            <SlidersHorizontal size={15} />分析工具<ChevronDown size={13} />
+          <button class="secondary compact tools" popovertarget="analysis-tools" aria-label={tr("分析工具")}>
+            <SlidersHorizontal size={15} />{tr("分析工具")}<ChevronDown size={13} />
           </button>
           <div id="analysis-tools" bind:this={tools} popover="auto">
             {#if item.kind !== 'image'}
               {#if item.request.channels.includes('visual')}
                 <button disabled={!item.watermark_seq} onclick={() => openTool('behavior')}
-                  ><ScanFace size={16} />行为对照</button
+                  ><ScanFace size={16} />{tr("行为对照")}</button
                 >
               {/if}
               {#if s.canCompare}
-                <button onclick={() => openTool('contrast')}><AudioLines size={16} />声画对照</button>
+                <button onclick={() => openTool('contrast')}><AudioLines size={16} />{tr("声画对照")}</button>
               {/if}
               <button
-                aria-label="大模型情绪分析"
+                aria-label={tr("大模型情绪分析")}
                 disabled={!item.watermark_seq && !item.model_run}
                 onclick={() => openTool('cloud')}
               >
-                <Cloud size={16} />情绪分析
+                <Cloud size={16} />{tr("情绪分析")}
               </button>
               <hr />
             {/if}
-            <button onclick={() => openTool('diagnostics')}><Info size={16} />分析详情</button>
+            <button onclick={() => openTool('diagnostics')}><Info size={16} />{tr("分析详情")}</button>
           </div>
           <button
             class="icon small"
-            aria-label="导出"
-            title="导出"
+            aria-label={tr("导出")}
+            title={tr("导出")}
             disabled={!item.watermark_seq}
             onclick={() => (s.dialog = 'export')}
           >
@@ -199,14 +200,14 @@
           </button>
           {#if !s.showTimeline && item.kind !== 'image'}<button
               class="icon small"
-              title="显示时间轴"
-              aria-label="显示时间轴"
+              title={tr("显示时间轴")}
+              aria-label={tr("显示时间轴")}
               onclick={() => (s.showTimeline = true)}><ChartSpline size={17} /></button
             >{/if}
           <button
             class="icon small"
-            title={s.showPanel ? '收起侧栏' : '显示侧栏'}
-            aria-label="切换侧栏"
+            title={s.showPanel ? tr('收起侧栏') : tr('显示侧栏')}
+            aria-label={tr("切换侧栏")}
             aria-expanded={s.showPanel}
             onclick={() => (s.showPanel = !s.showPanel)}
             >{#if s.showPanel}<PanelRightClose size={17} />{:else}<PanelRightOpen size={17} />{/if}</button
@@ -246,8 +247,8 @@
           <button
             class="split side"
             disabled={!!item && !s.showPanel}
-            title="拖动调整侧栏宽度"
-            aria-label="调整侧栏宽度"
+            title={tr("拖动调整侧栏宽度")}
+            aria-label={tr("调整侧栏宽度")}
             onpointerdown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId)
               sideDragging = true
@@ -266,8 +267,8 @@
       {#if visible}
         <button
           class="split horiz"
-          title="拖动调整时间轴高度"
-          aria-label="调整时间轴高度"
+          title={tr("拖动调整时间轴高度")}
+          aria-label={tr("调整时间轴高度")}
           onpointerdown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId)
             bottomDragging = true
@@ -284,33 +285,33 @@
       <footer>
         {#if item}
           {#if item.paused_reason === 'recording_slow'}<span class="risk"
-              >录制跟不上输入，已暂停并标记缺口。请降低负载后恢复。</span
+              >{tr("录制跟不上输入，已暂停并标记缺口。请降低负载后恢复。")}</span
             >{/if}
           {#if item.recording_stopped === 'cache_full'}<span class="risk"
-              >暂存空间不足，已停止录制并保留已录片段的分析结果。</span
+              >{tr("暂存空间不足，已停止录制并保留已录片段的分析结果。")}</span
             >{/if}
-          {#if item.status === 'capturing' && item.record_bytes}<span>录制 {bytes(item.record_bytes)}</span
+          {#if item.status === 'capturing' && item.record_bytes}<span>{tr("录制")} {bytes(item.record_bytes)}</span
             >{/if}
-          <span>{s.ahead ? '同步观看' : zh(item.request.mode)}</span>
+          <span>{s.ahead ? tr('同步观看') : zh(item.request.mode)}</span>
           {#if item.backend.pyfeat}<span
               >{item.backend.pyfeat.backend === 'cuda'
                 ? 'CUDA'
                 : 'CPU'}{#if item.request.mode === 'batch' && item.backend.pyfeat.backend === 'cuda' && item.kind !== 'image' && item.backend.pyfeat.batch_limit}
-                {' '}{item.backend.pyfeat.batch_reductions ? '已降至 ' : ''}{item.backend.pyfeat.batch_limit} 帧/批{:else}
+                {' '}{item.backend.pyfeat.batch_reductions ? tr('已降至 ') : ''}{item.backend.pyfeat.batch_limit} {tr("帧/批")}{:else}
                 {' '}Py-Feat{/if}</span
             >{/if}
           {#if req?.channels.includes('visual') && item.kind !== 'image' && item.vision_hz}<span
               >{item.vision_hz.toFixed(1)} Hz</span
             >{/if}
-          {#if item.dropped}<span>跳过 {item.dropped} 帧</span>{/if}
+          {#if item.dropped}<span>{tr("跳过")} {item.dropped} {tr("帧")}</span>{/if}
           {#if item.speed && item.kind !== 'image' && item.request.mode === 'batch'}<span
               >{item.speed.toFixed(2)}×</span
             >{/if}
           {#if s.running && remaining > 1000 && item.request.mode === 'batch'}<span
-              >约剩 {formatTime(remaining, false)}</span
+              >{tr("约剩")} {formatTime(remaining, false)}</span
             >{/if}
           <span class="spacer"></span>
-          <button onclick={() => (s.dialog = 'diagnostics')}>详情 <Info size={13} /></button>
+          <button onclick={() => (s.dialog = 'diagnostics')}>{tr("详情")} <Info size={13} /></button>
         {/if}
       </footer>
     {:else}<div class="foot-space"></div>{/if}

@@ -263,6 +263,9 @@ def stage(dst, qa):
     manifest = ROOT / "models/manifest.json"
     cp(manifest, dst / "models/manifest.json")
     for row in json.loads(manifest.read_bytes())["files"]:
+        # Only ship converted OpenCV graphs. Other weights are fetched by the user.
+        if not qa and "build" not in row:
+            continue
         path = ROOT / "models" / row["name"]
         if sha256(path) != row["sha256"]:
             raise ValueError("Weight checksum mismatch: " + row["name"])
@@ -273,11 +276,11 @@ def stage(dst, qa):
     for sub in ("src/emotionscope", "vendor/feat"):
         tree(ENGINE / sub, dst / "engine" / sub)
     target = ROOT / "desktop/src-tauri/target/release"
-    binary = DEV / "EmotionScope-QA.exe" if qa else target / "EmotionScope.exe"
+    binary = DEV / "ParaCue-QA.exe" if qa else target / "ParaCue.exe"
     if not qa and b"EMOTIONSCOPE_QA_PORT" in binary.read_bytes():
         raise ValueError("Run the normal release build without qa-ui first")
-    cp(binary, dst / "EmotionScope.exe")
-    cp(target / "emotionscope-cli.exe", dst / "emotionscope-cli.exe")
+    cp(binary, dst / "ParaCue.exe")
+    cp(target / "paracue-cli.exe", dst / "paracue-cli.exe")
     defaults = ROOT / "config/defaults.json"
     options = json.loads(defaults.read_bytes())
     if (
@@ -292,21 +295,15 @@ def stage(dst, qa):
     (dst / "data").mkdir(exist_ok=True)
     applications(licenses)
     for f in [
-        "README.md",
-        "docs/validation.md",
+        "LICENSE",
+        "tools/weights.py",
+        "Setup-Models.cmd",
         "docs/openapi.json",
         "docs/event.schema.json",
         "docs/modules.md",
-        "docs/API.md",
-        "docs/第三方组件.md",
         "docs/使用说明.md",
-        "docs/开发日志.md",
-        "tests/fixtures/session.jsonl",
-        ".agents/skills/emotionscope/SKILL.md",
-        ".claude/skills/emotionscope/SKILL.md",
     ]:
-        if (ROOT / f).is_file():
-            cp(ROOT / f, dst / f)
+        cp(ROOT / f, dst / f)
     print("Staged", dst.name, "(QA)" if qa else "(normal)", flush=True)
 
 
@@ -323,20 +320,27 @@ def verify_windows_icon(binary: bytes):
 
 
 def archive(dst):
-    if dst.name != "EmotionScope" or any((dst / "data").iterdir()):
+    if dst.name != "ParaCue" or any((dst / "data").iterdir()):
         raise ValueError("Use a clean staging directory with empty data")
-    binary = (dst / "EmotionScope.exe").read_bytes()
+    binary = (dst / "ParaCue.exe").read_bytes()
     if b"EMOTIONSCOPE_QA_PORT" in binary:
         raise ValueError("QA build cannot be distributed")
     verify_windows_icon(binary)
-    zipfile = dst.parent / f"EmotionScope-{VERSION}-win-x64.zip"
+    if os.fsencode(Path.home()) in binary:
+        raise ValueError("Rebuild with tools/build-local.ps1 to remove private paths")
+    allowed = {"manifest.json", "sface.cuda.onnx", "yunet.cuda.safetensors"}
+    if any(p.name not in allowed and p.suffix != ".LICENSE" for p in (dst / "models").iterdir()):
+        raise ValueError("Unexpected weights in public package")
+    if not (dst / "Setup-Models.cmd").is_file() or not (dst / "tools/weights.py").is_file():
+        raise ValueError("Missing model setup")
+    zipfile = dst.parent / f"ParaCue-{VERSION}-win-x64.zip"
     if (
         not (dst / "runtime/python/python312.dll").is_file()
         or not (dst / "runtime/webview2/msedgewebview2.exe").is_file()
     ):
         raise ValueError("Incomplete portable runtime")
     if (
-        not (dst / "EmotionScope.exe").is_file()
+        not (dst / "ParaCue.exe").is_file()
         or not (dst / "runtime/ffmpeg/ffmpeg.exe").is_file()
     ):
         raise ValueError("Incomplete application")
@@ -363,6 +367,22 @@ def archive(dst):
         encoding="utf8",
     )
     print("Compressing", len(paths), "files", flush=True)
+    if archiver := os.environ.get("ES_7ZIP_VOLUMES"):
+        base = zipfile.with_suffix(".7z")
+        if any(base.parent.glob(base.name + "*")):
+            raise FileExistsError(base)
+        subprocess.run(
+            [archiver, "a", "-t7z", "-mx=3", "-ms=128m", "-mmt=8", "-v1900m",
+             "-bsp0", str(base), dst.name],
+            cwd=dst.parent,
+            check=True,
+        )
+        parts = sorted(base.parent.glob(base.name + ".[0-9][0-9][0-9]"))
+        subprocess.run([archiver, "t", str(parts[0])], check=True)
+        base.with_suffix(".sha256").write_text(
+            "".join(sha256(p) + "  " + p.name + "\n" for p in parts), encoding="ascii"
+        )
+        return
     tmp = zipfile.with_suffix(".zip.partial")
     if archiver := os.environ.get("ES_7ZIP"):
         if tmp.exists():
@@ -376,10 +396,10 @@ def archive(dst):
             expected = {p.relative_to(dst.parent).as_posix() for p in paths + [manifest]}
             if {e.filename for e in packaged.infolist() if not e.is_dir()} != expected:
                 raise ValueError("Archive contents changed while packing")
-            packaged.getinfo("EmotionScope/data/")
+            packaged.getinfo("ParaCue/data/")
     else:
         with ZipFile(tmp, "w", ZIP_DEFLATED, compresslevel=5, allowZip64=True) as output:
-            output.mkdir("EmotionScope/data/")
+            output.mkdir("ParaCue/data/")
             for p in [p for p in paths if p != manifest] + [manifest]:
                 output.write(p, p.relative_to(dst.parent).as_posix())
     tmp.replace(zipfile)
@@ -397,7 +417,7 @@ if __name__ == "__main__":
         "--only", choices=("runtime", "stage", "archive", "all"), default="all"
     )
     args = parser.parse_args()
-    dst = (DEV / "portable" if args.qa else ROOT / "dist" / VERSION) / "EmotionScope"
+    dst = (DEV / "portable" if args.qa else ROOT / "dist" / VERSION) / "ParaCue"
     if not args.qa and (dst / "data").is_dir() and any((dst / "data").iterdir()):
         raise SystemExit(
             "Choose a clean output folder. Existing user data will not be overwritten."

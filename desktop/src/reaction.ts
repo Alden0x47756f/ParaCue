@@ -1,3 +1,4 @@
+import { tr, observation } from './i18n.svelte'
 import { formatTime, zh } from './api'
 import type { Episode } from './responses'
 
@@ -50,7 +51,7 @@ export type Reaction = Pick<Inspection, 'segment' | 'from_ms' | 'to_ms'> & {
 
 export const channelNames = { face: '面部', body: '肢体', audio: '全音轨' }
 export const periodNames = ['之前', '选段', '之后']
-export const cueName = (key: string) => (key === 'smile' ? '笑容' : zh(key))
+export const cueName = (key: string) => (key === 'smile' ? tr('笑容') : zh(key))
 export function timeSpan(from: number, to: number) {
   return formatTime(from) + ' – ' + formatTime(to)
 }
@@ -72,47 +73,47 @@ export function changeLabel(c: { key: string; from: number; to: number }) {
 }
 export function durationLabel(m: Mark) {
   const n = m.to_ms - m.from_ms
-  return n <= 1 ? '瞬时' : n < 1000 ? n + ' ms' : (n / 1000).toFixed(1) + ' 秒'
+  return n <= 1 ? tr('瞬时') : n < 1000 ? n + ' ms' : (n / 1000).toFixed(1) + tr(' 秒')
 }
 export function observationText(data: Reaction) {
   const out = [
-    '本地观察 片段 ' + (data.segment + 1) + ' ' + timeSpan(data.from_ms, data.to_ms),
-    data.face ? '观察轨迹 ' + data.face.toUpperCase() : '未指定人脸',
-    data.title,
-    data.meaning,
+    tr('本地观察 片段 ') + (data.segment + 1) + ' ' + timeSpan(data.from_ms, data.to_ms),
+    data.face ? tr('观察轨迹 ') + data.face.toUpperCase() : tr('未指定人脸'),
+    observation(data.title),
+    observation(data.meaning),
   ]
   data.phases.forEach((p, i) => {
     if (p.from_ms === p.to_ms) return
     out.push(
       [
-        periodNames[i],
+        tr(periodNames[i]),
         timeSpan(p.from_ms, p.to_ms),
         topPair(p.scores),
-        p.pitch_hz ? '全音轨 ' + p.pitch_hz + ' Hz' : '',
+        p.pitch_hz ? tr('全音轨 ') + p.pitch_hz + ' Hz' : '',
       ]
         .filter(Boolean)
-        .join('　'),
+        .join(tr('　')),
     )
   })
   const base = data.personal
   if (base?.n && Object.keys(base.center).length) {
-    out.push('同一轨迹此前 ' + base.n + ' 个有效秒的中位数与选段均值')
+    out.push(tr('同一轨迹此前 ') + base.n + tr(' 个有效秒的中位数与选段均值'))
     for (const [key, from] of Object.entries(base.center)) {
       if (base.current[key] != null) out.push(changeLabel({ key, from, to: base.current[key] }))
     }
-  } else if (data.face) out.push('同一轨迹的连续样本不足，未作个人对照。')
+  } else if (data.face) out.push(tr('同一轨迹的连续样本不足，未作个人对照。'))
   for (const r of data.marks)
     out.push(
       [
         timeSpan(r.from_ms, r.to_ms),
-        channelNames[r.channel],
+        tr(channelNames[r.channel]),
         cueName(r.kind),
-        r.continued ? '延续' : '',
-        r.brief ? '短时' : '',
-        r.tip,
+        r.continued ? tr('延续') : '',
+        r.brief ? tr('短时') : '',
+        tr(r.tip),
       ]
         .filter(Boolean)
-        .join('　'),
+        .join(tr('　')),
     )
   return out.join('\n')
 }

@@ -1,17 +1,17 @@
 [package]
 name = "emotionscope-host"
-version = "0.2.0"
+version = "0.2.1"
 license = "MIT"
-description = "EmotionScope desktop"
+description = "ParaCue desktop"
 edition = "2021"
-default-run = "EmotionScope"
+default-run = "ParaCue"
 
 [[bin]]
-name = "EmotionScope"
+name = "ParaCue"
 path = "src/main.rs"
 
 [[bin]]
-name = "emotionscope-cli"
+name = "paracue-cli"
 path = "src/cli.rs"
 
 [features]

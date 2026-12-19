@@ -3,7 +3,7 @@ const { openApp, wait, scratch } = require('./window.cjs')
 const assert = require('node:assert/strict')
 const path = require('node:path')
 async function main() {
-  assert.equal(process.env.EMOTIONSCOPE_QA_EXE, path.join(scratch, 'work-qa016', 'EmotionScope.exe'))
+  assert.equal(process.env.EMOTIONSCOPE_QA_EXE, path.join(scratch, 'work-qa016', 'ParaCue.exe'))
   let app = await openApp()
   try {
     const { asset_id } = await app.rpc('import', {

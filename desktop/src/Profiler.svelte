@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount } from 'svelte'
   import { open } from './prompts.svelte'
   import { LoaderCircle, FolderOpen, Gauge } from '@lucide/svelte'
@@ -22,21 +23,21 @@
   let data = $state<Report>()
   let path = $state('')
   let active = $derived(data?.status === 'running')
-  let reports: Dict<string> = {
-    tracking: '人脸定位',
-    expression: '多任务推理',
-    speech: '语音识别',
-    vad: '语音活动',
-    pipeline: '完整视觉步骤',
-    decode: '解码与预处理',
-  }
+  let reports: Dict<string> = $derived({
+    tracking: tr('人脸定位'),
+    expression: tr('多任务推理'),
+    speech: tr('语音识别'),
+    vad: tr('语音活动'),
+    pipeline: tr('完整视觉步骤'),
+    decode: tr('解码与预处理'),
+  })
   async function start() {
     await s.task(async () => {
       data = await rpc<Report>('benchmark', { path: path || null })
     })
   }
   async function select() {
-    const file = await open({ multiple: false, filters: [{ name: '本地素材', extensions: mediaTypes }] })
+    const file = await open({ multiple: false, filters: [{ name: tr('本地素材'), extensions: mediaTypes }] })
     if (file) path = file
   }
   onMount(() => {
@@ -54,23 +55,23 @@
 </script>
 
 <div class="stack">
-  <p>测试约需 60 秒。</p>
+  <p>{tr("测试约需 60 秒。")}</p>
   <div class="row">
     <button class="secondary compact" disabled={active} onclick={select}
-      ><FolderOpen size={14} />选择测试素材</button
+      ><FolderOpen size={14} />{tr("选择测试素材")}</button
     >{#if path}<span class="small-text ellipsis">{path.split(/[\\/]/).pop()}</span>{/if}
   </div>
   {#if active}
     <div class="row">
-      <LoaderCircle class="spin" size={17} />{data?.message ?? '正在测试'}<span class="spacer"
+      <LoaderCircle class="spin" size={17} />{data?.message ?? tr('正在测试')}<span class="spacer"
       ></span>{percent(data?.progress)}
     </div>
     <div class="track"><i style:width={percent(data?.progress ?? 0)}></i></div>
   {:else if data?.status === 'failed'}
-    <p class="risk">{data.message}</p>
+    <p class="risk">{tr(data.message)}</p>
   {:else if data?.status === 'completed'}
     <table>
-      <thead><tr><th>步骤</th><th>P50</th><th>P95</th><th>样本数</th></tr></thead>
+      <thead><tr><th>{tr("步骤")}</th><th>P50</th><th>P95</th><th>{tr("样本数")}</th></tr></thead>
       <tbody
         >{#each Object.entries(data.metrics ?? {}) as [k, m]}<tr
             ><td>{reports[k] ?? k}</td><td>{m.p50_ms} ms</td><td>{m.p95_ms} ms</td><td>{m.samples}</td></tr
@@ -78,25 +79,25 @@
       >
     </table>
     <p class="small-text">
-      {data.backend} 峰值内存 {data.ram_mb} MB{data.vram_mb ? ' 模型显存 ' + data.vram_mb + ' MB' : ''}
+      {data.backend} {tr("峰值内存")} {data.ram_mb} MB{data.vram_mb ? tr(' 模型显存 ') + data.vram_mb + ' MB' : ''}
     </p>
     {#if data.cold_ms}<p class="small-text">
-        初次加载　{#if data.cold_ms.visual != null}画面 {data.cold_ms.visual} ms　{/if}{#if data.cold_ms.audio != null}声音
+        {tr("初次加载")}　{#if data.cold_ms.visual != null}{tr("画面")} {data.cold_ms.visual} ms　{/if}{#if data.cold_ms.audio != null}{tr("声音")}
           {data.cold_ms.audio} ms{/if}
       </p>{/if}
     {#if data.frames}<p class="small-text">
-        {data.synthetic ? '内置样例' : '本地素材'}，共 {data.frames} 帧{#if data.skipped}，跳过 {data.skipped}
-          帧{/if}
+        {data.synthetic ? tr('内置样例') : tr('本地素材')}{tr("，共")} {data.frames} {tr("帧")}{#if data.skipped}{tr("，跳过")} {data.skipped}
+          {tr("帧")}{/if}
       </p>{/if}
-    <strong>建议使用{data.suggestion === 'light' ? '轻量' : '标准'}档</strong>
+    <strong>{tr("建议使用")}{data.suggestion === 'light' ? tr('轻量') : tr('标准')}{tr("档")}</strong>
   {/if}
 </div>
 <footer>
-  {#if active}<button class="secondary" onclick={() => s.task(() => rpc('cancel_benchmark'))}>停止测试</button
+  {#if active}<button class="secondary" onclick={() => s.task(() => rpc('cancel_benchmark'))}>{tr("停止测试")}</button
     >
   {:else}
-    <button class="secondary" onclick={close}>返回</button><button class="primary" onclick={start}
-      ><Gauge size={16} />{data?.status === 'completed' ? '再次测试' : '开始测试'}</button
+    <button class="secondary" onclick={close}>{tr("返回")}</button><button class="primary" onclick={start}
+      ><Gauge size={16} />{data?.status === 'completed' ? tr('再次测试') : tr('开始测试')}</button
     >
     {#if data?.status === 'completed'}<button
         class="primary"
@@ -104,7 +105,7 @@
           s.task(async () => {
             await s.configure({ speed: data?.suggestion, benchmark_seen: true })
             close()
-          })}>应用建议</button
+          })}>{tr("应用建议")}</button
       >{/if}
   {/if}
 </footer>

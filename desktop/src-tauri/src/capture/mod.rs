@@ -81,7 +81,7 @@ impl Stream {
     fn channel(&self, video: bool) -> CapResult<Channel> {
         let name = self.data["name"]
             .as_str()
-            .filter(|s| s.starts_with("Local\\EmotionScope."))
+            .filter(|s| s.starts_with("Local\\ParaCue."))
             .ok_or("name")?;
         let stride = self.data["stride"].as_u64().ok_or("stride")? as usize;
         let audio = self.data["audio_bytes"].as_u64().ok_or("audio")? as usize;
@@ -223,7 +223,7 @@ pub async fn pick_region(app: AppHandle, display_id: String) -> Reply {
         "selector",
         WebviewUrl::App("index.html#selector".into()),
     )
-    .title("EmotionScope 框选区域")
+    .title("ParaCue 框选区域")
     .decorations(false)
     .transparent(true)
     .visible(false)

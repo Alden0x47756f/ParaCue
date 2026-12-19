@@ -22,6 +22,7 @@
 </script>
 
 <script lang="ts">
+  import { tr, observation } from './i18n.svelte'
   import { onDestroy, onMount, tick, untrack } from 'svelte'
   import { ChevronLeft, ChevronRight, LocateFixed, RotateCw } from '@lucide/svelte'
   import { formatTime, problem, rpc } from './api'
@@ -46,12 +47,12 @@
 
   type Target = NonNullable<typeof s.responseTarget>
   type Filter = ResponseFilter | 'cue'
-  const filters: [Filter, string][] = [
-    ['all', '全部'],
-    ['change', '明显变化'],
-    ['pair', '问答'],
-    ['cue', '转折'],
-  ]
+  const filters: [Filter, string][] = $derived([
+    ['all', tr('全部')],
+    ['change', tr('明显变化')],
+    ['pair', tr('问答')],
+    ['cue', tr('转折')],
+  ])
   const id = $derived(s.item?.id)
   const status = $derived(s.item?.status)
   const settled = responseCompletion()
@@ -178,7 +179,7 @@
         !(mode === 'final' && page?.segment === result.segment && page.from_ms === result.from_ms)
       )
         return
-      if (result.segment !== target.segment) throw Error('连续段已更改，请重新定位。')
+      if (result.segment !== target.segment) throw Error(tr('连续段已更改，请重新定位。'))
       error = ''
       if (quiet && page) {
         if (result.watermark_seq < page.watermark_seq || result.edit_rev < page.edit_rev) return
@@ -221,7 +222,7 @@
           : undefined
       if (row && perspectiveOf(row, restore)) show(row, false, restore)
       else if (target.selected) await updatedList(target.at_ms)
-      else if (selected || target.turn_id) notice = '这句暂时没有可查看的反应片段。'
+      else if (selected || target.turn_id) notice = tr('这句暂时没有可查看的反应片段。')
       else if (mode === 'locate') await revealTime(target)
     } catch (err) {
       if (request === generation && source.target === target) error = problem(err).message
@@ -232,7 +233,7 @@
 
   async function updatedList(at: number) {
     if (!page) return
-    notice = page.items.length ? '这段反应已更新，请重新选择。' : '这段反应已不在当前记录中。'
+    notice = page.items.length ? tr('这段反应已更新，请重新选择。') : tr('这段反应已不在当前记录中。')
     remember({
       segment: page.segment,
       at_ms: Math.max(page.from_ms, Math.min(Math.round(at), page.to_ms - 1)),
@@ -334,7 +335,7 @@
     if (quote) return quote
     if (e.lanes[0] === 'voice' && e.speaker_id) return speakerLabel(e.speaker_id, s.item?.speaker_names)
     if (e.face) return e.face.toUpperCase()
-    return e.meaning
+    return observation(e.meaning)
   }
 </script>
 
@@ -362,23 +363,23 @@
   <div class="pager">
     <button
       class="icon small"
-      aria-label="上一页"
-      title="上一页"
+      aria-label={tr("上一页")}
+      title={tr("上一页")}
       disabled={pageTime(page, -1) == null}
       onclick={() => move(-1)}><ChevronLeft size={16} /></button
     >
     <span class="time ellipsis">{formatTime(page.from_ms, false)} – {formatTime(page.to_ms, false)}</span>
     <button
       class="icon small"
-      aria-label="下一页"
-      title="下一页"
+      aria-label={tr("下一页")}
+      title={tr("下一页")}
       disabled={pageTime(page, 1) == null}
       onclick={() => move(1)}><ChevronRight size={16} /></button
     >
     <span class="spacer"></span>
     {#if segments.length > 1}
       <select
-        aria-label="连续段"
+        aria-label={tr("连续段")}
         value={page.segment}
         onchange={(event) => {
           const span = segments.find(([key]) => Number(key) === Number(event.currentTarget.value))
@@ -387,52 +388,52 @@
       >
         {#each segments as [key, span]}
           <option value={Number(key)} title={formatTime(span[0], false) + ' – ' + formatTime(span[1], false)}
-            >段 {Number(key) + 1}</option
+            >{tr("段")} {Number(key) + 1}</option
           >
         {/each}
       </select>
     {/if}
     <button
       class="text-button locate"
-      aria-label="定位当前播放位置"
-      title="定位当前播放位置"
+      aria-label={tr("定位当前播放位置")}
+      title={tr("定位当前播放位置")}
       onclick={locate}
     >
-      <LocateFixed size={15} /><span>当前</span>
+      <LocateFixed size={15} /><span>{tr("当前")}</span>
     </button>
   </div>
   {#if items.length || cues.length}
-    <div class="filters" role="group" aria-label="筛选反应">
+    <div class="filters" role="group" aria-label={tr("筛选反应")}>
       {#each filters as [key, label]}
         <button aria-pressed={filter === key} onclick={() => setFilter(key)}
           >{label}<span>{key === 'cue' ? cues.length : groups[key].length}</span></button
         >
       {/each}
-      {#if s.faceChoice}<small class="ellipsis" title="当前选定人脸">{s.faceChoice.toUpperCase()}</small>{/if}
+      {#if s.faceChoice}<small class="ellipsis" title={tr("当前选定人脸")}>{s.faceChoice.toUpperCase()}</small>{/if}
     </div>
   {/if}
   {#if error}
     <div class="message">
-      <span class="ellipsis" title={error}>更新失败，{error}</span>
-      <button class="text-button" disabled={pending} onclick={() => read('refresh')}>重试</button>
+      <span class="ellipsis" title={tr(error)}>{tr("更新失败，")}{tr(error)}</span>
+      <button class="text-button" disabled={pending} onclick={() => read('refresh')}>{tr("重试")}</button>
     </div>
   {:else if notice && items.length}
     <div class="message">{notice}</div>
   {/if}
   {#if filter === 'cue' && cues.length}
-    <div class="history" bind:this={list} role="region" aria-label="片段内转折">
+    <div class="history" bind:this={list} role="region" aria-label={tr("片段内转折")}>
       {#each cues as cue (cue.id)}
         {@const who =
           cue.lane === 'voice'
             ? cue.owner
               ? speakerLabel(cue.owner, s.item?.speaker_names)
-              : '音轨'
-            : cue.owner.toUpperCase() || '画面'}
+              : tr('音轨')
+            : cue.owner.toUpperCase() || tr('画面')}
         <button
           class="record alternate cue"
           data-response={cue.id}
           class:active={cue.segment === s.segment && cue.start_ms <= s.position && s.position < cue.end_ms}
-          title={formatTime(cue.at_ms) + ' ' + who + ' ' + cue.label}
+          title={formatTime(cue.at_ms) + ' ' + who + ' ' + observation(cue.label)}
           onclick={() => {
             if (cue.row)
               show(
@@ -446,7 +447,7 @@
         >
           <span class="time">{formatTime(cue.at_ms)}</span>
           <span class="ellipsis owner">{who}</span>
-          <span class="ellipsis label">{cue.label}</span>
+          <span class="ellipsis label">{observation(cue.label)}</span>
           {#if cue.row}<ChevronRight size={15} />{/if}
         </button>
       {/each}
@@ -461,18 +462,18 @@
           <div class="row" class:changed>
             <button
               class="stamp time"
-              title={'定位到 ' + formatTime(at)}
-              aria-label={'定位到 ' + formatTime(at)}
+              title={tr('定位到 ') + formatTime(at)}
+              aria-label={tr('定位到 ') + formatTime(at)}
               onclick={() => s.locateSignal(row.segment_id, at)}>{formatTime(at, false)}</button
             >
             <button
               class="entry"
               onclick={() => show(row)}
-              title={row.title + (context ? ' ' + context : '')}
+              title={observation(row.title) + (context ? ' ' + context : '')}
             >
               <span>
-                <b class="ellipsis">{row.title}</b>
-                <small class="ellipsis">{pairLabels[row.pair_status]}{context ? ' ' + context : ''}</small>
+                <b class="ellipsis">{observation(row.title)}</b>
+                <small class="ellipsis">{tr(pairLabels[row.pair_status])}{context ? ' ' + context : ''}</small>
               </span>
               <ChevronRight size={15} />
             </button>
@@ -481,10 +482,10 @@
             <button
               type="button"
               class="alternate"
-              title={'查看 ' +
+              title={tr('查看 ') +
                 other.face.toUpperCase() +
                 ' ' +
-                other.title +
+                observation(other.title) +
                 ' ' +
                 formatTime(other.at_ms)}
               onclick={() => {
@@ -493,7 +494,7 @@
               }}
             >
               <span class="time">{formatTime(other.at_ms, false)}</span>
-              <span class="ellipsis">另见 {other.face.toUpperCase()} {other.title}</span>
+              <span class="ellipsis">{tr("另见")} {other.face.toUpperCase()} {observation(other.title)}</span>
             </button>
           {/each}
         </div>
@@ -503,15 +504,15 @@
     <div class="empty">
       {#if items.length}
         <span
-          >{filter === 'cue' ? '本页暂无转折' : filter === 'pair' ? '本页暂无问答' : '本页暂无明显变化'}</span
+          >{filter === 'cue' ? tr('本页暂无转折') : filter === 'pair' ? tr('本页暂无问答') : tr('本页暂无明显变化')}</span
         >
-        <button class="text-button" onclick={() => setFilter('all')}>查看全部</button>
+        <button class="text-button" onclick={() => setFilter('all')}>{tr("查看全部")}</button>
       {:else}
         <span
           >{notice ||
             (s.running && page.segment === s.item?.segment_id && page.to_ms >= page.right
-              ? '正在积累反应记录'
-              : '本页暂无可比较的反应')}</span
+              ? tr('正在积累反应记录')
+              : tr('本页暂无可比较的反应'))}</span
         >
       {/if}
     </div>
@@ -519,12 +520,12 @@
 {:else}
   <div class="empty" role="status">
     {#if error}
-      <b>反应记录读取失败</b>
-      <span>{error}</span>
-      <button class="text-button" onclick={() => read('open')}><RotateCw size={14} />重试</button>
-      <button class="text-button" onclick={locate}>回到当前播放位置</button>
+      <b>{tr("反应记录读取失败")}</b>
+      <span>{tr(error)}</span>
+      <button class="text-button" onclick={() => read('open')}><RotateCw size={14} />{tr("重试")}</button>
+      <button class="text-button" onclick={locate}>{tr("回到当前播放位置")}</button>
     {:else}
-      <span>正在整理反应记录…</span>
+      <span>{tr("正在整理反应记录…")}</span>
     {/if}
   </div>
 {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import {
     AudioLines,
     ChevronDown,
@@ -87,16 +88,16 @@
   )
   const bodyLabel = $derived(
     posture
-      ? (posture.recent ? '刚才 ' : '') + describe(posture.row)
+      ? (posture.recent ? tr('刚才 ') : '') + describe(posture.row)
       : status === 'unavailable'
-        ? '肢体模型不可用'
+        ? tr('肢体模型不可用')
         : s.pendingFrame
-          ? '当前画面待解析'
+          ? tr('当前画面待解析')
           : detection?.status === 'ambiguous'
-            ? '请点选人脸'
+            ? tr('请点选人脸')
             : detection?.reason === 'face_lost' || (s.multi && !detection)
-              ? '未检测到所选人脸'
-              : '当前未检出动作',
+              ? tr('未检测到所选人脸')
+              : tr('当前未检出动作'),
   )
   let keys = $derived(expressionKeys.filter((key) => !s.temporalActive || key !== 'surprise'))
   let scores = $derived(
@@ -116,8 +117,8 @@
   let sourceTitle = $derived.by(() => {
     const window = face?.data.temporal
     if (window && s.temporalActive)
-      return 'Conv16 ' + formatTime(window.from_ms) + ' – ' + formatTime(window.to_ms) + ' 切换到单帧'
-    return s.singleFrame ? 'Py-Feat，切换到时序' : '连续读数不足，当前显示 Py-Feat 单帧'
+      return 'Conv16 ' + formatTime(window.from_ms) + ' – ' + formatTime(window.to_ms) + tr(' 切换到单帧')
+    return s.singleFrame ? tr('Py-Feat，切换到时序') : tr('连续读数不足，当前显示 Py-Feat 单帧')
   })
   let shifts = $derived(changes(s.allView.emotions ?? []))
   let shiftsOnly = $state(false)
@@ -157,29 +158,29 @@
   let lock = $derived(!s.multi && s.running && session?.backend?.sface)
   let lostLabel = $derived(
     s.faceId
-      ? s.faceId.toUpperCase() + ' 未出镜'
+      ? s.faceId.toUpperCase() + tr(' 未出镜')
       : !lock
-        ? '未检测到人脸'
+        ? tr('未检测到人脸')
         : lock.reason
-          ? '请重新点选人脸'
-          : '正在找回所选人脸',
+          ? tr('请重新点选人脸')
+          : tr('正在找回所选人脸'),
   )
   let label = $derived(
     valid
       ? (heading?.text ?? zh(face?.data.top))
       : detection?.status === 'ambiguous'
-        ? '请点选人脸'
+        ? tr('请点选人脸')
         : req.vision === 'mediapipe' && detection?.status === 'ok'
-          ? '已检测到人脸'
+          ? tr('已检测到人脸')
           : detection?.reason === 'face_lost' || (s.multi && !detection)
             ? lostLabel
             : face?.reason === 'low_quality'
-              ? '画面不清晰'
+              ? tr('画面不清晰')
               : '—',
   )
   const isChange = (row: Change | Signal): row is Change => !('topic' in row)
   let voiceLabel = $derived(
-    (sound?.status === 'ok' && describe(sound)) || (vad?.data.speech ? '说话中' : vad ? '无人说话' : '—'),
+    (sound?.status === 'ok' && describe(sound)) || (vad?.data.speech ? tr('说话中') : vad ? tr('无人说话') : '—'),
   )
   function signed(value?: number | null) {
     return value == null ? '—' : (value > 0 ? '+' : '') + value.toFixed(2)
@@ -247,35 +248,35 @@
   <nav class="read-tabs">
     {#if !single}<button
         class:active={tab === 'changes' || tab === 'events'}
-        onclick={() => switchTab('changes')}>变化</button
+        onclick={() => switchTab('changes')}>{tr("变化")}</button
       >{/if}
     {#if !single}<button
         class:active={tab === 'responses'}
-        title="查看相对个人基线的变化和问答过程"
-        onclick={() => switchTab('responses')}>反应</button
+        title={tr("查看相对个人基线的变化和问答过程")}
+        onclick={() => switchTab('responses')}>{tr("反应")}</button
       >{/if}
-    {#if hasText}<button class:active={tab === 'text'} onclick={() => switchTab('text')}>转写</button>{/if}
+    {#if hasText}<button class:active={tab === 'text'} onclick={() => switchTab('text')}>{tr("转写")}</button>{/if}
     {#if !single && visual}
       <button
         class:active={tab === 'actions'}
-        aria-label="肢体动作"
-        title="查看肢体动作记录"
-        onclick={() => switchTab('actions')}>肢体动作</button
+        aria-label={tr("肢体动作")}
+        title={tr("查看肢体动作记录")}
+        onclick={() => switchTab('actions')}>{tr("肢体动作")}</button
       >
     {/if}
     <button class:active={tab === 'current'} onclick={() => switchTab('current')}
-      >{single ? '当前' : '读数'}</button
+      >{single ? tr('当前') : tr('读数')}</button
     >
     {#if tab === 'events'}<span class="spacer"></span><button
         class="all-back"
-        onclick={() => switchTab('changes')}>返回变化</button
+        onclick={() => switchTab('changes')}>{tr("返回变化")}</button
       >{/if}
   </nav>
   {#if !s.focus && (tab === 'text' || (tab === 'events' && !shiftsOnly)) && (s.speakers.length || selected)}
     <form class="people row" onsubmit={saveName}>
       {#if editing && selected}
         <input
-          aria-label="发言人名称"
+          aria-label={tr("发言人名称")}
           placeholder={speakerLabel(selected)}
           maxlength="32"
           bind:value={draft}
@@ -284,24 +285,24 @@
             if (e.key === 'Escape' && !e.isComposing) editing = false
           }}
         />
-        <button type="submit" disabled={saving} class="icon" aria-label="保存名称" title="保存名称"
+        <button type="submit" disabled={saving} class="icon" aria-label={tr("保存名称")} title={tr("保存名称")}
           ><Check size={16} /></button
         >
         <button
           type="button"
           class="icon"
-          aria-label="取消命名"
-          title="取消命名"
+          aria-label={tr("取消命名")}
+          title={tr("取消命名")}
           onclick={() => (editing = false)}><X size={16} /></button
         >
       {:else}
         <UserRound size={15} />
         <select
-          aria-label="筛选发言人"
+          aria-label={tr("筛选发言人")}
           value={selected}
           onchange={(e) => switchTab(tab, e.currentTarget.value)}
         >
-          <option value="">全部发言人</option>
+          <option value="">{tr("全部发言人")}</option>
           {#each s.speakers as id (id)}
             <option value={id}>{nameOf(id)}</option>
           {/each}
@@ -310,11 +311,11 @@
           <button
             type="button"
             class="text-button rename"
-            aria-label="命名发言人"
+            aria-label={tr("命名发言人")}
             onclick={() => {
               draft = session.speaker_names?.[selected] || ''
               editing = true
-            }}><Pencil size={13} />命名</button
+            }}><Pencil size={13} />{tr("命名")}</button
           >
         {/if}
       {/if}
@@ -336,10 +337,10 @@
       open={(name) => switchTab(name)}
       speaker={selected}
       face={visual
-        ? (s.faceId && label !== lostLabel ? s.faceId.toUpperCase() + ' ' : '') + (smile ? '有笑容' : label)
+        ? (s.faceId && label !== lostLabel ? s.faceId.toUpperCase() + ' ' : '') + (smile ? tr('有笑容') : label)
         : ''}
       faceTip={smile
-        ? '笑容 ' + percent(smile) + ' ' + (heading?.tip ?? label + ' ' + scores[0]?.percent + '%')
+        ? tr('笑容 ') + percent(smile) + ' ' + (heading?.tip ?? label + ' ' + scores[0]?.percent + '%')
         : heading?.tip}
       voice={audio ? voiceLabel : ''}
       action={evidence ? describe(evidence) : undefined}
@@ -359,26 +360,26 @@
             }}
           >
             <span
-              >情绪分析 {run.state === 'checking'
-                ? '整体核对中'
+              >{tr("情绪分析")} {run.state === 'checking'
+                ? tr('整体核对中')
                 : s.global
-                  ? '查看整体核对'
+                  ? tr('查看整体核对')
                   : run.state === 'failed'
-                    ? '请求中断'
+                    ? tr('请求中断')
                     : run.done + ' / ' + run.total}<ChevronRight size={14} /></span
             >
             {#if s.currentInsight}{s.currentInsight}{/if}
           </button>
         {/if}
         {#if session.status === 'failed' && session.error}
-          <div class="notice">{session.error.message}</div>
+          <div class="notice">{tr(session.error.message)}</div>
         {/if}
         {#if s.pendingFrame}
           <div class="waiting">
-            {session.status === 'paused' ? '这段还没解析，恢复任务后可查看读数。' : '正在等待当前画面的读数'}
+            {session.status === 'paused' ? tr('这段还没解析，恢复任务后可查看读数。') : tr('正在等待当前画面的读数')}
             {#if session.progress_ms > req.range.from_ms}
               <button class="text-button" onclick={() => s.returnToAnalysis()}>
-                回到已解析处 {formatTime(session.progress_ms, false)}
+                {tr("回到已解析处")} {formatTime(session.progress_ms, false)}
               </button>
             {/if}
           </div>
@@ -386,31 +387,31 @@
           {#if visual}
             <section class="facial">
               <button class="card-header" onclick={() => (showFace = !showFace)} aria-expanded={showFace}>
-                <ScanFace size={16} />面部表达
+                <ScanFace size={16} />{tr("面部表达")}
                 <span class="spacer"></span>
                 {#if detection?.status === 'ok'}<span class="muted"
-                    >{detection.track_id?.toUpperCase()} 质量 {percent(detection.quality)}</span
+                    >{detection.track_id?.toUpperCase()} {tr("质量")} {percent(detection.quality)}</span
                   >{/if}
                 {#if showFace}<ChevronDown size={14} />{:else}<ChevronRight size={14} />{/if}
               </button>
               {#if showFace}
                 {#if s.multi && s.faceTracks.length && (single || !s.showTimeline)}
                   <label class="pair"
-                    >分析人脸<select value={s.faceChoice} onchange={(e) => s.pickFaceOption(e.currentTarget)}>
-                      <option value="">自动{s.faceId ? ' ' + s.faceId.toUpperCase() : ''}</option>
+                    >{tr("分析人脸")}<select value={s.faceChoice} onchange={(e) => s.pickFaceOption(e.currentTarget)}>
+                      <option value="">{tr("自动")}{s.faceId ? ' ' + s.faceId.toUpperCase() : ''}</option>
                       {#each s.faceOptions as entry}<option value={entry.id}
-                          >人脸 {entry.id.toUpperCase()}</option
+                          >{tr("人脸")} {entry.id.toUpperCase()}</option
                         >{/each}
                       {#if s.faceOptions.length < s.faceTracks.length}
                         <option value="more"
-                          >显示其余轨迹（{s.faceTracks.length - s.faceOptions.length}）</option
+                          >{tr("显示其余轨迹（")}{s.faceTracks.length - s.faceOptions.length}{tr("）")}</option
                         >
-                      {:else if s.includeBrief}<option value="less">收起其余轨迹</option>{/if}
+                      {:else if s.includeBrief}<option value="less">{tr("收起其余轨迹")}</option>{/if}
                     </select></label
                   >
                 {/if}
                 <div class="row summary">
-                  <strong title={smile ? 'Deep32，连续两次笑容分数不低于 70%' : (heading?.tip ?? label)}>
+                  <strong title={smile ? tr('Deep32，连续两次笑容分数不低于 70%') : (heading?.tip ?? label)}>
                     {heading?.primary ?? label}
                   </strong>
                   {#if heading?.score}
@@ -421,12 +422,12 @@
                     <button
                       class="expression-source"
                       title={sourceTitle}
-                      aria-label="切换表情读数来源"
+                      aria-label={tr("切换表情读数来源")}
                       aria-pressed={s.temporalActive}
                       disabled={!s.temporalActive && !s.singleFrame}
                       onclick={() => s.setSingleFrame(!s.singleFrame)}
                     >
-                      {s.temporalActive ? '时序' : '单帧'}
+                      {s.temporalActive ? tr('时序') : tr('单帧')}
                       {#if s.singleFrame || s.temporalActive}<ArrowLeftRight size={12} />{/if}
                     </button>
                   {/if}
@@ -435,7 +436,7 @@
                       class="text-button more"
                       aria-expanded={expanded}
                       onclick={() => (expanded = !expanded)}
-                      >{expanded ? '收起' : '表情分数'} <ChevronDown size={13} /></button
+                      >{expanded ? tr('收起') : tr('表情分数')} <ChevronDown size={13} /></button
                     >
                   {/if}
                 </div>
@@ -443,7 +444,7 @@
                   {#if s.multi && s.faceId && detection?.status !== 'ok' && !single && !s.isRealtime}
                     {@const start = s.faceTracks.find((f) => f.id === s.faceId)?.start_ms}
                     {#if start !== undefined}<button class="text-button" onclick={() => s.seek(start)}
-                        >跳到首次出现 {formatTime(start)}</button
+                        >{tr("跳到首次出现")} {formatTime(start)}</button
                       >{/if}
                   {:else}
                     {secondary ?? ''}
@@ -454,7 +455,7 @@
                       {#each expanded ? keys : [0, 1, 2].map((i) => scores[i]?.key) as name}
                         {@const score = name && valid ? face?.data.scores?.[name] : undefined}
                         <button
-                          title={name ? '查看' + zh(name) + '曲线' : undefined}
+                          title={name ? tr('查看') + zh(name) + tr('曲线') : undefined}
                           disabled={!name}
                           onclick={() => {
                             if (name === 'surprise') s.setSingleFrame(true)
@@ -474,11 +475,11 @@
                       {/each}
                     </div>{/if}
                   <div class="valence">
-                    {#each [['valence', '效价', face?.data.valence], ['arousal', '唤醒度', face?.data.arousal]] as entry}
+                    {#each [['valence', tr('效价'), face?.data.valence], ['arousal', tr('唤醒度'), face?.data.arousal]] as entry}
                       {@const v = entry[2] as number | null}
                       <button
                         class="meter"
-                        title={'查看' + entry[1] + '曲线'}
+                        title={tr('查看') + entry[1] + tr('曲线')}
                         onclick={() => {
                           s.curves = s.showTimeline = true
                           s.metric = String(entry[0])
@@ -498,7 +499,7 @@
                 {/if}
                 <div class="action-row">
                   <button class="text-button detail" onclick={() => (raw = !raw)}
-                    >{raw ? '收起细节' : '动作与姿态'}
+                    >{raw ? tr('收起细节') : tr('动作与姿态')}
                     {#if raw}<ChevronDown size={14} />{:else}<ChevronRight size={14} />{/if}</button
                   >
                   {#if !single && evidence}
@@ -513,12 +514,12 @@
                 </div>
                 {#if raw}
                   <div class="measures angles">
-                    <div>转头 <b>{pose?.yaw_deg == null ? '—' : pose.yaw_deg.toFixed(1) + '°'}</b></div>
-                    <div>俯仰 <b>{pose?.pitch_deg == null ? '—' : pose.pitch_deg.toFixed(1) + '°'}</b></div>
-                    <div>侧倾 <b>{pose?.roll_deg == null ? '—' : pose.roll_deg.toFixed(1) + '°'}</b></div>
+                    <div>{tr("转头")} <b>{pose?.yaw_deg == null ? '—' : pose.yaw_deg.toFixed(1) + '°'}</b></div>
+                    <div>{tr("俯仰")} <b>{pose?.pitch_deg == null ? '—' : pose.pitch_deg.toFixed(1) + '°'}</b></div>
+                    <div>{tr("侧倾")} <b>{pose?.roll_deg == null ? '—' : pose.roll_deg.toFixed(1) + '°'}</b></div>
                     {#each Object.entries(au?.data.values || {}).sort( ([a], [b]) => a.localeCompare(b) ) as [name, val]}
                       <button
-                        title={unitHints[name]}
+                        title={tr(unitHints[name])}
                         onclick={() => {
                           s.curves = s.showTimeline = true
                           s.au = name
@@ -534,10 +535,10 @@
               <section class="posture">
                 <button
                   class="card-header"
-                  title={posture ? bodyTitle(posture.row) : '查看肢体动作记录'}
+                  title={posture ? bodyTitle(posture.row) : tr('查看肢体动作记录')}
                   onclick={() => switchTab('actions')}
                 >
-                  <Hand size={16} color="var(--success)" />肢体动作
+                  <Hand size={16} color="var(--success)" />{tr("肢体动作")}
                   <span class="spacer"></span>
                   <span class="ellipsis" class:detected={!!posture}>{bodyLabel}</span>
                   <ChevronRight size={14} />
@@ -548,7 +549,7 @@
           {#if audio}
             <section class="voice">
               <button class="card-header" onclick={() => (showSound = !showSound)} aria-expanded={showSound}>
-                <AudioLines size={16} />声音表达
+                <AudioLines size={16} />{tr("声音表达")}
                 <span class="spacer"></span>
                 {#if showSound}<ChevronDown size={14} />{:else}<ChevronRight size={14} />{/if}
               </button>
@@ -569,13 +570,13 @@
                   {/if}
                 </div>
                 <div class="measures">
-                  <div>音高<b>{prosody?.f0_hz ? Math.round(prosody.f0_hz) + ' Hz' : '—'}</b></div>
+                  <div>{tr("音高")}<b>{prosody?.f0_hz ? Math.round(prosody.f0_hz) + ' Hz' : '—'}</b></div>
                   <div>
-                    能量<b>{prosody?.rms_dbfs != null ? prosody.rms_dbfs.toFixed(1) + ' dBFS' : '—'}</b>
+                    {tr("能量")}<b>{prosody?.rms_dbfs != null ? prosody.rms_dbfs.toFixed(1) + ' dBFS' : '—'}</b>
                   </div>
                 </div>
                 {#if !visual}<div class="small-text">
-                    {prosody?.pause_ms ? '停顿 ' + (prosody.pause_ms / 1000).toFixed(2) + ' 秒' : ''}
+                    {prosody?.pause_ms ? tr('停顿 ') + (prosody.pause_ms / 1000).toFixed(2) + tr(' 秒') : ''}
                   </div>{/if}
               {/if}
             </section>
@@ -583,13 +584,13 @@
           {#if visual && audio && req.attribution === 'confirmed_single'}
             <section class="combine">
               <div class="row">
-                声画对照<span class="spacer"></span>
+                {tr("声画对照")}<span class="spacer"></span>
                 <span class="badge"
                   >{mood?.data.conflict
-                    ? '表情与语气不同'
+                    ? tr('表情与语气不同')
                     : mood?.data.attribution === 'confirmed_single'
                       ? zh(mood.data.top)
-                      : '分开显示'}</span
+                      : tr('分开显示')}</span
                 >
               </div>
             </section>
@@ -603,14 +604,14 @@
               onclick={() => {
                 shiftsOnly = false
                 switchTab('events')
-              }}>全部</button
+              }}>{tr("全部")}</button
             >
             <button
               class:active={shiftsOnly}
               onclick={() => {
                 shiftsOnly = true
                 switchTab('events')
-              }}>表情变化</button
+              }}>{tr("表情变化")}</button
             >
           </div>
         {/if}
@@ -628,7 +629,7 @@
                 <button
                   class="entry change"
                   class:hot
-                  title="该时段的平均分"
+                  title={tr("该时段的平均分")}
                   onclick={() => s.seek(entry.start_ms, 0, true)}
                 >
                   <span class="time">{formatTime(entry.start_ms)}</span>
@@ -658,27 +659,27 @@
                       />{:else if entry.topic === 'audio.expression'}<AudioLines size={14} />{/if}
                     {#if entry.data.speaker_id && !selected}<b class="by">{nameOf(entry.data.speaker_id)}</b
                       >{/if}
-                    {describe(entry) || (entry.topic === 'audio.expression' ? '语音' : '—')}
+                    {describe(entry) || (entry.topic === 'audio.expression' ? tr('语音') : '—')}
                   </span>
                   {#if tab === 'events' && entry.end_ms > entry.start_ms}<span class="small-text">
-                      {((entry.end_ms - entry.start_ms) / 1000).toFixed(2)} 秒</span
+                      {((entry.end_ms - entry.start_ms) / 1000).toFixed(2)} {tr("秒")}</span
                     >{/if}
                 </button>
                 {#if chosen === entry.event_id && entry.topic === 'face.action'}
                   <div class="evidence">
-                    <div>开始 {formatTime(entry.start_ms)}　峰值 {formatTime(eventTime(entry))}</div>
-                    <div>结束 {formatTime(entry.end_ms)}　强度 {percent(entry.data.strength, 1)}</div>
+                    <div>{tr("开始")} {formatTime(entry.start_ms)}　{tr("峰值")} {formatTime(eventTime(entry))}</div>
+                    <div>{tr("结束")} {formatTime(entry.end_ms)}　{tr("强度")} {percent(entry.data.strength, 1)}</div>
                   </div>
                 {/if}
               {/if}
             {/each}
             {#if rows.length > pageSize}<button class="text-button extra" onclick={() => (pageSize += 100)}
-                >加载更多（剩余 {rows.length - pageSize} 条）</button
+                >{tr("加载更多（剩余")} {rows.length - pageSize} {tr("条）")}</button
               >{/if}
           </div>
         {:else}
           <div class="none">
-            <Clock3 size={24} />{shiftsOnly ? '暂无表情变化' : '暂无事件'}
+            <Clock3 size={24} />{shiftsOnly ? tr('暂无表情变化') : tr('暂无事件')}
           </div>
         {/if}
       {/if}
@@ -690,21 +691,21 @@
   class="rail"
   class:visible={!s.showPanel}
   inert={s.showPanel}
-  aria-label="展开侧栏"
-  title="展开侧栏"
+  aria-label={tr("展开侧栏")}
+  title={tr("展开侧栏")}
   onclick={() => (s.showPanel = true)}
 >
   {#if visual}
     <span class="slot" style:--tone="var(--visual)" title={label}>
       <i><ScanFace size={18} /></i>
-      <b>{s.pendingFrame ? '待解析' : (heading?.primary ?? label)}</b>
+      <b>{s.pendingFrame ? tr('待解析') : (heading?.primary ?? label)}</b>
       <small>{s.pendingFrame ? '' : (heading?.score ?? '')}</small>
     </span>
   {/if}
   {#if audio}
     <span class="slot" style:--tone="var(--audio)" title={voiceLabel}>
       <i><AudioLines size={18} /></i>
-      <b>{s.pendingFrame ? '待解析' : voiceLabel}</b>
+      <b>{s.pendingFrame ? tr('待解析') : voiceLabel}</b>
       <small>{!s.pendingFrame && activeSpeaker && vad?.data.speech ? nameOf(activeSpeaker) : ''}</small>
     </span>
   {/if}
@@ -715,12 +716,12 @@
         >{posture
           ? describe(posture.row)
           : status === 'unavailable'
-            ? '不可用'
+            ? tr('不可用')
             : s.pendingFrame
-              ? '待解析'
+              ? tr('待解析')
               : '—'}</b
       >
-      <small>{posture?.recent ? '刚才' : ''}</small>
+      <small>{posture?.recent ? tr('刚才') : ''}</small>
     </span>
   {/if}
   {#if !single}<span class="clock">{formatTime(s.position, false)}</span>{/if}
@@ -921,6 +922,24 @@
   }
   .read-tabs button.all-back {
     font-size: 12px;
+  }
+  :global(html[lang='en']) .read-tabs {
+    gap: clamp(6px, 2.6cqw, 15px);
+    padding-inline: 12px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 0;
+  }
+  :global(html[lang='en']) .read-tabs button:not(.icon) {
+    flex: none;
+    height: 42px;
+    font-size: clamp(11px, 3.6cqw, 14px);
+  }
+  @container (max-width: 410px) {
+    :global(html[lang='en']) .read-tabs button.all-back {
+      display: none;
+    }
   }
   @container (max-width: 330px) {
     .read-tabs {

@@ -39,7 +39,7 @@ class Stream:
         if pixels > MAX_PIXELS:
             raise ServiceError("ROI_SIZE", "选区超过 4K，请缩小后再试。", 422)
         self.stride = pixels * 4 if "visual" in req.channels else 0
-        self.name = "Local\\EmotionScope." + secrets.token_hex(24)
+        self.name = "Local\\ParaCue." + secrets.token_hex(24)
         self.memory = mmap.mmap(-1, self.stride * 2 + 2 * AUDIO_BYTES, tagname=self.name)
         self.ready = False
         self.closed = False

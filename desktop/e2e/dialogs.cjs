@@ -7,7 +7,7 @@ const assert = require('node:assert/strict')
 async function test() {
   assert.equal(
     path.resolve(process.env.EMOTIONSCOPE_QA_EXE).toLowerCase(),
-    path.resolve(root, '.dev/portable/EmotionScope/EmotionScope.exe').toLowerCase(),
+    path.resolve(root, '.dev/portable/ParaCue/ParaCue.exe').toLowerCase(),
   )
   let app = await openApp({ skipWelcome: false })
   try {

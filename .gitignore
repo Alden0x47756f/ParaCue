@@ -4,6 +4,8 @@
 /.claude/
 /.vscode/
 /.idea/
+/ParaCue.exe
+/paracue-cli.exe
 /EmotionScope.exe
 /emotionscope-cli.exe
 /dist/

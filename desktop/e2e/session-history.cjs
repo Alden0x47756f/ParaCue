@@ -12,7 +12,7 @@ const seconds = long ? 10 : 5
 const endMs = long ? 35000 : 17000
 const marks = [0, 2, 3].map((i) => i * seconds * 1000)
 async function main() {
-  assert.equal(process.env.EMOTIONSCOPE_QA_EXE, path.join(qa, 'EmotionScope.exe'))
+  assert.equal(process.env.EMOTIONSCOPE_QA_EXE, path.join(qa, 'ParaCue.exe'))
   const tmp = fs.mkdtempSync(path.join(scratch, 'session-fixture-'))
   const file = path.join(tmp, '真实讨论.mkv')
   fs.copyFileSync(input, file)

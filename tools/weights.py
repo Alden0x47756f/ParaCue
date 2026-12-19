@@ -35,11 +35,14 @@ def fetch(url, out):
         "media.githubusercontent.com",
     }:
         raise ValueError("Unexpected download origin")
+    print("Downloading", out.name, flush=True)
     with urlopen(url, timeout=90) as response, out.open("xb") as stream:
         while block := response.read(1024 * 1024):
             if stream.tell() + len(block) > 2**31:
                 raise ValueError("Model archive too large")
             stream.write(block)
+            if stream.tell() % (64 * 1024**2) == 0:
+                print(f"  {stream.tell() // 1024**2} MiB", flush=True)
 
 
 def install_verified(row, source, dest):

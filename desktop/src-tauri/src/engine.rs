@@ -42,7 +42,7 @@ impl Endpoint {
         let request =
             serde_json::to_vec(&json!({"v":1,"token":self.token,"method":method,"params":args}))
                 .map_err(|_| offline())?;
-        if self.v != 1 || !self.pipe.starts_with(r"\\.\pipe\EmotionScope.") || request.len() > MAX {
+        if self.v != 1 || !self.pipe.starts_with(r"\\.\pipe\ParaCue.") || request.len() > MAX {
             return Err(err("INVALID_ENDPOINT", "管道版本或长度错误。"));
         }
         // First-time CUDA initialization can hold the engine's interpreter lock.
@@ -139,7 +139,7 @@ impl Engine {
                 .and_then(|b| serde_json::from_slice::<Endpoint>(&b).ok())
             {
                 if let Ok(v) = endpoint.json("hello", &json!({})) {
-                    if v["pid"] == endpoint.pid && v["app"] == "EmotionScope" && v["v"] == 1 {
+                    if v["pid"] == endpoint.pid && v["app"] == "ParaCue" && v["v"] == 1 {
                         endpoint.json("attach", &json!({"pid":std::process::id()}))?;
                         *active = Some(endpoint.clone());
                         return Ok(endpoint);

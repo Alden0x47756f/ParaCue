@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount, onDestroy } from 'svelte'
   import { Cloud, LoaderCircle, ArrowUpRight, Settings2 } from '@lucide/svelte'
   import { studio as s } from './studio.svelte'
@@ -32,10 +33,10 @@
   let validation = $derived(
     !(left >= low && right <= high && right > left)
       ? limits
-        ? '请选择同一连续片段内的范围。'
-        : '请选择有效的时间范围。'
+        ? tr('请选择同一连续片段内的范围。')
+        : tr('请选择有效的时间范围。')
       : right - left > 600000
-        ? '单次最多分析 10 分钟'
+        ? tr('单次最多分析 10 分钟')
         : '',
   )
   let report = $state.raw(s.fromTimeline ? undefined : previous)
@@ -99,7 +100,7 @@
     saving = true
     error = ''
     try {
-      if (!editor.dirty && !editor.active) throw Error('请填写模型名称和接口地址。')
+      if (!editor.dirty && !editor.active) throw Error(tr('请填写模型名称和接口地址。'))
       await editor.save()
       await editor.load()
       editing = false
@@ -146,14 +147,14 @@
 </script>
 
 {#if !editing && item.model_run}
-  <nav class="tabs modes" aria-label="情绪分析模式">
+  <nav class="tabs modes" aria-label={tr("情绪分析模式")}>
     <button
       class:active={s.reportPage === 'review'}
       disabled={!!ticket || !!editor.ticket}
       onclick={() => {
         s.reportPage = 'review'
         error = ''
-      }}>片段概览</button
+      }}>{tr("片段概览")}</button
     >
     <button
       class:active={s.reportPage === 'intervals'}
@@ -161,12 +162,12 @@
       onclick={() => {
         s.reportPage = 'intervals'
         error = ''
-      }}>分段与整体</button
+      }}>{tr("分段与整体")}</button
     >
   </nav>
 {/if}
 {#snippet inferenceNote()}
-  <p class="small-text inference-note">内容根据台词、表情、动作和语气推测，请酌情参考。</p>
+  <p class="small-text inference-note">{tr("内容根据台词、表情、动作和语气推测，请酌情参考。")}</p>
 {/snippet}
 {#if !editing && item.model_run && s.reportPage === 'intervals'}
   <IntervalReport {jump} {close} {inferenceNote} />
@@ -177,10 +178,10 @@
       {report.model} {formatTime(report.from_ms)} – {formatTime(
         report.to_ms,
       )}{#if report.speech_count !== undefined}
-        {' '}{report.speech_count} 条完整台词{/if}
+        {' '}{report.speech_count} {tr("条完整台词")}{/if}
     </div>
     {#if !report.moments.length}
-      <p>没有筛出值得回看的片段。</p>
+      <p>{tr("没有筛出值得回看的片段。")}</p>
     {:else if report.moments.length !== 1 || report.summary !== report.moments[0].interpretation}
       <p>{report.summary}</p>
     {/if}
@@ -197,15 +198,15 @@
     {/each}
   </div>
   <footer>
-    <button class="secondary" onclick={() => (report = undefined)}>更换范围</button>
-    <button class="primary" onclick={close}>完成</button>
+    <button class="secondary" onclick={() => (report = undefined)}>{tr("更换范围")}</button>
+    <button class="primary" onclick={close}>{tr("完成")}</button>
   </footer>
 {:else if !editor.saved && !editor.invalid}
   <LoaderCircle size={18} class="spin" />
 {:else if editing || !editor.active}
   <div class="stack">
     <CloudForm {editor} />
-    {#if error}<div class="risk" role="alert">{error}</div>{/if}
+    {#if error}<div class="risk" role="alert">{tr(error)}</div>{/if}
   </div>
   <footer>
     <button
@@ -216,10 +217,10 @@
           editing = false
           error = ''
         } else close()
-      }}>取消</button
+      }}>{tr("取消")}</button
     >
     <button class="primary" disabled={!!editor.ticket || saving || editor.invalid} onclick={save}
-      >保存配置</button
+      >{tr("保存配置")}</button
     >
   </footer>
 {:else}
@@ -231,7 +232,7 @@
         editing = true
         error = ''
       }}
-      title="更改模型配置"
+      title={tr("更改模型配置")}
     >
       <Cloud size={20} />
       <span class="destination"
@@ -242,27 +243,27 @@
       <span class="spacer"></span><Settings2 size={16} />
     </button>
     <div class="row range">
-      {s.selection ? '时间轴选区' : '分析范围'}{#if item.segment_id > 0}
-        {' '}片段 {segment + 1}{/if}
+      {s.selection ? tr('时间轴选区') : tr('分析范围')}{#if item.segment_id > 0}
+        {' '}{tr("片段")} {segment + 1}{/if}
       <span class="spacer"></span>
-      <input disabled={!!ticket} aria-label="分析起点" bind:value={begin} />至
-      <input disabled={!!ticket} aria-label="分析终点" bind:value={finish} />
+      <input disabled={!!ticket} aria-label={tr("分析起点")} bind:value={begin} />{tr("至")}
+      <input disabled={!!ticket} aria-label={tr("分析终点")} bind:value={finish} />
     </div>
     <p class="small-text">
-      {#if lines === 0}选区内暂无完整台词，将仅发送已有声画统计。{:else if lines !== undefined}将发送 {lines} 条完整台词、发言人编号和声画统计。{:else}将发送选区内的完整台词、发言人编号和声画统计。{/if}原始音视频留在本机。
+      {#if lines === 0}{tr("选区内暂无完整台词，将仅发送已有声画统计。")}{:else if lines !== undefined}{tr("将发送")} {lines} {tr("条完整台词、发言人编号和声画统计。")}{:else}{tr("将发送选区内的完整台词、发言人编号和声画统计。")}{/if}{tr("原始音视频留在本机。")}
     </p>
     {#if lines === 0 || repairing}<Captions {segment} />{/if}
     {#if error || validation || lineError}<div class="risk" role="alert">
-        {error || validation || lineError}
+        {tr(error || validation || lineError)}
       </div>{/if}
   </div>
   <footer>
     {#if ticket}
-      <LoaderCircle size={16} class="spin" />正在分析
-      <button class="secondary" onclick={() => cancelCloud(ticket)}>取消请求</button>
+      <LoaderCircle size={16} class="spin" />{tr("正在分析")}
+      <button class="secondary" onclick={() => cancelCloud(ticket)}>{tr("取消请求")}</button>
     {:else}
-      <button class="secondary" onclick={close}>取消</button>
-      <button class="primary" disabled={!!validation || s.item?.repairing} onclick={run}>发送并分析</button>
+      <button class="secondary" onclick={close}>{tr("取消")}</button>
+      <button class="primary" disabled={!!validation || s.item?.repairing} onclick={run}>{tr("发送并分析")}</button>
     {/if}
   </footer>
 {/if}

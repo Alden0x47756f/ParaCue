@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { studio as s } from './studio.svelte'
   import { host, rpc, zh, type Settings } from './api'
   let { close }: { close: () => void } = $props()
@@ -6,18 +7,18 @@
   let failed = $state([...s.failedKeys])
   let unavailable = $derived(Object.values(keys).filter((key) => key && failed.includes(key.trim())))
   let saving = $state(false)
-  const local = [
-    ['Ctrl + O', '导入文件'],
-    ['空格', '播放或暂停'],
-    ['←  /  →', '逐帧查看'],
-    ['Shift + ←  /  →', '前后移动 5 秒'],
-    ['鼠标滚轮', '以指针位置缩放时间轴'],
-    ['A  /  D', '左右平移可见范围的 10%'],
-    ['左键拖动', '在时间轴选择时段'],
-    ['右键', '在进度条或时间轴当前位置添加标记'],
-    ['M', '添加带备注的标记'],
-    ['Esc', '关闭弹窗或取消选区'],
-  ]
+  const local = $derived([
+    ['Ctrl + O', tr('导入文件')],
+    [tr('空格'), tr('播放或暂停')],
+    ['←  /  →', tr('逐帧查看')],
+    ['Shift + ←  /  →', tr('前后移动 5 秒')],
+    [tr('鼠标滚轮'), tr('以指针位置缩放时间轴')],
+    ['A  /  D', tr('左右平移可见范围的 10%')],
+    [tr('左键拖动'), tr('在时间轴选择时段')],
+    [tr('右键'), tr('在进度条或时间轴当前位置添加标记')],
+    ['M', tr('添加带备注的标记')],
+    ['Esc', tr('关闭弹窗或取消选区')],
+  ])
 
   function record(e: KeyboardEvent, name: string) {
     if (e.isComposing || e.key === 'Tab' || e.key === 'Escape') return
@@ -51,7 +52,7 @@
       .map((k) => k.toLowerCase())
     s.error = null
     if (new Set(values).size !== values.length) {
-      s.fail(new Error('两个操作用了同一组按键，请更换其中一个。'))
+      s.fail(new Error(tr('两个操作用了同一组按键，请更换其中一个。')))
       saving = false
       return
     }
@@ -81,7 +82,7 @@
     void save()
   }}
 >
-  <h3>全局快捷键</h3>
+  <h3>{tr("全局快捷键")}</h3>
   {#each Object.keys(keys) as name}
     <label class="pair"
       >{zh(name)}
@@ -91,23 +92,23 @@
         aria-invalid={unavailable.includes(keys[name])}
         aria-describedby={unavailable.includes(keys[name]) ? 'key-error' : undefined}
         oninput={() => (s.error = null)}
-        placeholder="未设置"
+        placeholder={tr("未设置")}
         disabled={saving}
         onfocus={(e) => e.currentTarget.select()}
         onkeydown={(e) => record(e, name)}
       />
     </label>
   {/each}
-  {#if unavailable.length && !s.error}<p id="key-error">标出的按键不可用，请更换或清空。</p>{/if}
+  {#if unavailable.length && !s.error}<p id="key-error">{tr("标出的按键不可用，请更换或清空。")}</p>{/if}
   <details>
-    <summary>工作台操作</summary>
+    <summary>{tr("工作台操作")}</summary>
     {#each local as [key, name]}
       <div class="row">{name}<span class="spacer"></span><kbd>{key}</kbd></div>
     {/each}
   </details>
   <footer>
-    <button type="button" class="secondary" onclick={close}>取消</button>
-    <button class="primary" disabled={saving || !s.settings}>保存</button>
+    <button type="button" class="secondary" onclick={close}>{tr("取消")}</button>
+    <button class="primary" disabled={saving || !s.settings}>{tr("保存")}</button>
   </footer>
 </form>
 

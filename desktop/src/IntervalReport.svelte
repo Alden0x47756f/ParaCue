@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import FocusTitle from './FocusTitle.svelte'
   import type { Snippet } from 'svelte'
   import { studio as s } from './studio.svelte'
@@ -15,15 +16,15 @@
   let showDrafts = $state(false)
   let highlights = $derived(expanded ? s.selectedParts : s.visibleParts)
   let failure = $derived(s.parts.find((p) => p.error)?.error)
-  const labels = {
-    waiting: '等待解析',
-    running: '分段分析中',
-    checking: '整体核对中',
-    completed: '整体核对完成',
-    failed: '分析中断',
-    interrupted: '上次退出时中断',
-    stopped: '已停止',
-  }
+  const labels = $derived({
+    waiting: tr('等待解析'),
+    running: tr('分段分析中'),
+    checking: tr('整体核对中'),
+    completed: tr('整体核对完成'),
+    failed: tr('分析中断'),
+    interrupted: tr('上次退出时中断'),
+    stopped: tr('已停止'),
+  })
   const stop = () =>
     s.task(async () => {
       await rpc('cloud', { action: 'stop_intervals', id: s.item!.id })
@@ -34,25 +35,25 @@
 {#if s.global?.moments.length || ((!s.global || showDrafts) && highlights.length)}
   {@render inferenceNote()}
 {/if}
-<section class="stack" aria-label="分段与整体">
+<section class="stack" aria-label={tr("分段与整体")}>
   <div class="row">
     <strong
       >{#if run.state === 'completed'}<FocusTitle text={labels[run.state]} />{:else}{labels[
           run.state
         ]}{/if}</strong
     ><span class="spacer"></span>
-    <span class="small-text">{run.model} 每 {run.interval} 秒 {run.done} / {run.total}</span>
+    <span class="small-text">{run.model} {tr("每")} {run.interval} {tr("秒")} {run.done} / {run.total}</span>
   </div>
   {#if run.failed || run.skipped}
     <small
-      >{[run.failed && `请求失败 ${run.failed} 段`, run.skipped && `缺少观测 ${run.skipped} 段`]
+      >{[run.failed && tr("请求失败 {0} 段", run.failed), run.skipped && tr("缺少观测 {0} 段", run.skipped)]
         .filter(Boolean)
-        .join('，')}{#if failure && !run.error}
-        ，{failure}{/if}</small
+        .join(tr('，'))}{#if failure && !run.error}
+        {tr("，")}{tr(failure)}{/if}</small
     >
   {/if}
-  {#if run.error}<p class="risk">{run.error}</p>{/if}
-  {#if run.compact}<small>整体核对使用了压缩后的分段线索。</small>{/if}
+  {#if run.error}<p class="risk">{tr(run.error)}</p>{/if}
+  {#if run.compact}<small>{tr("整体核对使用了压缩后的分段线索。")}</small>{/if}
   {#if s.global}
     {#if s.global.moments.length}
       <article>
@@ -72,17 +73,17 @@
         {/each}
       </article>
     {:else}
-      <p>没有筛出值得回看的片段。</p>
+      <p>{tr("没有筛出值得回看的片段。")}</p>
     {/if}
   {/if}
   {#if s.selectedParts.length}
     <div class="row">
       {#if s.global}
         <button class="text-button" aria-expanded={showDrafts} onclick={() => (showDrafts = !showDrafts)}>
-          {showDrafts ? '收起分段初判' : '查看分段初判'}
+          {showDrafts ? tr('收起分段初判') : tr('查看分段初判')}
         </button>
       {:else if highlights.length}
-        <strong>分段初判</strong>
+        <strong>{tr("分段初判")}</strong>
       {/if}
       <span class="spacer"></span>
       {#if (!s.global || showDrafts) && s.visibleParts.length !== s.selectedParts.length}
@@ -91,7 +92,7 @@
           onclick={() => {
             expanded = !expanded
             count = 60
-          }}>{expanded ? '只看已播放' : '显示全部分段'}</button
+          }}>{expanded ? tr('只看已播放') : tr('显示全部分段')}</button
         >
       {/if}
     </div>
@@ -106,14 +107,14 @@
         </button>
       {/each}
       {#if count < highlights.length}
-        <button class="text-button" onclick={() => (count += 60)}>查看更多</button>
+        <button class="text-button" onclick={() => (count += 60)}>{tr("查看更多")}</button>
       {/if}
     {/if}
   {/if}
 </section>
 <footer>
-  {#if modelBusy(s.item)}<button class="secondary" onclick={stop}>停止模型请求</button>{/if}
-  <button class="primary" onclick={close}>关闭</button>
+  {#if modelBusy(s.item)}<button class="secondary" onclick={stop}>{tr("停止模型请求")}</button>{/if}
+  <button class="primary" onclick={close}>{tr("关闭")}</button>
 </footer>
 
 <style>

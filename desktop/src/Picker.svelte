@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount, tick } from 'svelte'
   import {
     ArrowLeft,
@@ -34,7 +35,7 @@
   let { request }: { request: Picker } = $props()
   let saving = $derived(request.kind === 'save')
   let folder = $derived(request.kind === 'folder')
-  let label = $derived(saving ? '保存' : folder ? '选择文件夹' : '打开')
+  let label = $derived(saving ? tr('保存') : folder ? tr('选择文件夹') : tr('打开'))
   let result = $state.raw<Listing>()
   let loading = $state(false)
   let error = $state('')
@@ -95,7 +96,7 @@
       clearSelection()
       if (next.file) {
         const index = next.entries.findIndex((e) => e.name === next.file)
-        if (index < 0 || folder) error = folder ? '请选择文件夹。' : '请选择支持的文件格式。'
+        if (index < 0 || folder) error = folder ? tr('请选择文件夹。') : tr('请选择支持的文件格式。')
         else {
           if (saving) name = next.file
           selected = [next.file]
@@ -169,12 +170,12 @@
         /\.$/.test(base) ||
         /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(base)
       ) {
-        error = '请换一个文件名。'
+        error = tr('请换一个文件名。')
         return
       }
       const file = base.toLowerCase().endsWith(ext) ? base : base + ext
       if (result.entries.some((e) => e.name.toLowerCase() === file.toLowerCase())) {
-        error = '已有同名文件，请换一个文件名。'
+        error = tr('已有同名文件，请换一个文件名。')
         return
       }
       finish([join(file)])
@@ -206,23 +207,23 @@
 <div class="row toolbar">
   <button
     class="icon small"
-    title="返回"
-    aria-label="返回"
+    title={tr("返回")}
+    aria-label={tr("返回")}
     disabled={!previous.length || loading}
     onclick={() => load(previous.at(-1), true)}><ArrowLeft size={16} /></button
   >
   <button
     class="icon small"
-    title="上一级"
-    aria-label="上一级"
+    title={tr("上一级")}
+    aria-label={tr("上一级")}
     disabled={!result?.parent || loading}
     onclick={() => load(result?.parent ?? undefined)}><ArrowUp size={16} /></button
   >
   <div class="address">
     <input
-      aria-label="文件夹路径"
+      aria-label={tr("文件夹路径")}
       bind:value={path}
-      placeholder="输入文件夹路径"
+      placeholder={tr("输入文件夹路径")}
       disabled={loading}
       onfocus={(e) => e.currentTarget.select()}
       onkeydown={(e) => {
@@ -235,19 +236,19 @@
   </div>
   <label class="search-box">
     <Search size={14} /><input
-      aria-label="搜索当前文件夹"
-      placeholder="搜索"
+      aria-label={tr("搜索当前文件夹")}
+      placeholder={tr("搜索")}
       bind:value={search}
       oninput={clearSelection}
     />
   </label>
 </div>
 <div class="browse">
-  <nav aria-label="常用位置">
+  <nav aria-label={tr("常用位置")}>
     {#each result?.places ?? [] as [key, dir]}
       {@const Icon = shortcuts[key] || HardDrive}
       <button title={dir} class:active={dir === result?.path} disabled={loading} onclick={() => load(dir)}>
-        <Icon size={16} />{key}
+        <Icon size={16} />{tr(key)}
       </button>
     {/each}
   </nav>
@@ -282,18 +283,18 @@
         </button>
       {:else}
         <div class="blank">
-          {error ? '' : search ? '没有匹配的文件' : folder ? '没有子文件夹' : '这个文件夹里没有可选文件'}
+          {error ? '' : search ? tr('没有匹配的文件') : folder ? tr('没有子文件夹') : tr('这个文件夹里没有可选文件')}
         </div>
       {/each}
     {/if}
   </div>
 </div>
-{#if error}<p role="alert">{error}</p>{/if}
+{#if error}<p role="alert">{tr(error)}</p>{/if}
 <footer>
   {#if saving}
     <label class="row file"
-      >文件名 <input
-        aria-label="文件名"
+      >{tr("文件名")} <input
+        aria-label={tr("文件名")}
         bind:value={name}
         maxlength="240"
         oninput={() => {
@@ -308,17 +309,17 @@
   {:else}
     <span class="ellipsis summary"
       >{selected.length > 1
-        ? '已选 ' + selected.length + ' 个文件'
+        ? tr('已选 ') + selected.length + tr(' 个文件')
         : (selected[0] ?? (folder ? result?.path : request.filter?.name))}</span
     >
   {/if}
-  <button class="secondary" onclick={dismiss}>取消</button>
+  <button class="secondary" onclick={dismiss}>{tr("取消")}</button>
   <button
     class="primary"
     onclick={submit}
     disabled={loading || (!changedPath && (saving ? !name.trim() : !folder && !selected.length))}
   >
-    {changedPath ? '前往' : chosenFolder && !folder ? '打开' : label}
+    {changedPath ? tr('前往') : chosenFolder && !folder ? tr('打开') : label}
   </button>
 </footer>
 

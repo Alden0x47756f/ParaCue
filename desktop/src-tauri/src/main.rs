@@ -22,6 +22,21 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 static CLOSING: AtomicBool = AtomicBool::new(false);
 static SUB: AtomicU64 = AtomicU64::new(0);
 
+struct TrayItems([MenuItem<tauri::Wry>; 4]);
+
+#[tauri::command]
+fn tray_language(items: State<'_, TrayItems>, english: bool) -> Result<(), String> {
+    let labels = if english {
+        ["Open ParaCue", "Pause or resume", "End current analysis", "Quit"]
+    } else {
+        ["打开 ParaCue", "暂停或恢复", "结束当前分析", "退出"]
+    };
+    for (item, label) in items.0.iter().zip(labels) {
+        item.set_text(label).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
 fn show(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.set_focusable(true);
@@ -304,6 +319,7 @@ fn main() {
             watch,
             unwatch,
             window_action,
+            tray_language,
             shortcuts,
             startup_files,
             capture::capture_devices,
@@ -315,13 +331,14 @@ fn main() {
         ])
         .setup(move |app| {
             drop_file::install(&app.get_webview_window("main").expect("main window"))?;
-            let restore = MenuItem::with_id(app, "open", "打开 EmotionScope", true, None::<&str>)?;
+            let restore = MenuItem::with_id(app, "open", "打开 ParaCue", true, None::<&str>)?;
             let pause = MenuItem::with_id(app, "pause", "暂停或恢复", true, None::<&str>)?;
             let stop = MenuItem::with_id(app, "finish", "结束当前分析", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "exit", "退出", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&restore, &pause, &stop, &quit])?;
+            app.manage(TrayItems([restore, pause, stop, quit]));
             TrayIconBuilder::new()
-                .tooltip("EmotionScope")
+                .tooltip("ParaCue")
                 .icon(app.default_window_icon().unwrap().clone())
                 .menu(&menu)
                 .show_menu_on_left_click(false)
@@ -362,7 +379,7 @@ fn main() {
             }
         })
         .build(context)
-        .expect("无法启动 EmotionScope");
+        .expect("无法启动 ParaCue");
     app.run(move |_, event| {
         if let tauri::RunEvent::Exit = event {
             engine.shutdown();

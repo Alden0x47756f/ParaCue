@@ -2,3 +2,4 @@
 *.safetensors binary
 *.npz binary
 engine/src/emotionscope/analysis/segment_v1.json -text
+Setup-Models.cmd text eol=crlf

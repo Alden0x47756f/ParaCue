@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount } from 'svelte'
   import type { Rect } from './api'
   let {
@@ -54,7 +55,7 @@
     bind:this={canvas}
     width={pw}
     height={ph}
-    aria-label="拖动框选窗口里的画面"
+    aria-label={tr("拖动框选窗口里的画面")}
     onpointerdown={(e) => {
       if (e.button !== 0 || drag) return
       canvas.setPointerCapture(e.pointerId)
@@ -87,14 +88,14 @@
   <span class="small-text"
     >{rect
       ? !valid && !drag
-        ? '选区宽高至少 48 像素'
+        ? tr('选区宽高至少 48 像素')
         : rect.w + ' × ' + rect.h + ' px'
-      : '拖动框选要分析的区域'}</span
+      : tr('拖动框选要分析的区域')}</span
   >
   <span class="spacer"></span>
-  <button class="text-button" onclick={() => (rect = { x: 0, y: 0, w: width, h: height })}>整个窗口</button>
-  <button class="secondary" onclick={cancel}>返回</button>
-  <button class="primary" onclick={submit} disabled={!valid || !!drag}>确认选区</button>
+  <button class="text-button" onclick={() => (rect = { x: 0, y: 0, w: width, h: height })}>{tr("整个窗口")}</button>
+  <button class="secondary" onclick={cancel}>{tr("返回")}</button>
+  <button class="primary" onclick={submit} disabled={!valid || !!drag}>{tr("确认选区")}</button>
 </footer>
 
 <style>

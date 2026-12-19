@@ -1,3 +1,4 @@
+import { tr } from './i18n.svelte'
 import type { Signal, Topic, Turn } from './api'
 import { expressionKeys, type ExpressionBin } from './expressionChart'
 
@@ -173,7 +174,7 @@ export function splitCaption(row: Signal): Cue[] {
 }
 
 export function speakerLabel(id: string, names?: Record<string, string>) {
-  return names?.[id] || '发言人 ' + id.slice(1)
+  return names?.[id] || tr('发言人 ') + id.slice(1)
 }
 
 export function speakerIds(...lists: Signal[][]) {
@@ -237,7 +238,7 @@ export function captionAt(
       : splitCaption(row).findLast((c) => c.start <= now)?.text
   if (!text) return ''
   const id = row.data.speaker_id
-  return id && (multiple || names?.[id]) ? speakerLabel(id, names) + '　' + text : text
+  return id && (multiple || names?.[id]) ? speakerLabel(id, names) + tr('　') + text : text
 }
 
 export type Change = {

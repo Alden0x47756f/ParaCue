@@ -2,7 +2,7 @@
   import { onDestroy } from 'svelte'
   import logo from './mark.svg'
 
-  const name = 'EmotionScope'
+  const name = 'ParaCue'
   const rest = 10_000
   const spring = 260
   let lockup: HTMLSpanElement
@@ -101,7 +101,7 @@
   class:returning={phase === 'returning'}
   class:straightening={phase === 'idle'}
   disabled={phase === 'gone'}
-  aria-label="EmotionScope"
+  aria-label="ParaCue"
   onclick={click}
 >
   <span class="lockup" aria-hidden="true" bind:this={lockup}>

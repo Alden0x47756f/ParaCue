@@ -1,3 +1,4 @@
+import { tr } from './i18n.svelte'
 import { describe, eventTime, zh, type MetricKey, type Overview, type Turn } from './api'
 import type { Span } from './coverage'
 import { bodyRecords } from './body'
@@ -42,30 +43,30 @@ export const metricName: Record<MetricKey, string> = {
 }
 export function measure(key: MetricKey, v: number, delta = false) {
   const sign = delta && v > 0 ? '+' : ''
-  if (key === 'response') return sign + (v / 1000).toFixed(2) + ' 秒'
+  if (key === 'response') return sign + (v / 1000).toFixed(2) + tr(' 秒')
   if (key === 'energy') return sign + v.toFixed(1) + (delta ? ' dB' : ' dBFS')
-  if (key === 'rate') return sign + v.toFixed(1) + ' 字/秒'
+  if (key === 'rate') return sign + v.toFixed(1) + tr(' 字/秒')
   return sign + Math.round(v) + ' Hz'
 }
 export function voiceChange(t: Turn) {
   for (const k of ['response', 'pitch', 'energy', 'rate'] as const) {
     const v = t.metrics[k]
-    if (v?.changed && v.delta != null) return metricName[k] + ' ' + measure(k, v.delta, true)
+    if (v?.changed && v.delta != null) return tr(metricName[k]) + ' ' + measure(k, v.delta, true)
   }
   const m = t.contour
   if (!m) return ''
   return m.key === 'pitch'
     ? m.to > m.from
-      ? '音高上扬'
-      : '音高下降'
+      ? tr('音高上扬')
+      : tr('音高下降')
     : m.to > m.from
-      ? '声音变响'
-      : '声音变轻'
+      ? tr('声音变响')
+      : tr('声音变轻')
 }
 
 export function turnPause(t: Turn) {
-  if (t.overlap_ms != null) return '重叠 ' + measure('response', t.overlap_ms)
-  if (t.latency_ms != null) return '间隔 ' + measure('response', t.latency_ms)
+  if (t.overlap_ms != null) return tr('重叠 ') + measure('response', t.overlap_ms)
+  if (t.latency_ms != null) return tr('间隔 ') + measure('response', t.latency_ms)
   return ''
 }
 
@@ -107,14 +108,14 @@ function describeMoment(m: Moment, includeVoice = true) {
       m.title =
         first.text.split(' → ')[0] + ' → ' + first.text.split(' → ')[1] + ' → ' + first.text.split(' → ')[0]
     } else if (sound && first.face && unique.length === 1) {
-      m.title = unique[0] + '、' + sound
-    } else m.title = unique.slice(0, 2).join('、')
+      m.title = unique[0] + tr('、') + sound
+    } else m.title = unique.slice(0, 2).join(tr('、'))
     m.at = events[0].at
   } else if (sound) {
     m.title = sound
     m.at = m.turn?.contour?.at_ms ?? m.start
   } else if (m.cues.length > 1) {
-    m.title = '眨眼 × ' + m.cues.length
+    m.title = tr('眨眼 × ') + m.cues.length
   }
   return m
 }
@@ -158,7 +159,7 @@ export function collectMoments(view: Overview, ranges?: Span[]) {
     const { event_id: id, segment_id: segment = 0, start_ms: start, end_ms: end } = ev
     if (ev.topic === 'user.marker') {
       const stamp = row(id, segment, start, start, Math.max(end, start + 1))
-      stamp.cues.push({ id, segment, at: start, start, end, kind: 'marker', text: describe(ev) || '标记' })
+      stamp.cues.push({ id, segment, at: start, start, end, kind: 'marker', text: describe(ev) || tr('标记') })
       all.push(stamp)
     } else if (ev.topic === 'face.action' || ev.topic === 'body.action') {
       cues.push({

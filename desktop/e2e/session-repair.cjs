@@ -6,7 +6,7 @@ const path = require('node:path')
 const file = path.join(scratch, 'llm-eval015', 'discussion.mkv')
 const qa = path.join(scratch, 'work-qa016')
 async function main() {
-  assert.equal(process.env.EMOTIONSCOPE_QA_EXE, path.join(qa, 'EmotionScope.exe'))
+  assert.equal(process.env.EMOTIONSCOPE_QA_EXE, path.join(qa, 'ParaCue.exe'))
   let app = await openApp()
   const button = (name) => app.page.getByRole('button', { name, exact: true }).first()
   async function reopen() {

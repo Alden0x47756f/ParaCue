@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onDestroy } from 'svelte'
 
   let { status, onclick }: { status: string; onclick: () => void } = $props()
   const statusId = $props.id()
-  const action = '重新分析'
+  const action = $derived(tr('重新分析'))
   // Only the unresolved suffix changes, even if the pointer has left.
   const steps = [
     [40, 0],
@@ -44,7 +45,7 @@
       }
       // Skip stale frames after a busy render instead of slowing down the reveal.
       while (index < steps.length && steps[index][0] <= elapsed) {
-        resolved = steps[index++][1]
+        resolved = Math.round((steps[index++][1] / 4) * action.length)
         tail = Array.from(
           { length: action.length - resolved },
           () => symbols.splice(Math.floor(Math.random() * symbols.length), 1)[0],
@@ -110,8 +111,15 @@
   }
   .slots {
     display: grid;
-    grid-template-columns: repeat(4, 1em);
+    grid-auto-flow: column;
+    grid-auto-columns: 1em;
     text-align: center;
+  }
+  :global(html[lang='en']) button {
+    width: 104px;
+  }
+  :global(html[lang='en']) .slots {
+    grid-auto-columns: 0.62em;
   }
   .symbol {
     font-family: Consolas, monospace;

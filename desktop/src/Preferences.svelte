@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onDestroy, tick, untrack } from 'svelte'
   import ThemeArt from './ThemeArt.svelte'
   import CloudForm from './CloudForm.svelte'
@@ -82,13 +83,13 @@
     resize?.cancel()
     if (appearance.theme !== savedTheme) previewTheme(savedTheme)
   })
-  let tabs = [
-    ['analysis', '分析'],
-    ['data', '存储与联网'],
-    ['models', '模型'],
-    ['cloud', '大模型'],
-    ['theme', '外观'],
-  ]
+  let tabs = $derived([
+    ['analysis', tr('分析')],
+    ['data', tr('存储与联网')],
+    ['models', tr('模型')],
+    ['cloud', tr('大模型')],
+    ['theme', tr('外观')],
+  ])
   async function models() {
     waiting = true
     try {
@@ -146,8 +147,8 @@
         {#if tab === 'analysis'}
           <Devices config={settings} set={(v) => Object.assign(settings, v)} />
           <label class="pair"
-            >默认人脸分析<select bind:value={settings.subject}>
-              <option value="single">单人跟踪</option><option value="multi">多人分别分析</option>
+            >{tr("默认人脸分析")}<select bind:value={settings.subject}>
+              <option value="single">{tr("单人跟踪")}</option><option value="multi">{tr("多人分别分析")}</option>
             </select></label
           >
           <BodyOptions
@@ -157,46 +158,46 @@
             bind:model={settings.body_model}
           />
           <label class="pair"
-            >视觉模型<select bind:value={settings.vision}
+            >{tr("视觉模型")}<select bind:value={settings.vision}
               ><option value="pyfeat">YuNet + Py-Feat + Conv16</option><option value="hybrid"
                 >MediaPipe + Py-Feat + Conv16</option
-              ><option value="mediapipe">仅 MediaPipe</option></select
+              ><option value="mediapipe">{tr("仅 MediaPipe")}</option></select
             ></label
           >
           {#if gpuBatchEnabled(settings)}<GpuBatch bind:value={settings.gpu_batch} help />{/if}
           <label class="pair"
-            >默认采样<select bind:value={settings.speed}
-              ><option value="standard">标准  追踪 30 / 表情 10 Hz</option><option value="light"
-                >轻量  追踪 15 / 表情 5 Hz</option
-              ><option value="native">原片  逐帧追踪</option></select
+            >{tr("默认采样")}<select bind:value={settings.speed}
+              ><option value="standard">{tr("标准  追踪 30 / 表情 10 Hz")}</option><option value="light"
+                >{tr("轻量  追踪 15 / 表情 5 Hz")}</option
+              ><option value="native">{tr("原片  逐帧追踪")}</option></select
             ></label
           >
           {#if settings.vision === 'mediapipe'}<p class="small-text">
-              仅跟踪面部动作，不生成表情占比图。
+              {tr("仅跟踪面部动作，不生成表情占比图。")}
             </p>{/if}
 
           <label class="check"
-            ><input type="checkbox" bind:checked={settings.enable_transcript} />默认生成本地字幕</label
+            ><input type="checkbox" bind:checked={settings.enable_transcript} />{tr("默认生成本地字幕")}</label
           >
           <div class="segment"></div>
           <button type="button" class="link" onclick={() => (s.dialog = 'benchmark')}
-            ><Gauge size={17} />本机性能测试 <span class="spacer"></span><span class="small-text">60 秒</span
+            ><Gauge size={17} />{tr("本机性能测试")} <span class="spacer"></span><span class="small-text">{tr("60 秒")}</span
             ><ChevronRight size={16} /></button
           >
           <button type="button" class="link" onclick={() => (s.dialog = 'api')}
-            ><Terminal size={17} />开发者接口 <span class="spacer"></span><ChevronRight size={16} /></button
+            ><Terminal size={17} />{tr("开发者接口")} <span class="spacer"></span><ChevronRight size={16} /></button
           >
         {:else if tab === 'cloud'}
           <CloudForm editor={cloud} />
         {:else if tab === 'theme'}
-          <div class="themes" role="radiogroup" aria-label="界面主题">
+          <div class="themes" role="radiogroup" aria-label={tr("界面主题")}>
             {#each themes as theme}
               <label class="theme" data-skin={theme.id}>
                 <span class="thumbnail" aria-hidden="true">
                   <ThemeArt theme={theme.id} />
                 </span>
                 <span class="choice">
-                  {theme.name}
+                  {tr(theme.name)}
                   <input
                     type="radio"
                     name="theme"
@@ -211,23 +212,23 @@
           </div>
         {:else if tab === 'data'}
           <label class="check"
-            ><input type="checkbox" bind:checked={settings.history} />默认保留分析结果</label
+            ><input type="checkbox" bind:checked={settings.history} />{tr("默认保留分析结果")}</label
           >
           <label class="check"
             ><input
               type="checkbox"
               bind:checked={settings.save_transcript}
               disabled={!settings.history}
-            />默认将转写内容保存到历史</label
+            />{tr("默认将转写内容保存到历史")}</label
           >
           {#if settings.history}
             <p class="small-text">
-              新会话默认保留素材副本，可在分析或采集前取消。会话文件保存在本机，删除会话时一并清理。
+              {tr("新会话默认保留素材副本，可在分析或采集前取消。会话文件保存在本机，删除会话时一并清理。")}
             </p>
           {/if}
           <div class="segment"></div>
           <label class="pair"
-            >缓存上限（MB）<input
+            >{tr("缓存上限（MB）")}<input
               required
               type="number"
               min="64"
@@ -237,7 +238,7 @@
             /></label
           >
           <label class="pair"
-            >未使用缓存保留时间（小时）<input
+            >{tr("未使用缓存保留时间（小时）")}<input
               type="number"
               min="1"
               max="720"
@@ -246,34 +247,34 @@
             /></label
           >
           <label class="pair"
-            >网页导入权限<select bind:value={settings.network}
-              ><option value="local_only">仅本机</option><option value="fetch_only"
-                >允许按次获取网页素材</option
+            >{tr("网页导入权限")}<select bind:value={settings.network}
+              ><option value="local_only">{tr("仅本机")}</option><option value="fetch_only"
+                >{tr("允许按次获取网页素材")}</option
               ></select
             ></label
           >
-          <p class="small-text">缓存已用 {bytes(s.caps?.cache.used_bytes || 0)}</p>
+          <p class="small-text">{tr("缓存已用")} {bytes(s.caps?.cache.used_bytes || 0)}</p>
         {:else if tab === 'models'}
           <div class="row">
-            <span>离线模型目录</span><span class="spacer"></span><button
+            <span>{tr("离线模型目录")}</span><span class="spacer"></span><button
               type="button"
               class="text-button"
-              onclick={models}><RefreshCcw size={14} class={waiting ? 'spin' : ''} />重新校验</button
+              onclick={models}><RefreshCcw size={14} class={waiting ? 'spin' : ''} />{tr("重新校验")}</button
             >
           </div>
           <div class="row">
-            <input class="path" bind:value={settings.model_dir} required aria-label="模型目录" /><button
+            <input class="path" bind:value={settings.model_dir} required aria-label={tr("模型目录")} /><button
               type="button"
               class="secondary compact"
-              onclick={choose}><FolderOpen size={15} />选择目录</button
+              onclick={choose}><FolderOpen size={15} />{tr("选择目录")}</button
             >
           </div>
           {#if settings.model_dir !== s.settings?.model_dir}<p class="small-text">
-              保存后会检查新目录的文件。下表显示当前生效的目录。
+              {tr("保存后会检查新目录的文件。下表显示当前生效的目录。")}
             </p>{/if}
           {#each Object.entries(s.caps?.models || {}) as [file, model]}
             <div class="file-item">
-              <span class:bad={!model.ready}>{model.ready ? '已校验' : '缺失或损坏'}</span>
+              <span class:bad={!model.ready}>{model.ready ? tr('已校验') : tr('缺失或损坏')}</span>
               <code>{file}</code><span class="spacer"></span><small>{model.version}</small>
             </div>
           {/each}
@@ -282,11 +283,11 @@
     </div>
   </div>
   <footer>
-    <span class="small-text">EmotionScope 0.2.0</span><span class="spacer"></span><button
+    <span class="small-text">ParaCue 0.2.1</span><span class="spacer"></span><button
       type="button"
       class="secondary"
-      onclick={close}>取消</button
-    ><button class="primary" disabled={waiting || !!cloud.ticket}>保存设置</button>
+      onclick={close}>{tr("取消")}</button
+    ><button class="primary" disabled={waiting || !!cloud.ticket}>{tr("保存设置")}</button>
   </footer>
 </form>
 
@@ -309,6 +310,10 @@
   }
   .body.appearance {
     min-height: 0;
+  }
+  :global(html[lang='en']) .body select {
+    width: min(60%, 310px);
+    max-width: 100%;
   }
   .themes {
     display: grid;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   let {
     value = $bindable(1),
     help = false,
@@ -10,11 +11,11 @@
 
 <div class="gpu-batch">
   <label>
-    <span>GPU 并行帧数 <strong>{value} 帧</strong></span>
+    <span>{tr("GPU 并行帧数")} <strong>{value} {tr("帧")}</strong></span>
     <input
       type="range"
-      aria-label="GPU 并行帧数"
-      aria-valuetext={value + ' 帧'}
+      aria-label={tr("GPU 并行帧数")}
+      aria-valuetext={value + tr(' 帧')}
       min="0"
       max="6"
       step="1"
@@ -29,7 +30,7 @@
     {/each}
   </div>
   {#if help}<p class="small-text">
-      实时播放最多合并 8 帧，采集逐帧处理。命令行批处理使用所选上限，显存不足时自动降档。
+      {tr("实时播放最多合并 8 帧，采集逐帧处理。命令行批处理使用所选上限，显存不足时自动降档。")}
     </p>{/if}
 </div>
 

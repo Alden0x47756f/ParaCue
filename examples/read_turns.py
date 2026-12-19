@@ -35,7 +35,7 @@ def read(port, token, session, segment, limit):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="读取 EmotionScope 的本机对话。")
+    parser = argparse.ArgumentParser(description="读取 ParaCue 的本机对话。")
     parser.add_argument("--session", required=True)
     parser.add_argument("--port", type=int, default=18765)
     parser.add_argument("--segment", type=int, default=0)

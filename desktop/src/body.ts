@@ -1,3 +1,4 @@
+import { tr } from './i18n.svelte'
 import { describe, formatTime, type Session, type Signal, type Overview } from './api'
 import type { Span } from './coverage'
 import { merge } from './events'
@@ -110,14 +111,14 @@ export function bodyReadout(
 
 export function durationText(start: number, end: number) {
   const ms = end - start
-  return ms < 10 ? ms + ' 毫秒' : (ms / 1000).toFixed(2) + ' 秒'
+  return ms < 10 ? ms + tr(' 毫秒') : (ms / 1000).toFixed(2) + tr(' 秒')
 }
 
 export function bodyTitle(row: Signal, start = row.start_ms, end = row.end_ms) {
   return [
     row.track_id?.toUpperCase(),
     row.source_track_id && row.source_track_id !== row.track_id
-      ? '原 ' + row.source_track_id.toUpperCase()
+      ? tr('原 ') + row.source_track_id.toUpperCase()
       : undefined,
     describe(row),
     formatTime(start) + ' – ' + formatTime(end),

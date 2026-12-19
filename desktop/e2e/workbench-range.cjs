@@ -7,7 +7,7 @@ const path = require('node:path')
 async function main() {
   assert.equal(
     process.env.EMOTIONSCOPE_QA_EXE,
-    path.join(scratch, 'workbench-1217', 'qa', 'EmotionScope.exe'),
+    path.join(scratch, 'workbench-1217', 'qa', 'ParaCue.exe'),
   )
   const app = await openApp()
   const { page, shot, rpc, quit, errors, importFile } = app

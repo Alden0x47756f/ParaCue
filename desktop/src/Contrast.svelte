@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount } from 'svelte'
   import { LoaderCircle } from '@lucide/svelte'
   import { studio as s } from './studio.svelte'
@@ -49,12 +50,12 @@
   let view = $derived(report ? summary(report, voice) : null)
   let message = $derived(recorded ? reader.error : error)
   let alive = true
-  const branches = [
-    ['V', '画面'],
-    ['A', '声音'],
-    ['T', '转写'],
-    ['AT', '声文合判'],
-  ] as const
+  const branches = $derived([
+    ['V', tr('画面')],
+    ['A', tr('声音')],
+    ['T', tr('转写')],
+    ['AT', tr('声文合判')],
+  ] as const)
 
   function useRange(a: number, b: number) {
     from = formatTime(a)
@@ -123,76 +124,76 @@
 <section class="stack">
   {#if s.canReadSignals && s.canRecompute}
     <div class="row options">
-      <div class="tabs" role="group" aria-label="声画来源">
+      <div class="tabs" role="group" aria-label={tr("声画来源")}>
         <button
           class:active={recorded}
           disabled={busy}
           aria-pressed={recorded}
-          onclick={() => (recorded = true)}>会话读数</button
+          onclick={() => (recorded = true)}>{tr("会话读数")}</button
         >
         <button
           class:active={!recorded}
           disabled={busy}
           aria-pressed={!recorded}
-          onclick={() => (recorded = false)}>原片复算</button
+          onclick={() => (recorded = false)}>{tr("原片复算")}</button
         >
       </div>
       {#if turn}
         <button class="text-button" disabled={busy} onclick={() => useRange(turn.start_ms, turn.end_ms)}
-          >按这句台词</button
+          >{tr("按这句台词")}</button
         >
       {/if}
     </div>
   {/if}
   <div class="row range">
-    <input aria-label="声画起点" bind:value={from} disabled={busy} oninput={() => (error = '')} />
-    <span class="muted">至</span>
-    <input aria-label="声画终点" bind:value={to} disabled={busy} oninput={() => (error = '')} />
+    <input aria-label={tr("声画起点")} bind:value={from} disabled={busy} oninput={() => (error = '')} />
+    <span class="muted">{tr("至")}</span>
+    <input aria-label={tr("声画终点")} bind:value={to} disabled={busy} oninput={() => (error = '')} />
     <span class="spacer"></span>
-    <button class="text-button" disabled={busy} onclick={() => useRange(...nearby)}>按播放位置</button>
+    <button class="text-button" disabled={busy} onclick={() => useRange(...nearby)}>{tr("按播放位置")}</button>
   </div>
   {#if !recorded || view?.weight != null || face || (report?.alignment?.faces.length ?? 0) > 1}
     <div class="row options">
       {#if !recorded || view?.weight != null}
-        <div class="tabs" role="group" aria-label="声画策略">
-          <button class:active={!voice} aria-pressed={!voice} onclick={() => setVoice(false)}>等权</button>
-          <button class:active={voice} aria-pressed={voice} onclick={() => setVoice(true)}>按语气加权</button>
+        <div class="tabs" role="group" aria-label={tr("声画策略")}>
+          <button class:active={!voice} aria-pressed={!voice} onclick={() => setVoice(false)}>{tr("等权")}</button>
+          <button class:active={voice} aria-pressed={voice} onclick={() => setVoice(true)}>{tr("按语气加权")}</button>
         </div>
       {/if}
       {#if recorded && (face || (report?.alignment?.faces.length ?? 0) > 1)}
-        <select aria-label="画面人物" bind:value={face}>
-          <option value="">自动选脸</option>
+        <select aria-label={tr("画面人物")} bind:value={face}>
+          <option value="">{tr("自动选脸")}</option>
           {#each [...new Set([...(report?.alignment?.faces ?? []), ...(face ? [face] : [])])] as id}
             <option value={id}>{id.toUpperCase()}</option>
           {/each}
         </select>
         {#if view?.weight == null && (report?.alignment?.faces.length ?? 0) > 1}
-          <small>选择要查看的人脸</small>
+          <small>{tr("选择要查看的人脸")}</small>
         {/if}
       {:else if !recorded}
-        <small>原片主脸 本机 CUDA</small>
+        <small>{tr("原片主脸 本机 CUDA")}</small>
       {/if}
     </div>
   {/if}
   {#if !valid}
-    <p class="risk">请在当前片段内选择 0.5 到 30 秒。</p>
+    <p class="risk">{tr("请在当前片段内选择 0.5 到 30 秒。")}</p>
   {:else if busy}
     <div role="status" class="row working">
-      <LoaderCircle class="spin" size={16} />正在读取选区画面和原声…
+      <LoaderCircle class="spin" size={16} />{tr("正在读取选区画面和原声…")}
     </div>
   {:else if recorded && reader.loading && !report}
-    <div role="status" class="row working"><LoaderCircle class="spin" size={16} />正在对齐会话读数…</div>
+    <div role="status" class="row working"><LoaderCircle class="spin" size={16} />{tr("正在对齐会话读数…")}</div>
   {:else if view && report}
     <div class="read" aria-live="polite">
       <div class="row">
-        {#if view.values}<span class="muted">整段倾向</span>{/if}<strong>{view.title}</strong>
+        {#if view.values}<span class="muted">{tr("整段倾向")}</span>{/if}<strong>{view.title}</strong>
         <span class="spacer"></span>
-        {#if report.smile}<span class="badge">画面有笑容</span>{/if}
+        {#if report.smile}<span class="badge">{tr("画面有笑容")}</span>{/if}
       </div>
       {#if view.weight !== null}
         <div class="row mix">
-          <span>画面 {percent(1 - view.weight)}</span><span class="spacer"></span>
-          <span>声文 {percent(view.weight)}</span>
+          <span>{tr("画面")} {percent(1 - view.weight)}</span><span class="spacer"></span>
+          <span>{tr("声文")} {percent(view.weight)}</span>
         </div>
         <div class="bar"><i style:width={percent(1 - view.weight)}></i></div>
       {/if}
@@ -205,12 +206,12 @@
           {/if}
           {#if view.weight === 0.72}
             <br />
-            声音有生气或悲伤线索，声文偏负。{view.previous === view.title
-              ? '加权后倾向不变。'
-              : '等权时为' + view.previous + '。'}
+            {tr("声音有生气或悲伤线索，声文偏负。")}{view.previous === view.title
+              ? tr('加权后倾向不变。')
+              : tr('等权时为') + view.previous + tr('。')}
           {:else if voice && view.weight != null}
             <br />
-            {view.reason}，沿用等权。
+            {view.reason}{tr("，沿用等权。")}
           {/if}
         </small>
       {/if}
@@ -220,9 +221,9 @@
     {/if}
     {#if Object.keys(report.branches).length}
       <details>
-        <summary>分路读数</summary>
+        <summary>{tr("分路读数")}</summary>
         <table>
-          <thead><tr><th>输入</th><th>负向</th><th>中性</th><th>正向</th></tr></thead>
+          <thead><tr><th>{tr("输入")}</th><th>{tr("负向")}</th><th>{tr("中性")}</th><th>{tr("正向")}</th></tr></thead>
           <tbody>
             {#each branches as [key, name]}
               {@const row = report.branches[key]}
@@ -234,7 +235,7 @@
             {#if view.values}
               {@const total = view.values}
               <tr class="total"
-                ><th>整段</th>{#each total as v}<td class:best={v === Math.max(...total)}>{percent(v, 1)}</td
+                ><th>{tr("整段")}</th>{#each total as v}<td class:best={v === Math.max(...total)}>{percent(v, 1)}</td
                   >{/each}</tr
               >
             {/if}
@@ -243,18 +244,18 @@
         {#if report.alignment}
           {@const a = report.alignment}
           <small class="meta">
-            {#if a.face_id}{a.face_id.toUpperCase()} {report.vision_model ?? '画面不足'} {a.visual
-                .samples} 帧
+            {#if a.face_id}{a.face_id.toUpperCase()} {report.vision_model ?? tr('画面不足')} {a.visual
+                .samples} {tr("帧")}
               {#if a.visual.history_ms}
-                ，含选区前 {(a.visual.history_ms / 1000).toFixed(2)} 秒时序信息{/if}<br />{/if}
-            {#if a.sound.edited}使用已校订台词，
-            {/if}{#if a.sound.partial}仅用能定位的台词，
+                {tr("，含选区前")} {(a.visual.history_ms / 1000).toFixed(2)} {tr("秒时序信息")}{/if}<br />{/if}
+            {#if a.sound.edited}{tr("使用已校订台词，")}
+            {/if}{#if a.sound.partial}{tr("仅用能定位的台词，")}
             {/if}
             {a.body_state === 'off'
-              ? '未开启肢体分析'
+              ? tr('未开启肢体分析')
               : a.body_state === 'unavailable'
-                ? '肢体模型不可用'
-                : '肢体动作仅供对照，不改变分数'}
+                ? tr('肢体模型不可用')
+                : tr('肢体动作仅供对照，不改变分数')}
           </small>
         {/if}
       </details>
@@ -262,23 +263,23 @@
   {:else if !recorded}
     <small
       >{voice
-        ? '画面与声文分歧时，若声文偏负且有明显生气或悲伤语气，声文占比提高到 72%。'
-        : '将画面和声文各按 50% 合并，判断整段的表达倾向。'}</small
+        ? tr('画面与声文分歧时，若声文偏负且有明显生气或悲伤语气，声文占比提高到 72%。')
+        : tr('将画面和声文各按 50% 合并，判断整段的表达倾向。')}</small
     >
   {/if}
   {#if !recorded && !report && latest && !busy && latest.segment === segment}
     <button class="text-button previous" onclick={() => latest && useRange(latest.from_ms, latest.to_ms)}>
-      上次结果　{formatTime(latest.from_ms)} – {formatTime(latest.to_ms)}
+      {tr("上次结果")}　{formatTime(latest.from_ms)} – {formatTime(latest.to_ms)}
     </button>
   {/if}
-  {#if valid && message}<p class="risk" role="alert">{message}</p>{/if}
+  {#if valid && message}<p class="risk" role="alert">{tr(message)}</p>{/if}
 </section>
 <footer>
-  {#if busy}<button class="secondary" onclick={cancel}>取消分析</button>
-  {:else if recorded || report}<button class="primary" onclick={close}>完成</button>
+  {#if busy}<button class="secondary" onclick={cancel}>{tr("取消分析")}</button>
+  {:else if recorded || report}<button class="primary" onclick={close}>{tr("完成")}</button>
   {:else}
-    <button class="secondary" onclick={close}>关闭</button>
-    <button class="primary" onclick={run} disabled={!valid}>分析选区</button>
+    <button class="secondary" onclick={close}>{tr("关闭")}</button>
+    <button class="primary" onclick={run} disabled={!valid}>{tr("分析选区")}</button>
   {/if}
 </footer>
 

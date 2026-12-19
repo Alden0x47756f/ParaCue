@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount, untrack } from 'svelte'
   import { studio as s } from './studio.svelte'
   import { formatTime, parseTime, problem, rpc, type Turn } from './api'
@@ -110,7 +111,7 @@
     error = ''
     try {
       if (s.item?.id !== session || turn.id !== initial.id) {
-        error = '会话已更新，请重新选择。'
+        error = tr('会话已更新，请重新选择。')
         return
       }
       const linking = !undo && prior !== 'auto' && prior !== 'none'
@@ -118,7 +119,7 @@
         linking &&
         (!priorStamp || !questions.some((m) => m.id === prior && m.turn?.stamp === priorStamp))
       ) {
-        error = '提问已更新，请重新选择。'
+        error = tr('提问已更新，请重新选择。')
         return
       }
       if (
@@ -126,7 +127,7 @@
         face &&
         !(parseTime(a) >= turn.start_ms && parseTime(a) < parseTime(b) && parseTime(b) <= turn.end_ms)
       ) {
-        error = '请选择这句台词内的时间。'
+        error = tr('请选择这句台词内的时间。')
         return
       }
       await s.correct({
@@ -162,28 +163,28 @@
     void save()
   }}
 >
-  <textarea rows="3" aria-label="校订台词" maxlength="3600" bind:value={draft}></textarea>
+  <textarea rows="3" aria-label={tr("校订台词")} maxlength="3600" bind:value={draft}></textarea>
   <label
-    >发言人<select
-      aria-label="本句发言人"
+    >{tr("发言人")}<select
+      aria-label={tr("本句发言人")}
       bind:value={by}
       onchange={() => {
         face = ''
         choose('auto')
       }}
     >
-      <option value="">待定</option>
+      <option value="">{tr("待定")}</option>
       {#each people as p}<option value={p}>{speakerLabel(p, s.item?.speaker_names)}</option>{/each}
     </select></label
   >
   {#if by && (questions.length || turn.question_id)}
     <label
-      >回应哪句<select
+      >{tr("回应哪句")}<select
         bind:value={prior}
         onchange={(e) => choose(e.currentTarget.value)}
-        aria-label="回应哪句"
+        aria-label={tr("回应哪句")}
       >
-        <option value="auto">自动查找</option><option value="none">不关联</option>
+        <option value="auto">{tr("自动查找")}</option><option value="none">{tr("不关联")}</option>
         {#each questions as m}<option value={m.id}>{formatTime(m.start, false)}　{m.turn?.text}</option
           >{/each}
       </select></label
@@ -193,41 +194,41 @@
       <button
         type="button"
         class="hint"
-        title={'本地模型建议，保存校订后关联\n' + q.turn?.text}
+        title={tr('本地模型建议，保存校订后关联\n') + q.turn?.text}
         disabled={busy}
         onclick={() => choose(q.id)}
       >
-        <span>可能回应 {formatTime(q.start, false)}</span>
+        <span>{tr("可能回应")} {formatTime(q.start, false)}</span>
         <span class="ellipsis">{q.turn?.text}</span>
-        <strong>选用</strong>
+        <strong>{tr("选用")}</strong>
       </button>
     {/if}
   {/if}
   {#if by && faces.length}
     <label
-      >发言人脸<select bind:value={face} aria-label="确认本句人脸">
-        <option value="">未确认</option>
+      >{tr("发言人脸")}<select bind:value={face} aria-label={tr("确认本句人脸")}>
+        <option value="">{tr("未确认")}</option>
         {#each faces as f}<option value={f}>{f.toUpperCase()}</option>{/each}
       </select></label
     >
     {#if face}
       <div class="clip">
-        <input aria-label="确认起点" bind:value={a} />至<input aria-label="确认终点" bind:value={b} />
+        <input aria-label={tr("确认起点")} bind:value={a} />{tr("至")}<input aria-label={tr("确认终点")} bind:value={b} />
       </div>
     {/if}
   {/if}
-  {#if initial.edited}<small>原文　{initial.original}</small>{/if}
-  {#if error}<p class="risk">{error}</p>{/if}
+  {#if initial.edited}<small>{tr("原文")}　{initial.original}</small>{/if}
+  {#if error}<p class="risk">{tr(error)}</p>{/if}
   <div class="row">
     {#if initial.edited || initial.stale}<button
         class="text-button"
         type="button"
         disabled={busy}
-        onclick={() => save(true)}>撤销上次</button
+        onclick={() => save(true)}>{tr("撤销上次")}</button
       >{/if}
     <span class="spacer"></span>
-    <button type="button" class="secondary compact" disabled={busy} onclick={close}>取消</button>
-    <button class="primary compact" disabled={busy || !draft.trim()}>保存校订</button>
+    <button type="button" class="secondary compact" disabled={busy} onclick={close}>{tr("取消")}</button>
+    <button class="primary compact" disabled={busy || !draft.trim()}>{tr("保存校订")}</button>
   </div>
 </form>
 

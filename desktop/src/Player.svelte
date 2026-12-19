@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount, untrack, tick } from 'svelte'
   import { open, confirm } from './prompts.svelte'
   import {
@@ -215,7 +216,7 @@
         ctx.beginPath()
         ctx.roundRect(left, top, bw * bb.w, bh * bb.h, 5)
         ctx.stroke()
-        const name = box?.data.candidates ? '选择 ' + (i + 1) : id?.toUpperCase()
+        const name = box?.data.candidates ? tr('选择 ') + (i + 1) : id?.toUpperCase()
         if (name) {
           ctx.shadowBlur = 0
           ctx.font = '600 12px "DM Sans Variable","Microsoft YaHei UI"'
@@ -256,10 +257,10 @@
       await s.control('select', { point, at_ms: at })
       if (!s.error) showLock()
     } else if (asset) {
-      const proceed = await confirm('从当前位置跟踪所选人脸，结果会保存到新会话。', {
-        title: '跟踪这张脸？',
-        okLabel: '重新分析',
-        cancelLabel: '取消',
+      const proceed = await confirm(tr('从当前位置跟踪所选人脸，结果会保存到新会话。'), {
+        title: tr('跟踪这张脸？'),
+        okLabel: tr('重新分析'),
+        cancelLabel: tr('取消'),
       })
       if (proceed) {
         const request = JSON.parse(JSON.stringify(s.item.request))
@@ -302,10 +303,10 @@
   }
   async function convert() {
     if (!asset || !req) return
-    const consent = await confirm('需要先生成一份临时副本才能播放。退出程序后会自动清理。', {
-      title: '生成兼容预览？',
-      okLabel: '生成预览',
-      cancelLabel: '取消',
+    const consent = await confirm(tr('需要先生成一份临时副本才能播放。退出程序后会自动清理。'), {
+      title: tr('生成兼容预览？'),
+      okLabel: tr('生成预览'),
+      cancelLabel: tr('取消'),
     })
     if (!consent) return
     const aid = asset.asset_id
@@ -322,7 +323,7 @@
   async function relink() {
     if (asset?.origin !== 'file') return
     const aid = asset.asset_id
-    const path = await open({ multiple: false, filters: [{ name: '媒体文件', extensions: mediaTypes }] })
+    const path = await open({ multiple: false, filters: [{ name: tr('媒体文件'), extensions: mediaTypes }] })
     if (!path || asset?.asset_id !== aid) return
     await s.task(async () => {
       const result = await rpc<Asset>('relink', { asset_id: aid, path })
@@ -462,7 +463,7 @@
   })
 </script>
 
-<section class="player" bind:this={player} class:expanded aria-label="素材播放器">
+<section class="player" bind:this={player} class:expanded aria-label={tr("素材播放器")}>
   <div
     class="viewport"
     class:dark={visual}
@@ -474,7 +475,7 @@
     {#if isImage && source}
       <img
         src={sourceURL(source)}
-        alt="原图"
+        alt={tr("原图")}
         onerror={() => (badMedia = true)}
         onload={(e) => {
           const image = e.currentTarget as HTMLImageElement
@@ -501,7 +502,7 @@
     {:else if live && visual}
       <canvas class="live" class:hidden={s.inspectOnly} bind:this={preview}></canvas>
     {/if}
-    {#if showExact}<img src={exact} alt="按原始时间戳解码的画面" />{/if}
+    {#if showExact}<img src={exact} alt={tr("按原始时间戳解码的画面")} />{/if}
     {#if !visual && !s.allView.series.energy?.length && !badMedia && !noSource}
       <div class="audio-title">
         <AudioLines size={52} strokeWidth={1.35} /><strong>{asset?.name ?? s.item?.name}</strong><small
@@ -516,22 +517,22 @@
     <canvas class="overlay" class:hidden={visual && (noSource || (live && s.inspectOnly))} bind:this={canvas}
     ></canvas>
     {#if !s.inspection && !s.selectingRegion && !noSource && !s.inspectOnly && (choosing || box?.data.candidates)}
-      <button class="select-face" aria-label="点击画面选择跟踪对象" onclick={pick}></button>
+      <button class="select-face" aria-label={tr("点击画面选择跟踪对象")} onclick={pick}></button>
     {/if}
     {#if live}
-      {#if s.inspectOnly && visual}<div class="fallback">查看历史读数，实时画面未保存</div>{/if}
+      {#if s.inspectOnly && visual}<div class="fallback">{tr("查看历史读数，实时画面未保存")}</div>{/if}
       <span class="live-tag"
         ><i></i>{s.item?.status === 'capturing'
-          ? '录制中'
+          ? tr('录制中')
           : s.item?.status === 'paused'
-            ? '已暂停'
-            : '实时采集'}</span
+            ? tr('已暂停')
+            : tr('实时采集')}</span
       >
       {#if s.inspectOnly}<button
           class="secondary compact return"
           onclick={() => {
             s.returnLive()
-          }}>回到实时</button
+          }}>{tr("回到实时")}</button
         >{/if}
     {/if}
     {#if s.captureStopped}<AudioFinish />{/if}
@@ -541,30 +542,30 @@
           {#key asset.asset_id}<WebRecovery {asset} />{/key}
         {:else}
           <FileWarning size={30} strokeWidth={1.5} />
-          <p>{s.isDevice ? '本次只保留了分析结果' : '原始素材不可用'}</p>
+          <p>{s.isDevice ? tr('本次只保留了分析结果') : tr('原始素材不可用')}</p>
           {#if asset?.origin === 'file'}<button class="secondary compact" onclick={relink}
-              ><Link2 size={14} />重新关联</button
+              ><Link2 size={14} />{tr("重新关联")}</button
             >{/if}
         {/if}
       </div>
     {:else if inProgress || otherTrack || badMedia}
       <div class="fallback" class:with-frame={showExact}>
         {#if inProgress}
-          <LoaderCircle class="spin" size={20} />正在生成兼容预览
+          <LoaderCircle class="spin" size={20} />{tr("正在生成兼容预览")}
           <button
             class="secondary compact"
-            onclick={() => s.task(() => rpc('cancel_asset', { asset_id: asset?.asset_id }))}>取消</button
+            onclick={() => s.task(() => rpc('cancel_asset', { asset_id: asset?.asset_id }))}>{tr("取消")}</button
           >
         {:else}
           <span
             >{otherTrack
-              ? '所选音轨需要兼容预览'
+              ? tr('所选音轨需要兼容预览')
               : isImage
-                ? '图片无法显示'
-                : '播放器无法直接播放此格式'}</span
+                ? tr('图片无法显示')
+                : tr('播放器无法直接播放此格式')}</span
           >
-          {#if !isImage}<button class="secondary compact" onclick={convert}>生成兼容预览</button>{/if}
-          {#if asset?.origin === 'file'}<button class="secondary compact" onclick={relink}>重新关联</button
+          {#if !isImage}<button class="secondary compact" onclick={convert}>{tr("生成兼容预览")}</button>{/if}
+          {#if asset?.origin === 'file'}<button class="secondary compact" onclick={relink}>{tr("重新关联")}</button
             >{/if}
         {/if}
       </div>
@@ -574,38 +575,38 @@
         <button
           class="glass"
           class:on={s.box}
-          title="人脸框"
-          aria-label="人脸框"
+          title={tr("人脸框")}
+          aria-label={tr("人脸框")}
           aria-pressed={s.box}
           onclick={() => (s.box = !s.box)}><Scan size={16} /></button
         >
         <button
           class="glass"
           class:on={s.mesh}
-          title="人脸网格"
-          aria-label="人脸网格"
+          title={tr("人脸网格")}
+          aria-label={tr("人脸网格")}
           aria-pressed={s.mesh}
           onclick={toggleMesh}><ScanFace size={16} /></button
         >
         {#if !s.inspection}<button
             class="glass"
             class:on={choosing}
-            title={s.multi ? '点选切换人脸' : '点选跟踪对象'}
-            aria-label={s.multi ? '点选切换人脸' : '点选跟踪对象'}
+            title={s.multi ? tr('点选切换人脸') : tr('点选跟踪对象')}
+            aria-label={s.multi ? tr('点选切换人脸') : tr('点选跟踪对象')}
             onclick={() => (choosing = !choosing)}><MousePointer2 size={16} /></button
           >{/if}
         {#if !s.inspection && !s.multi && s.running && s.item.backend?.sface}
           <button
             class="glass on"
-            title={s.item.backend.sface.reason ? '暂时无法自动找回，点击取消锁定' : '取消锁定跟踪对象'}
-            aria-label="取消锁定跟踪对象"
+            title={s.item.backend.sface.reason ? tr('暂时无法自动找回，点击取消锁定') : tr('取消锁定跟踪对象')}
+            aria-label={tr("取消锁定跟踪对象")}
             onclick={() => s.control('unselect')}><LockKeyhole size={16} /></button
           >
         {/if}
       </div>
     {/if}
     {#if !s.inspection && !s.selectingRegion && (box?.data.candidates || choosing) && !noSource}<span
-        class="hint">点击画面中的人脸</span
+        class="hint">{tr("点击画面中的人脸")}</span
       >{/if}
     {#if visual && asset?.kind === 'video' && !noSource && !s.inspection}
       <VideoSelection frame={xy()} />
@@ -652,7 +653,7 @@
             max={s.duration || 1}
             step="1"
             value={scrub ?? s.position}
-            aria-label="播放位置"
+            aria-label={tr("播放位置")}
             disabled={s.playLocked && !s.seeking && s.item?.status !== 'paused'}
             style={'--fill:' + ((scrub ?? s.position) / Math.max(1, s.duration)) * 100 + '%'}
             oninput={(e) => (scrub = Number(e.currentTarget.value))}
@@ -676,10 +677,10 @@
             class="icon playing"
             title={s.playLocked
               ? s.item?.status === 'paused'
-                ? '请先恢复分析'
-                : '正在准备播放'
-              : '播放或暂停（空格）'}
-            aria-label={s.buffering ? '立即播放' : s.playbackRequested ? '暂停播放' : '播放'}
+                ? tr('请先恢复分析')
+                : tr('正在准备播放')
+              : tr('播放或暂停（空格）')}
+            aria-label={s.buffering ? tr('立即播放') : s.playbackRequested ? tr('暂停播放') : tr('播放')}
             disabled={s.playLocked || !s.duration || inProgress || otherTrack || badMedia}
             onclick={toggle}
           >
@@ -691,15 +692,15 @@
           {#if visual && source}
             <button
               class="icon small"
-              title="上一帧（←）"
-              aria-label="上一帧"
+              title={tr("上一帧（←）")}
+              aria-label={tr("上一帧")}
               disabled={frameLoading || s.playLocked}
               onclick={() => s.seek(s.position, -1)}><StepBack size={17} /></button
             >
             <button
               class="icon small"
-              title="下一帧（→）"
-              aria-label="下一帧"
+              title={tr("下一帧（→）")}
+              aria-label={tr("下一帧")}
               disabled={frameLoading || s.playLocked}
               onclick={() => s.seek(s.position, 1)}><StepForward size={17} /></button
             >
@@ -714,17 +715,17 @@
             class="icon small"
             class:selected={s.subtitles}
             aria-pressed={s.subtitles}
-            title="字幕"
-            aria-label="字幕"
+            title={tr("字幕")}
+            aria-label={tr("字幕")}
             onclick={() => (s.subtitles = !s.subtitles)}><Subtitles size={18} /></button
           >{/if}
         {#if sound && !live && source}
-          <button class="icon small" aria-label="静音" title="静音" onclick={() => (muted = !muted)}>
+          <button class="icon small" aria-label={tr("静音")} title={tr("静音")} onclick={() => (muted = !muted)}>
             {#if muted || s.volume === 0}<VolumeX size={17} />{:else}<Volume2 size={17} />{/if}
           </button>
           <input
             class="volume"
-            aria-label="音量"
+            aria-label={tr("音量")}
             type="range"
             min="0"
             max="1"
@@ -734,11 +735,11 @@
           />
         {/if}
         {#if !live}
-          <select class="speed" bind:value={s.speed} title="播放速度" aria-label="播放速度">
+          <select class="speed" bind:value={s.speed} title={tr("播放速度")} aria-label={tr("播放速度")}>
             {#each [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2] as speed}<option value={speed}>{speed}×</option>{/each}
           </select>
         {/if}
-        <button class="icon small" aria-label="全屏" title="全屏" onclick={full}
+        <button class="icon small" aria-label={tr("全屏")} title={tr("全屏")} onclick={full}
           >{#if expanded}<Minimize size={16} />{:else}<Maximize size={16} />{/if}</button
         >
       </div>

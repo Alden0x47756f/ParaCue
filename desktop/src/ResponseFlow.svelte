@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr, observation } from './i18n.svelte'
   import {
     ArrowLeft,
     ArrowRight,
@@ -50,28 +51,28 @@
     back?: () => void
   } = $props()
 
-  const names = { face: '面部', voice: '声音', body: '肢体' }
+  const names = $derived({ face: tr('面部'), voice: tr('声音'), body: tr('肢体') })
   const icons = { face: ScanFace, voice: AudioLines, body: Hand }
   const channels: Lane[] = ['face', 'voice', 'body']
   const number = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2, useGrouping: false })
-  const who = (id: string) => (id ? speakerLabel(id, speakerNames) : '发言人未定')
+  const who = (id: string) => (id ? speakerLabel(id, speakerNames) : tr('发言人未定'))
   const span = $derived(Math.max(1, episode.to_ms - episode.from_ms))
   const standalone = $derived(episode.pair_status === 'window')
   const exchange = $derived(episode.pair_status === 'exchange')
-  const historyLength = (d: Deviation) => d.basis || (d.n ? '此前 ' + d.n + ' 个有效样本' : '个人参照积累中')
+  const historyLength = (d: Deviation) => tr(d.basis) || (d.n ? tr('此前 ') + d.n + tr(' 个有效样本') : tr('个人参照积累中'))
   const moment = (a: number, b: number) => formatTime(a) + ' – ' + formatTime(b)
   const inside = (a: number, b: number) => position >= a && position < b
   const owner = (lane: Lane) =>
     lane === 'voice'
       ? episode.speaker_id
         ? who(episode.speaker_id)
-        : '音轨'
-      : episode.face?.toUpperCase() || '画面'
+        : tr('音轨')
+      : episode.face?.toUpperCase() || tr('画面')
   const timing = $derived(episode.phases.find((p) => p.key === 'gap' || p.key === 'overlap'))
   const points = $derived([
-    { name: '起点', at: episode.onset_ms },
-    { name: '峰值', at: episode.peak_ms },
-    { name: '回到常态', at: episode.recovery_ms },
+    { name: tr('起点'), at: episode.onset_ms },
+    { name: tr('峰值'), at: episode.peak_ms },
+    { name: tr('回到常态'), at: episode.recovery_ms },
   ])
   const warnings = $derived.by(() => {
     const notes = [...new Set(episode.flags.filter(Boolean))]
@@ -81,9 +82,9 @@
       !episode.linked &&
       !notes.some((v) => /人脸|声画|归属/.test(v) && /尚未|未确认|不明|未核对/.test(v))
     )
-      notes.unshift(episode.face.toUpperCase() + ' 与' + who(episode.speaker_id) + ' 的对应关系未确认')
-    if (episode.clipped && !notes.some((v) => /截断|截取|不完整/.test(v))) notes.push('只显示已观察部分')
-    return notes
+      notes.unshift(episode.face.toUpperCase() + tr(' 与') + who(episode.speaker_id) + tr(' 的对应关系未确认'))
+    if (episode.clipped && !notes.some((v) => /截断|截取|不完整/.test(v))) notes.push(tr('只显示已观察部分'))
+    return notes.map(observation)
   })
   const previewCount = $derived(Math.min(2, Math.max(1, episode.deviations.filter((d) => d.changed).length)))
   let textId = $state<string>()
@@ -103,19 +104,19 @@
           focus,
         ),
   )
-  const transitionTip = '点击回看这段变化'
+  const transitionTip = $derived(tr('点击回看这段变化'))
   let hover = $state<number>()
   const features = $derived(showAll ? episode.deviations : episode.deviations.slice(0, previewCount))
 
   function deltaText(ms: number) {
-    if (!ms) return '无间隔'
+    if (!ms) return tr('无间隔')
     const amount = Math.abs(ms)
-    const elapsed = amount < 100 ? amount + ' 毫秒' : number.format(amount / 1000) + ' 秒'
-    return (ms < 0 ? '重叠 ' : '间隔 ') + elapsed
+    const elapsed = amount < 100 ? amount + tr(' 毫秒') : number.format(amount / 1000) + tr(' 秒')
+    return (ms < 0 ? tr('重叠 ') : tr('间隔 ')) + elapsed
   }
   function value(v: number, unit: string) {
     if (!Number.isFinite(v)) return '—'
-    return number.format(v) + (unit && !/^[%°]/.test(unit) ? ' ' : '') + unit
+    return number.format(v) + (unit && !/^[%°]/.test(unit) ? ' ' : '') + tr(unit).trim()
   }
 
   // All lanes share media time. Draw a rectangle for each measured interval:
@@ -138,8 +139,8 @@
   }
   const traces = $derived(channels.map(trace).filter((line) => line.low || line.high))
   const dialogue = $derived([
-    { label: exchange ? '前句' : '提问', a: episode.question_ms, b: episode.question_end_ms },
-    { label: exchange ? '后句' : '回答', a: episode.answer_ms, b: episode.answer_end_ms },
+    { label: exchange ? tr('前句') : tr('提问'), a: episode.question_ms, b: episode.question_end_ms },
+    { label: exchange ? tr('后句') : tr('回答'), a: episode.answer_ms, b: episode.answer_end_ms },
   ])
   const inView = $derived(inside(episode.from_ms, episode.to_ms))
   function timeAt(event: MouseEvent) {
@@ -152,9 +153,9 @@
 {#snippet quote(index: number, id: string, words: string)}
   {@const d = dialogue[index]}
   <button class="quote" class:live={inside(d.a, d.b)} title={moment(d.a, d.b)} onclick={() => jump(d.a)}>
-    <span class="tag">{d.label}</span>
+    <span class="tag">{observation(d.label)}</span>
     <span class="who ellipsis" title={who(id)}>{who(id)}</span>
-    <span class:ellipsis={!showText}>{words || '无转写'}</span>
+    <span class:ellipsis={!showText}>{words || tr('无转写')}</span>
   </button>
 {/snippet}
 
@@ -163,10 +164,10 @@
   <div class="feature" class:changed={d.changed} class:live={inside(d.start_ms, d.end_ms)}>
     <button class="metric" title={moment(d.start_ms, d.end_ms)} onclick={() => jump(d.at_ms)}>
       <span class="channel" data-lane={d.lane} title={names[d.lane]}><Icon size={14} /></span>
-      <span class="metric-name"><small>{owner(d.lane)}</small> {d.name}</span>
+      <span class="metric-name"><small>{owner(d.lane)}</small> {tr(d.name)}</span>
       <span class="values time">
         {#if d.n > 0 && Number.isFinite(d.baseline)}
-          <span title="个人参照">{value(d.baseline, d.unit)}</span>
+          <span title={tr("个人参照")}>{value(d.baseline, d.unit)}</span>
           <ArrowRight size={13} />
         {/if}
         <b>{value(d.value, d.unit)}</b>
@@ -175,20 +176,20 @@
     <div class="reference">
       {#if d.samples.length}
         <details>
-          <summary title="查看个人参照样本">{historyLength(d)} <ChevronDown size={13} /></summary>
+          <summary title={tr("查看个人参照样本")}>{historyLength(d)} <ChevronDown size={13} /></summary>
           <div class="samples">
             {#each d.samples as ms}
-              <button class="time" title="查看参照样本" onclick={() => jump(ms)}>{formatTime(ms)}</button>
+              <button class="time" title={tr("查看参照样本")} onclick={() => jump(ms)}>{formatTime(ms)}</button>
             {/each}
           </div>
         </details>
       {:else}<small>{historyLength(d)}</small>{/if}
-      <button class="time stamp" title="跳到这项变化最明显的时刻" onclick={() => jump(d.at_ms)}>
+      <button class="time stamp" title={tr("跳到这项变化最明显的时刻")} onclick={() => jump(d.at_ms)}>
         {formatTime(d.at_ms)}
       </button>
     </div>
     {#if d.supported === false}
-      <small class="reference">形态读数未同步，未计入提示</small>
+      <small class="reference">{tr("形态读数未同步，未计入提示")}</small>
     {/if}
   </div>
 {/snippet}
@@ -196,13 +197,13 @@
 <div class="response">
   <div class="head">
     {#if back}
-      <button class="icon small" aria-label="返回列表" onclick={back}><ArrowLeft size={16} /></button>
+      <button class="icon small" aria-label={tr("返回列表")} onclick={back}><ArrowLeft size={16} /></button>
     {/if}
-    <b title={moment(episode.from_ms, episode.to_ms)}>{pairLabels[episode.pair_status]}</b>
+    <b title={moment(episode.from_ms, episode.to_ms)}>{tr(pairLabels[episode.pair_status])}</b>
     <span class="spacer"></span>
     {#if openStudy}
       <button class="text-button" onclick={openStudy}
-        ><BookOpenCheck size={14} />{standalone ? '复核片段' : '核对原话'}</button
+        ><BookOpenCheck size={14} />{standalone ? tr('复核片段') : tr('核对原话')}</button
       >
     {/if}
     {#if replay}
@@ -212,19 +213,19 @@
         onclick={replay}
         title={moment(episode.from_ms, episode.to_ms)}
       >
-        {#if replaying}<Pause size={12} />暂停{:else}<Play size={12} fill="currentColor" />回放{/if}
+        {#if replaying}<Pause size={12} />{tr("暂停")}{:else}<Play size={12} fill="currentColor" />{tr("回放")}{/if}
       </button>
     {/if}
   </div>
   {#if perspectives?.length && choosePerspective}
-    <div class="perspectives" role="group" aria-label="本段画面人物">
-      <small>画面人物</small>
+    <div class="perspectives" role="group" aria-label={tr("本段画面人物")}>
+      <small>{tr("画面人物")}</small>
       {#each perspectives as view}
         <button
           type="button"
           aria-pressed={(episode.face ?? '') === view.face}
-          title={view.title}
-          onclick={() => choosePerspective?.(view.face)}>{view.face.toUpperCase() || '自动'}</button
+          title={observation(view.title)}
+          onclick={() => choosePerspective?.(view.face)}>{view.face.toUpperCase() || tr('自动')}</button
         >
       {/each}
     </div>
@@ -244,13 +245,13 @@
             {/if}
             <span class="spacer"></span>
             {#if editAnswer}
-              <button type="button" onclick={editAnswer} title="校订本句发言人、原话与回应哪句"
-                >校订问答</button
+              <button type="button" onclick={editAnswer} title={tr("校订本句发言人、原话与回应哪句")}
+                >{tr("校订问答")}</button
               >
             {/if}
             {#if episode.question_text || episode.answer_text}
               <button aria-expanded={showText} onclick={() => (textId = showText ? undefined : episode.id)}>
-                {showText ? '收起' : '展开原话'}<ChevronDown size={12} />
+                {showText ? tr('收起') : tr('展开原话')}<ChevronDown size={12} />
               </button>
             {/if}
           </div>
@@ -263,11 +264,11 @@
                 onclick={() => jump(line.start_ms)}
                 title={moment(line.start_ms, line.end_ms)}
               >
-                {formatTime(line.start_ms, false)}  发言人未明
+                {formatTime(line.start_ms, false)}  {tr("发言人未明")}
               </button>
               <span class="spacer"></span>
               {#if correct}
-                <button type="button" onclick={correct}>校订短句</button>
+                <button type="button" onclick={correct}>{tr("校订短句")}</button>
               {/if}
             </div>
           {/each}
@@ -275,16 +276,16 @@
       {/if}
       <section class="reading">
         {#if focus}
-          <h3>{owner(focus.lane)} {focus.label}</h3>
+          <h3>{owner(focus.lane)} {observation(focus.label)}</h3>
           {#if episode.status === 'change' && !episode.title.includes(focus.label)}
-            <p>本段主要变化 {episode.title}</p>
+            <p>{tr("本段主要变化")} {observation(episode.title)}</p>
           {/if}
         {:else}
-          <h3>{episode.title}</h3>
+          <h3>{observation(episode.title)}</h3>
         {/if}
-        {#if episode.meaning && episode.meaning !== episode.title}<p>{episode.meaning}</p>{/if}
+        {#if episode.meaning && episode.meaning !== episode.title}<p>{observation(episode.meaning)}</p>{/if}
         {#if warnings.length}
-          <small class="note">{warnings.join('，')}</small>
+          <small class="note">{warnings.join(tr('，'))}</small>
         {/if}
         {#if episode.status === 'change' || points.some((p) => p.at != null)}
           <div class="landmarks">
@@ -292,13 +293,13 @@
               {#if point.at != null}
                 {@const ms = point.at}
                 <button class:live={position === ms} onclick={() => jump(ms)}>
-                  <small>{point.name}</small>
+                  <small>{tr(point.name)}</small>
                   <b class="time">{formatTime(ms)}</b>
                 </button>
               {:else}
                 <div>
-                  <small>{point.name}</small>
-                  <span>{i === 0 && episode.peak_ms != null ? '起始已偏离' : '未观察到'}</span>
+                  <small>{tr(point.name)}</small>
+                  <span>{i === 0 && episode.peak_ms != null ? tr('起始已偏离') : tr('未观察到')}</span>
                 </div>
               {/if}
             {/each}
@@ -306,9 +307,9 @@
         {/if}
       </section>
       {#if transitions.length}
-        <section class="turning" aria-label="片段内转折" title={transitionTip}>
+        <section class="turning" aria-label={tr("片段内转折")} title={transitionTip}>
           <div class="caption">
-            <b>片段内转折</b>
+            <b>{tr("片段内转折")}</b>
             {#if transitions.length > 2}
               <span class="spacer"></span>
               <button
@@ -316,7 +317,7 @@
                 aria-expanded={showTransitions}
                 onclick={() => (transitionsId = showTransitions ? undefined : episode.id)}
               >
-                {showTransitions ? '收起' : '查看全部 ' + transitions.length + ' 条'}<ChevronDown size={13} />
+                {showTransitions ? tr('收起') : tr('查看全部 ') + transitions.length + tr(' 条')}<ChevronDown size={13} />
               </button>
             {/if}
           </div>
@@ -325,25 +326,25 @@
               class="transition"
               class:live={inside(t.start_ms, t.end_ms)}
               onclick={() => jump(t.at_ms)}
-              title={owner(t.lane) + ' ' + t.label + '\n' + transitionTip}
+              title={owner(t.lane) + ' ' + observation(t.label) + '\n' + transitionTip}
             >
               <small class="time">{formatTime(t.at_ms)}</small>
               <small class="who ellipsis">{owner(t.lane)}</small>
-              <span>{t.label}</span>
+              <span>{observation(t.label)}</span>
             </button>
           {/each}
         </section>
       {/if}
       {#if episode.phases.length}
-        <section class="phases" aria-label="分阶段观察">
+        <section class="phases" aria-label={tr("分阶段观察")}>
           {#each episode.phases as phase}
             <button
               title={moment(phase.start_ms, phase.end_ms)}
               class:live={inside(phase.start_ms, phase.end_ms)}
               onclick={() => jump(phase.start_ms)}
             >
-              <span class="phase-label">{phase.label}</span>
-              <span class="description">{phase.summary || '暂无读数'}</span>
+              <span class="phase-label">{tr(phase.label)}</span>
+              <span class="description">{observation(phase.summary) || tr('暂无读数')}</span>
               <small class="time">{formatTime(phase.start_ms, false)}</small>
             </button>
           {/each}
@@ -351,21 +352,21 @@
       {/if}
       {#if episode.smile_share || features.length || traces.length}
         <details class="readings">
-          <summary>查看读数<ChevronDown size={14} /></summary>
+          <summary>{tr("查看读数")}<ChevronDown size={14} /></summary>
           {#if episode.smile_share}
             {@const share = episode.smile_share}
             <p
               class="smile-share"
-              title="只计入有笑容读数的画面，每半秒取中位数。笑容分数达到 70% 计入占比。"
+              title={tr("只计入有笑容读数的画面，每半秒取中位数。笑容分数达到 70% 计入占比。")}
             >
-              {standalone ? '片段' : exchange ? '后句' : '回答'}期间 {episode.face?.toUpperCase()} 有效画面 {share.visible_ms /
-                1000} 秒，笑容占 {share.percent}%{#if share.prior_percent != null}，此前 {share.prior_ms /
-                  1000} 秒占
-                {share.prior_percent}%{/if}。
+              {standalone ? tr('片段') : exchange ? tr('后句') : tr('回答')}{tr("期间")} {episode.face?.toUpperCase()} {tr("有效画面")} {share.visible_ms /
+                1000} {tr("秒，笑容占")} {share.percent}%{#if share.prior_percent != null}{tr("，此前")} {share.prior_ms /
+                  1000} {tr("秒占")}
+                {share.prior_percent}%{/if}{tr("。")}
             </p>
           {/if}
           {#if features.length}
-            <section class="features" aria-label="个人参照与当前读数">
+            <section class="features" aria-label={tr("个人参照与当前读数")}>
               {#each features as d}
                 {@render feature(d)}
               {/each}
@@ -375,7 +376,7 @@
                   aria-expanded={showAll}
                   onclick={() => (allId = showAll ? undefined : episode.id)}
                 >
-                  {showAll ? '收起指标' : '查看全部 ' + episode.deviations.length + ' 项指标'}<ChevronDown
+                  {showAll ? tr('收起指标') : tr('查看全部 ') + episode.deviations.length + tr(' 项指标')}<ChevronDown
                     size={13}
                   />
                 </button>
@@ -385,24 +386,24 @@
           {#if traces.length}
             <section class="chart">
               <div class="caption">
-                <b>偏离个人参照</b>
+                <b>{tr("偏离个人参照")}</b>
                 <span class="spacer"></span>
                 {#if hover != null}<span class="time">{formatTime(hover)}</span>
                 {:else}<small
                     class="legend"
-                    title="柱高按各项提示门槛折算，深色表示达到门槛，空白处没有可比读数">提示门槛</small
+                    title={tr("柱高按各项提示门槛折算，深色表示达到门槛，空白处没有可比读数")}>{tr("提示门槛")}</small
                   >{/if}
               </div>
               <div class="graph">
                 <div class="names">
                   {#if !standalone}
-                    {#each dialogue as d}<span>{d.label}</span>{/each}
+                    {#each dialogue as d}<span>{observation(d.label)}</span>{/each}
                   {/if}
                   {#each traces as t}<span data-lane={t.lane}>{names[t.lane]}</span>{/each}
                 </div>
                 <button
                   class="plot"
-                  aria-label="按时间定位，按回车跳到峰值或片段起点"
+                  aria-label={tr("按时间定位，按回车跳到峰值或片段起点")}
                   onpointermove={(event) => (hover = timeAt(event))}
                   onpointerleave={() => (hover = undefined)}
                   onclick={(event) =>
@@ -470,7 +471,7 @@
       {/if}
       {#if episode.observations.length}
         <details class="observations">
-          <summary>观察记录（{episode.observations.length}）<ChevronDown size={14} /></summary>
+          <summary>{tr("观察记录（")}{episode.observations.length}{tr("）")}<ChevronDown size={14} /></summary>
           {#each episode.observations as obs}
             {@const Icon = icons[obs.lane]}
             <button
@@ -480,7 +481,7 @@
             >
               <span class="channel" data-lane={obs.lane}><Icon size={14} /></span>
               <span class="description"
-                ><small>{obs.lane === 'voice' ? '音轨' : owner(obs.lane)}</small> {obs.label}</span
+                ><small>{obs.lane === 'voice' ? tr('音轨') : owner(obs.lane)}</small> {observation(obs.label)}</span
               >
               <small class="time">{formatTime(obs.at_ms)}</small>
             </button>

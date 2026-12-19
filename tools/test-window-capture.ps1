@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 if (-not $Fixture) {
     . "$PSScriptRoot/dev-env.ps1"
     $manifest = Join-Path $PSScriptRoot '../desktop/src-tauri/Cargo.toml'
-    cargo test --locked --manifest-path $manifest --bin EmotionScope --no-run
+    cargo test --locked --manifest-path $manifest --bin ParaCue --no-run
     if ($LASTEXITCODE) { throw 'Cannot build the capture test' }
     $marker = Join-Path ([IO.Path]::GetTempPath()) ("es-window-" + [guid]::NewGuid())
     $env:ES_FIXTURE_MOVE = $marker
@@ -18,7 +18,7 @@ if (-not $Fixture) {
             Start-Sleep -Milliseconds 60
         }
         if (-not (Test-Path -LiteralPath "$marker.ready")) { throw 'Window fixture timed out' }
-        cargo test --locked --manifest-path $manifest --bin EmotionScope anchored_window_fixture -- --ignored
+        cargo test --locked --manifest-path $manifest --bin ParaCue anchored_window_fixture -- --ignored
         if ($LASTEXITCODE) { throw 'Window capture failed' }
     } finally {
         if (Test-Path -LiteralPath $marker) { Remove-Item -LiteralPath $marker }

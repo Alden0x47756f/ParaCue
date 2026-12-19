@@ -1,3 +1,4 @@
+import { tr, locale } from './i18n.svelte'
 import { invoke, convertFileSrc, Channel } from '@tauri-apps/api/core'
 import type { SignalEvent, Topic } from './event.generated'
 
@@ -439,7 +440,7 @@ export const bytes = (b: number) =>
       ? (b / 1048576).toFixed(1) + ' MB'
       : Math.ceil(b / 1024) + ' KB'
 export const date = (ms: number) =>
-  new Date(ms).toLocaleString('zh-CN', {
+  new Date(ms).toLocaleString(locale.language === 'en' ? 'en-US' : 'zh-CN', {
     month: '2-digit',
     day: '2-digit',
     hour: '2-digit',
@@ -568,7 +569,7 @@ export const label: Dict<string> = {
   fetch: '网页取源',
   delete: '删除',
 }
-export const zh = (key?: string | null) => (key ? (label[key] ?? key) : '—')
+export const zh = (key?: string | null) => (key ? (Object.hasOwn(label, key) ? tr(label[key]) : key) : '—')
 export const describe = (r: Signal) =>
   r.topic === 'speech.text'
     ? r.data.text
@@ -578,7 +579,7 @@ export const describe = (r: Signal) =>
         ? [r.data.label, ...(r.data.events || [])]
             .filter((v) => v && !/^(?:emo_)?unknown$|^event_unk$/i.test(v))
             .map(zh)
-            .join('、')
+            .join(tr('、'))
         : r.data.label || zh(r.reason)
 export const eventTime = (r: Signal) => r.data.peak_ms ?? r.start_ms
 export const mediaTypes = [
@@ -616,7 +617,7 @@ export const mediaTypes = [
 ]
 export function problem(error: unknown): Fault {
   if (error && typeof error === 'object' && 'message' in error) return error as Fault
-  return { code: 'HOST', message: typeof error === 'string' ? error : '操作失败，请重试。' }
+  return { code: 'HOST', message: typeof error === 'string' ? error : tr('操作失败，请重试。') }
 }
 export function toRequest(
   settings: Settings,

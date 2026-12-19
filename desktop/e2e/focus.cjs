@@ -6,7 +6,7 @@ const path = require('node:path')
 const assert = require('node:assert/strict')
 
 function fixture(file) {
-  const ffmpeg = path.join(scratch, 'portable/EmotionScope/runtime/ffmpeg/ffmpeg.exe')
+  const ffmpeg = path.join(scratch, 'portable/ParaCue/runtime/ffmpeg/ffmpeg.exe')
   const source = (name) => [
     '-loop',
     '1',

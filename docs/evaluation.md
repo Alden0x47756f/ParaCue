@@ -1,4 +1,4 @@
-# EmotionScope 模型训练与评测
+# ParaCue 模型训练与评测
 
 [返回首页](../README.md) · [汇总计数](evaluation.json) · [复算方法](#复算首页数字)
 

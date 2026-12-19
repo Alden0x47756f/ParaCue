@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onDestroy, untrack } from 'svelte'
   import FrameLock from './FrameLock.svelte'
   import { studio as s } from './studio.svelte'
@@ -86,7 +87,7 @@
     {#if active}
       <button
         class="surface"
-        aria-label="拖动框选视频画面"
+        aria-label={tr("拖动框选视频画面")}
         onpointerdown={down}
         onpointermove={move}
         onpointerup={finish}
@@ -108,11 +109,11 @@
 {/if}
 {#if active && !origin}
   <div class="options">
-    {#if !draft}<span>{tooSmall ? '选区过小，请重新拖动' : '在画面上拖动，框住要分析的人物'}</span>{/if}
-    <button disabled={busy} onclick={cancel}>取消</button>
-    {#if saved}<button disabled={busy} onclick={() => apply(null)}>恢复全画面</button>{/if}
+    {#if !draft}<span>{tooSmall ? tr('选区过小，请重新拖动') : tr('在画面上拖动，框住要分析的人物')}</span>{/if}
+    <button disabled={busy} onclick={cancel}>{tr("取消")}</button>
+    {#if saved}<button disabled={busy} onclick={() => apply(null)}>{tr("恢复全画面")}</button>{/if}
     {#if draft}<button class="apply" disabled={busy} onclick={() => apply(draft)}
-        >{s.item && !s.running ? '用选区重新分析' : '应用选区'}</button
+        >{s.item && !s.running ? tr('用选区重新分析') : tr('应用选区')}</button
       >{/if}
   </div>
 {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount } from 'svelte'
   import { listen } from '@tauri-apps/api/event'
   import { droppedPath } from './dropFile'
@@ -25,6 +26,7 @@
   import Prompt from './Prompt.svelte'
   import { confirm, dismiss, prompts } from './prompts.svelte'
   import Brand from './Brand.svelte'
+  import LanguageSwitch from './LanguageSwitch.svelte'
   import './motion.css'
   let initialized = $state(false)
   let testOnOpen = $state(false)
@@ -41,11 +43,11 @@
     )
       return
     const test = await confirm(
-      '用 60 秒测试这台电脑，为你推荐合适的分析速度。',
+      tr('用 60 秒测试这台电脑，为你推荐合适的分析速度。'),
       {
-        title: '先测一下电脑性能？',
-        okLabel: '开始测试',
-        cancelLabel: '跳过',
+        title: tr('先测一下电脑性能？'),
+        okLabel: tr('开始测试'),
+        cancelLabel: tr('跳过'),
       },
       true,
     )
@@ -93,7 +95,7 @@
     if (!canDrop() || awaitingPath) return
     if (data.files.length > 1) return s.singleFileOnly()
     if (!data.files.length || data.items[0]?.webkitGetAsEntry()?.isDirectory) {
-      s.error = { code: 'DROP_FILE', message: '请拖入一个视频、音频或图片文件。' }
+      s.error = { code: 'DROP_FILE', message: tr('请拖入一个视频、音频或图片文件。') }
       return
     }
     awaitingPath = true
@@ -101,7 +103,7 @@
       const path = await droppedPath(data.files[0])
       if (!canDrop()) return
       if (path) await s.importPaths([path])
-      else s.error = { code: 'DROP_FILE', message: '无法读取拖入的文件，请点击「导入文件」选择。' }
+      else s.error = { code: 'DROP_FILE', message: tr('无法读取拖入的文件，请点击「导入文件」选择。') }
     } finally {
       awaitingPath = false
     }
@@ -266,40 +268,41 @@
 >
   <Brand />
   <nav>
-    <button class:active={s.page !== 'history'} onclick={() => s.navigate('home')}>工作台</button>
+    <button class:active={s.page !== 'history'} onclick={() => s.navigate('home')}>{tr("工作台")}</button>
     <button class:active={s.page === 'history'} onclick={enterHistory}
-      >会话记录{#if activeCount}<span class="count">{activeCount}</span>{/if}</button
+      >{tr("会话记录")}{#if activeCount}<span class="count">{activeCount}</span>{/if}</button
     >
   </nav>
   <span class="spacer" data-tauri-drag-region></span>
   {#if s.page === 'work' && !s.isRealtime}
     <button class="secondary compact" onclick={() => s.choose()} disabled={!s.settings || !!s.busy}
-      ><Plus size={15} />导入</button
+      ><Plus size={15} />{tr("导入")}</button
     >
     <span class="divider"></span>
   {/if}
-  <button class="icon" title="快捷键  F1" aria-label="快捷键" onclick={() => (s.dialog = 'help')}
+  <LanguageSwitch />
+  <button class="icon" title={tr("快捷键  F1")} aria-label={tr("快捷键")} onclick={() => (s.dialog = 'help')}
     ><Keyboard size={19} strokeWidth={1.7} /></button
   >
   <button
     class="icon"
-    title="设置"
+    title={tr("设置")}
     disabled={!s.settings}
-    aria-label="设置"
+    aria-label={tr("设置")}
     onclick={() => (s.dialog = 'settings')}><Settings size={19} strokeWidth={1.8} /></button
   >
   <div class="window-controls">
-    <button aria-label="最小化" title="最小化" onclick={() => appWindow.minimize().catch(s.fail)}
+    <button aria-label={tr("最小化")} title={tr("最小化")} onclick={() => appWindow.minimize().catch(s.fail)}
       ><Minus size={17} /></button
     >
     <button
-      aria-label={maximized ? '还原' : '最大化'}
-      title={maximized ? '还原' : '最大化'}
+      aria-label={maximized ? tr('还原') : tr('最大化')}
+      title={maximized ? tr('还原') : tr('最大化')}
       onclick={() => appWindow.toggleMaximize().catch(s.fail)}
     >
       {#if maximized}<Copy size={14} />{:else}<Square size={14} />{/if}
     </button>
-    <button aria-label="关闭窗口" title="关闭窗口" onclick={close}><X size={18} /></button>
+    <button aria-label={tr("关闭窗口")} title={tr("关闭窗口")} onclick={close}><X size={18} /></button>
   </div>
 </header>
 {#if !(s.compact && s.item)}
@@ -310,22 +313,22 @@
   {/if}
   {#if dragging && (s.page !== 'home' || s.isRealtime)}
     <div class="curtain">
-      <Upload size={34} strokeWidth={1.5} />{s.isRealtime ? '请先结束当前实时分析' : '松开鼠标导入文件'}
+      <Upload size={34} strokeWidth={1.5} />{s.isRealtime ? tr('请先结束当前实时分析') : tr('松开鼠标导入文件')}
     </div>
   {/if}
 {/if}
-{#if s.busy}<div class="progress" role="status"><LoaderCircle class="spin" size={16} />{s.busy}</div>{/if}
+{#if s.busy}<div class="progress" role="status"><LoaderCircle class="spin" size={16} />{tr(s.busy)}</div>{/if}
 {#if s.dialog !== 'none'}<Dialogs {testOnOpen} />{/if}
 {#if prompts.current}
   {#key prompts.current}<Prompt />{/key}
 {/if}
 {#if s.error && s.dialog === 'none'}
   <div class="alert" role="alert">
-    <Info size={17} /><span>{s.error.message}</span>
+    <Info size={17} /><span>{tr(s.error.message)}</span>
     {#if !s.settings || s.error.code === 'ENGINE_OFFLINE'}<button class="quiet compact" onclick={initialize}
-        ><RotateCcw size={15} />重试</button
+        ><RotateCcw size={15} />{tr("重试")}</button
       >{/if}
-    <button class="icon small" aria-label="关闭提示" onclick={() => (s.error = null)}><X size={16} /></button>
+    <button class="icon small" aria-label={tr("关闭提示")} onclick={() => (s.error = null)}><X size={16} /></button>
   </div>
 {/if}
 

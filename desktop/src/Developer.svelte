@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr, locale } from './i18n.svelte'
   import { onMount } from 'svelte'
   import { open } from './prompts.svelte'
   import { Copy, FolderOpen, Globe, Terminal, ChevronRight } from '@lucide/svelte'
@@ -101,61 +102,61 @@
 </script>
 
 <div class="tabs">
-  <button class:active={tab === 'api'} onclick={() => (tab = 'api')}>本机 API</button><button
+  <button class:active={tab === 'api'} onclick={() => (tab = 'api')}>{tr("本机 API")}</button><button
     class:active={tab === 'cli'}
-    onclick={() => (tab = 'cli')}>命令行</button
-  ><button class:active={tab === 'modules'} onclick={() => (tab = 'modules')}>主题与样本</button>
+    onclick={() => (tab = 'cli')}>{tr("命令行")}</button
+  ><button class:active={tab === 'modules'} onclick={() => (tab = 'modules')}>{tr("主题与样本")}</button>
 </div>
 <div class="stack dev">
   {#if tab === 'api' && active}
-    <div class="row"><Globe size={17} />本机接口正在运行</div>
+    <div class="row"><Globe size={17} />{tr("本机接口正在运行")}</div>
     <code>http://127.0.0.1:{active}/api/v1</code>
     {#if token}
       <p class="small-text">
-        临时 Bearer 令牌 {new Date(expires * 1000).toLocaleTimeString('zh-CN')} 失效。关闭窗口后无法再次查看。
+        {tr("临时 Bearer 令牌")} {new Date(expires * 1000).toLocaleTimeString(locale.language)} {tr("失效。关闭窗口后无法再次查看。")}
       </p>
       <div>
         <button class="secondary compact" onclick={copy}
-          ><Copy size={14} />{copied ? '已复制到剪贴板' : '复制临时令牌'}</button
+          ><Copy size={14} />{copied ? tr('已复制到剪贴板') : tr('复制临时令牌')}</button
         >
       </div>
-    {:else}<p class="small-text">如需新令牌，请先关闭接口再重新授权。</p>{/if}
+    {:else}<p class="small-text">{tr("如需新令牌，请先关闭接口再重新授权。")}</p>{/if}
     <footer>
-      <button class="secondary" onclick={close}>返回</button><button
+      <button class="secondary" onclick={close}>{tr("返回")}</button><button
         class="primary"
         onclick={() =>
           s.task(async () => {
             await rpc('http_off')
             active = null
             token = ''
-          })}>关闭接口并撤销授权</button
+          })}>{tr("关闭接口并撤销授权")}</button
       >
     </footer>
   {:else if tab === 'api' || tab === 'cli'}
     {#if tab === 'api'}
-      <p class="small-text">仅监听 127.0.0.1，默认关闭。访问范围限所选会话和临时授权期间新建的任务。</p>
+      <p class="small-text">{tr("仅监听 127.0.0.1，默认关闭。访问范围限所选会话和临时授权期间新建的任务。")}</p>
       <label class="pair"
-        >授权会话<select bind:value={session}
-          ><option value="">不授权已有任务</option>{#each s.jobs as row}<option value={row.id}
+        >{tr("授权会话")}<select bind:value={session}
+          ><option value="">{tr("不授权已有任务")}</option>{#each s.jobs as row}<option value={row.id}
               >{row.name} {row.id.slice(-5)}</option
             >{/each}</select
         ></label
       >
       <div class="row">
         <label class="row"
-          >端口 <input aria-label="端口" type="number" min="1024" max="65535" bind:value={port} /></label
+          >{tr("端口")} <input aria-label={tr("端口")} type="number" min="1024" max="65535" bind:value={port} /></label
         >
         <span class="spacer"></span><label class="row"
-          >有效期 <select bind:value={ttl}
-            >{#each [5, 15, 30, 60] as m}<option value={m}>{m} 分钟</option>{/each}</select
+          >{tr("有效期")} <select bind:value={ttl}
+            >{#each [5, 15, 30, 60] as m}<option value={m}>{m} {tr("分钟")}</option>{/each}</select
           ></label
         >
       </div>
     {:else}
-      <code>emotionscope-cli.exe capabilities --json</code>
-      <p class="risk">命令行权限对本机同一用户下的所有会话生效。</p>
+      <code>paracue-cli.exe capabilities --json</code>
+      <p class="risk">{tr("命令行权限对本机同一用户下的所有会话生效。")}</p>
     {/if}
-    <strong>允许的操作</strong>
+    <strong>{tr("允许的操作")}</strong>
     <div class="grid">
       {#each perms as p}
         {#if tab === 'api'}<label class="check"
@@ -173,11 +174,11 @@
           onclick={async () => {
             const p = await open({ directory: true, multiple: false })
             if (p) cliRoot = p
-          }}><FolderOpen size={15} />批处理目录</button
-        ><span class="ellipsis small-text" title={cliRoot}>{cliRoot || '仅限已导入的素材 ID'}</span>
-        {#if cliRoot}<button class="text-button" onclick={() => (cliRoot = '')}>移除</button>{/if}
+          }}><FolderOpen size={15} />{tr("批处理目录")}</button
+        ><span class="ellipsis small-text" title={cliRoot}>{cliRoot || tr('仅限已导入的素材 ID')}</span>
+        {#if cliRoot}<button class="text-button" onclick={() => (cliRoot = '')}>{tr("移除")}</button>{/if}
       </div>
-      <small>命令行批处理需要读取和创建权限。选定目录后，可导入该目录及子目录中的素材。</small>
+      <small>{tr("命令行批处理需要读取和创建权限。选定目录后，可导入该目录及子目录中的素材。")}</small>
     {:else if tab === 'api' && rights.includes('create')}
       <div class="row">
         <button
@@ -185,42 +186,42 @@
           onclick={async () => {
             const p = await open({ directory: true, multiple: false })
             if (p) root = p
-          }}><FolderOpen size={15} />授权目录</button
-        ><span class="ellipsis small-text">{root || '仅限已选会话的素材'}</span>
+          }}><FolderOpen size={15} />{tr("授权目录")}</button
+        ><span class="ellipsis small-text">{root || tr('仅限已选会话的素材')}</span>
       </div>
       {#if s.settings?.network === 'fetch_only'}<label class="check"
-          ><input type="checkbox" value="fetch" bind:group={rights} />允许获取公开网页视频</label
+          ><input type="checkbox" value="fetch" bind:group={rights} />{tr("允许获取公开网页视频")}</label
         >{/if}
     {/if}
-    <strong>输出主题</strong>
+    <strong>{tr("输出主题")}</strong>
     <div class="grid">
       {#each s.caps?.modules ?? [] as m}
         {#if tab === 'api'}<label class="check"
-            ><input type="checkbox" value={m.id} bind:group={topics} />{m.label}</label
+            ><input type="checkbox" value={m.id} bind:group={topics} />{tr(m.label)}</label
           >
         {:else}<label class="check"
-            ><input type="checkbox" value={m.id} bind:group={cliTopics} />{m.label}</label
+            ><input type="checkbox" value={m.id} bind:group={cliTopics} />{tr(m.label)}</label
           >{/if}
       {/each}
     </div>
     {#if currentRights.includes('turns')}
       {#if missing.length}
         <div class="row">
-          <small>对话还需要{[...new Set(missing)].join('、')}</small><span class="spacer"></span><button
+          <small>{tr("对话还需要")}{[...new Set(missing)].join(tr('、'))}</small><span class="spacer"></span><button
             class="text-button"
-            onclick={grantDialogue}>补齐勾选</button
+            onclick={grantDialogue}>{tr("补齐勾选")}</button
           >
         </div>
       {/if}
     {:else}
-      <small>转写、网格与标记需要同时勾选对应操作和主题。</small>
+      <small>{tr("转写、网格与标记需要同时勾选对应操作和主题。")}</small>
     {/if}
     <footer>
-      <button class="secondary" onclick={close}>取消</button>
+      <button class="secondary" onclick={close}>{tr("取消")}</button>
       {#if tab === 'api'}<button
           class="primary"
           disabled={!port || port < 1024 || port > 65535}
-          onclick={grant}>临时启用</button
+          onclick={grant}>{tr("临时启用")}</button
         >
       {:else}<button
           class="primary"
@@ -234,23 +235,23 @@
                 },
               })
               close()
-            })}>保存命令行权限</button
+            })}>{tr("保存命令行权限")}</button
         >{/if}
     </footer>
   {:else}
-    <select aria-label="输出主题" bind:value={sample}
-      >{#each s.caps?.modules ?? [] as m}<option value={m.id}>{m.id} {m.label}</option>{/each}</select
+    <select aria-label={tr("输出主题")} bind:value={sample}
+      >{#each s.caps?.modules ?? [] as m}<option value={m.id}>{m.id} {tr(m.label)}</option>{/each}</select
     >
     {#each s.caps?.modules ?? [] as m}
       {#if m.id === sample}
-        <p>{m.description}</p>
+        <p>{tr(m.description)}</p>
         <pre>{JSON.stringify(m.example, null, 2)}</pre>
         <span class="small-text"
-          >合成示例  点值有效期 {m.ttl_ms} ms {m.available ? '模型可用' : '模块不可用'}</span
+          >{tr("合成示例  点值有效期")} {m.ttl_ms} ms {m.available ? tr('模型可用') : tr('模块不可用')}</span
         >
       {/if}
     {/each}
-    <footer><button class="primary" onclick={close}>完成</button></footer>
+    <footer><button class="primary" onclick={close}>{tr("完成")}</button></footer>
   {/if}
 </div>
 

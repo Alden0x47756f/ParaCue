@@ -1,3 +1,4 @@
+import { tr, observation } from './i18n.svelte'
 import { formatTime, zh, rpc } from './api'
 import type { Profile } from './cloud.svelte'
 
@@ -27,13 +28,13 @@ export function scoreRows(scores?: Scores) {
   return scoreKeys.flatMap((key) => {
     const score = scores?.[key]
     return typeof score === 'number' && score >= 0 && score <= 100
-      ? [{ key, label: scanLabels[key], score }]
+      ? [{ key, label: tr(scanLabels[key]), score }]
       : []
   })
 }
 export function findingTitle({ headline, kind }: { headline?: string; kind?: string }) {
   if (headline) return headline
-  if (!kind) return '综合研判'
+  if (!kind) return tr('综合研判')
   return Object.hasOwn(findings, kind) ? findings[kind as keyof typeof findings] : kind
 }
 export const scanKeys = Object.keys(scanLabels) as (keyof typeof scanLabels)[]
@@ -139,7 +140,7 @@ function blank(answer: string, face: string): Choice {
 
 export const decisions = { use: '采用部分观测', ignore: '未采用观测', absent: '无可用观测' }
 export function speaker(id?: string | null) {
-  return id?.toUpperCase() || '发言人待核'
+  return id?.toUpperCase() || tr('发言人待核')
 }
 export function counts(entries?: Record<string, number>, limit = 2) {
   return (
@@ -147,7 +148,7 @@ export function counts(entries?: Record<string, number>, limit = 2) {
       .sort((a, b) => b[1] - a[1])
       .slice(0, limit)
       .map(([key, n]) => zh(key) + ' × ' + n)
-      .join('、') || '—'
+      .join(tr('、')) || '—'
   )
 }
 export function value(n: number | undefined, unit: string) {
@@ -164,11 +165,11 @@ export function movements(w: Observation, limit = 2) {
       actions,
       ...Array.from(
         postures,
-        ([k, ms]) => zh(k) + ' ' + (ms < 100 ? '<0.1' : (ms / 1000).toFixed(1)) + ' 秒',
+        ([k, ms]) => zh(k) + ' ' + (ms < 100 ? '<0.1' : (ms / 1000).toFixed(1)) + tr(' 秒'),
       ),
     ]
       .filter(Boolean)
-      .join('、') || '—'
+      .join(tr('、')) || '—'
   )
 }
 export function lineTitle(line: Quote) {
@@ -223,7 +224,7 @@ export class Study {
   }
   async load(target: Target, at: number, face: string) {
     const lines = await rpc<Line[]>('cloud', { action: 'research_lines', ...target })
-    if (!lines.length) throw Error('当前范围没有完整台词。')
+    if (!lines.length) throw Error(tr('当前范围没有完整台词。'))
     const old = this.preview?.data.records.A
     const revised =
       this.stale && old && 'from_ms' in old
@@ -290,27 +291,27 @@ export class Study {
     if (!p || !this.target) return ''
     const { windows, face, linked, interval_ms } = p.data
     const out = [
-      '测谎模式(Beta) 陈述与证据复核',
-      '片段 ' +
+      tr('测谎模式(Beta) 陈述与证据复核'),
+      tr('片段 ') +
         (this.target.segment + 1) +
         ' ' +
         formatTime(this.target.from_ms) +
         ' – ' +
         formatTime(this.target.to_ms),
-      ...(this.choice.sources.length ? ['记录关系（人工标注）  ' + p.verdict] : []),
-      ...(p.data.question ? ['复核问题  ' + p.data.question] : []),
+      ...(this.choice.sources.length ? [tr('记录关系（人工标注）  ') + tr(p.verdict)] : []),
+      ...(p.data.question ? [tr('复核问题  ') + p.data.question] : []),
       windows
-        ? '声画关系  ' +
+        ? tr('声画关系  ') +
           (face
-            ? face.toUpperCase() + (linked ? '，仅陈述期间经人工确认' : '，同时出现，归属未确认')
-            : '未选人脸')
-        : '仅原话与材料',
+            ? face.toUpperCase() + (linked ? tr('，仅陈述期间经人工确认') : tr('，同时出现，归属未确认'))
+            : tr('未选人脸'))
+        : tr('仅原话与材料'),
       ...p.warnings,
       '',
     ]
     for (const [ref, r] of this.records) {
       if ('source' in r) {
-        out.push(ref + ' ' + relations[r.relation] + ' ' + r.source + '  ' + r.date, r.text)
+        out.push(ref + ' ' + tr(relations[r.relation]) + ' ' + r.source + '  ' + r.date, r.text)
       } else {
         out.push(
           ref +
@@ -319,47 +320,47 @@ export class Study {
             ' – ' +
             formatTime(r.to_ms) +
             ' ' +
-            (r.manual ? '手动录入' : speaker(r.speaker)),
+            (r.manual ? tr('手动录入') : speaker(r.speaker)),
           r.text,
         )
-        if ('original_speaker' in r) out.push('原发言人标注  ' + speaker(r.original_speaker))
-        if (r.corrected) out.push('人工校订  ' + r.corrected)
+        if ('original_speaker' in r) out.push(tr('原发言人标注  ') + speaker(r.original_speaker))
+        if (r.corrected) out.push(tr('人工校订  ') + r.corrected)
       }
     }
-    if (interval_ms != null) out.push('相邻字幕边界间隔  ' + interval_ms + ' ms')
-    if (p.data.voice_gap_ms != null) out.push('语音间隔  ' + p.data.voice_gap_ms + ' ms')
-    if (p.data.voice_overlap_ms != null) out.push('语音重叠  ' + p.data.voice_overlap_ms + ' ms')
-    if (p.data.emotion_review) out.push('情绪分析（仅作参考）', p.data.emotion_review.summary)
+    if (interval_ms != null) out.push(tr('相邻字幕边界间隔  ') + interval_ms + ' ms')
+    if (p.data.voice_gap_ms != null) out.push(tr('语音间隔  ') + p.data.voice_gap_ms + ' ms')
+    if (p.data.voice_overlap_ms != null) out.push(tr('语音重叠  ') + p.data.voice_overlap_ms + ' ms')
+    if (p.data.emotion_review) out.push(tr('情绪分析（仅作参考）'), p.data.emotion_review.summary)
     if (p.data.response)
-      out.push('本轮反应与个人统计', ...p.data.response.phases.map((p) => p.label + ' ' + p.summary))
-    if (windows) out.push('', '观测窗口　声音统计包含整条音轨，表情为采样计数')
+      out.push(tr('本轮反应与个人统计'), ...p.data.response.phases.map((p) => tr(p.label) + ' ' + observation(p.summary)))
+    if (windows) out.push('', tr('观测窗口　声音统计包含整条音轨，表情为采样计数'))
     for (const [k, w] of Object.entries(windows ?? {})) {
       out.push(
         [
-          times[k as keyof typeof times],
+          tr(times[k as keyof typeof times]),
           formatTime(w.from_ms) + ' – ' + formatTime(w.to_ms),
           value(w.pitch_hz, 'Hz'),
           value(w.dbfs, 'dBFS'),
           counts(w.expressions, 20),
           movements(w, 20),
-          w.flags?.map(zh).join('、'),
+          w.flags?.map(zh).join(tr('、')),
         ]
           .filter(Boolean)
           .join(' '),
       )
     }
     if (this.result) {
-      out.push('', '模型辅助 ' + this.result.model + ' ' + this.result.protocol)
+      out.push('', tr('模型辅助 ') + this.result.model + ' ' + this.result.protocol)
       if (this.result.signals)
-        out.push(decisions[this.result.signals.decision] + ' ' + this.result.signals.reason)
+        out.push(tr(decisions[this.result.signals.decision]) + ' ' + this.result.signals.reason)
       const finding = this.result.finding
       if (finding) {
         out.push(findingTitle(finding), finding.reason)
         const scores = scoreRows(finding.scores)
-        if (scores.length) out.push('模型研判（满分 100）', ...scores.map((r) => r.label + '  ' + r.score))
-        if (finding.priority) out.push('核查优先级  ' + priorities[finding.priority])
+        if (scores.length) out.push(tr('模型研判（满分 100）'), ...scores.map((r) => r.label + '  ' + r.score))
+        if (finding.priority) out.push(tr('核查优先级  ') + tr(priorities[finding.priority]))
         for (const key of scanKeys) {
-          if (finding.scan?.[key]) out.push(scanLabels[key] + '  ' + finding.scan[key])
+          if (finding.scan?.[key]) out.push(tr(scanLabels[key]) + '  ' + finding.scan[key])
         }
         for (const { ref, quote } of finding.evidence) out.push(ref + ' “' + quote + '”')
         if (finding.reading) out.push(finding.reading)
@@ -370,7 +371,7 @@ export class Study {
           if (item[k as keyof typeof fields]) out.push(label + '  ' + item[k as keyof typeof fields])
       }
       for (const item of this.result.checks) {
-        const detail = [item.refs.join('、'), item.alternative].filter(Boolean).join('  ')
+        const detail = [item.refs.join(tr('、')), item.alternative].filter(Boolean).join('  ')
         if (detail) out.push(detail)
         if (item.question) out.push(item.question)
       }

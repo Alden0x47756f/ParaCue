@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { AudioLines, ScanFace, Hand } from '@lucide/svelte'
   import { formatTime, zh } from './api'
   import { attribution, overlapText, type Alignment } from './contrast'
@@ -8,9 +9,9 @@
 
   let { info, segment, close }: { info: Alignment; segment: number; close: () => void } = $props()
   const span = (a: number, b: number) => formatTime(a) + ' – ' + formatTime(b)
-  const speaker = (id: string | null) => (id ? speakerLabel(id, s.item?.speaker_names) : '发言人待定')
+  const speaker = (id: string | null) => (id ? speakerLabel(id, s.item?.speaker_names) : tr('发言人待定'))
   const identity = $derived(
-    [info.face_id?.toUpperCase(), info.speakers.map(speaker).join('、'), attribution(info)]
+    [info.face_id?.toUpperCase(), info.speakers.map(speaker).join(tr('、')), attribution(info)]
       .filter(Boolean)
       .join(' '),
   )
@@ -25,8 +26,8 @@
               end: 0,
               kind: 'face',
               title: zh(change.from) + ' → ' + zh(change.to),
-              note: '首段与尾段',
-              tip: '定位到末三分之一的起点',
+              note: tr('首段与尾段'),
+              tip: tr('定位到末三分之一的起点'),
             },
           ]
         : []),
@@ -34,7 +35,7 @@
         start,
         end,
         kind: 'face',
-        title: '笑容',
+        title: tr('笑容'),
         note: '',
         tip: span(start, end),
       })),
@@ -42,7 +43,7 @@
         start,
         end,
         kind: 'sound',
-        title: '生气或悲伤语气',
+        title: tr('生气或悲伤语气'),
         note: '',
         tip: span(start, end),
       })),
@@ -53,8 +54,8 @@
         title: zh(event.kind),
         note: overlapText(event),
         tip: [
-          zh(event.source) + ' ' + span(...event.source_range) + ' 修订 ' + event.rev,
-          ...event.links.map((l) => speaker(l.speaker_id) + ' 已确认 ' + span(l.start_ms, l.end_ms)),
+          zh(event.source) + ' ' + span(...event.source_range) + tr(' 修订 ') + event.rev,
+          ...event.links.map((l) => speaker(l.speaker_id) + tr(' 已确认 ') + span(l.start_ms, l.end_ms)),
         ].join('\n'),
       })),
     ].sort((a, b) => a.start - b.start)
@@ -72,12 +73,12 @@
   >
     {identity}
   </p>
-  {#if info.sound.unsupported}<small>非中文转写，仅显示分路读数。</small>{/if}
+  {#if info.sound.unsupported}<small>{tr("非中文转写，仅显示分路读数。")}</small>{/if}
   {#if info.personal?.changes.length}<PersonalChange data={info.personal} />{/if}
   {#if info.relation === 'partial'}
     {#each info.links as link}
       <button class="text-button" onclick={() => locate(link.start_ms, false)}
-        >已确认 {span(link.start_ms, link.end_ms)}</button
+        >{tr("已确认")} {span(link.start_ms, link.end_ms)}</button
       >
     {/each}
   {/if}
@@ -86,7 +87,7 @@
       {#if row.kind === 'body'}<Hand size={15} color="var(--visual)" />
       {:else if row.kind === 'face'}<ScanFace size={15} color="var(--visual)" />
       {:else}<AudioLines size={15} color="var(--audio)" />{/if}
-      <span>{row.title}</span>
+      <span>{tr(row.title)}</span>
       <small>{row.end ? span(row.start, row.end) : formatTime(row.start)}</small>
       {#if row.note}<small class="note">{row.note}</small>{/if}
     </button>
@@ -94,7 +95,7 @@
   {#each rows.slice(0, 4) as row}{@render entry(row)}{/each}
   {#if rows.length > 4}
     <details>
-      <summary>另外 {rows.length - 4} 条线索</summary>
+      <summary>{tr("另外")} {rows.length - 4} {tr("条线索")}</summary>
       {#each rows.slice(4) as row}{@render entry(row)}{/each}
     </details>
   {/if}

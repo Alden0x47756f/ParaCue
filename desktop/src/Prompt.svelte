@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount } from 'svelte'
   import { X, ArrowRight } from '@lucide/svelte'
   import { dismiss, prompts } from './prompts.svelte'
@@ -11,12 +12,12 @@
     'title' in current
       ? current.title
       : current.kind === 'folder'
-        ? '选择文件夹'
+        ? tr('选择文件夹')
         : current.kind === 'save'
-          ? '保存分析结果'
+          ? tr('保存分析结果')
           : current.multiple
-            ? '导入文件'
-            : '选择文件',
+            ? tr('导入文件')
+            : tr('选择文件'),
   )
   onMount(() => {
     dialog.showModal()
@@ -31,7 +32,7 @@
   onoutroend={() => dialog?.close()}
   class:intro
   class:picker={!('message' in current)}
-  aria-label={intro ? '首次使用' : title}
+  aria-label={intro ? tr('首次使用') : title}
   oncancel={(e) => {
     e.preventDefault()
     if (!dialog.inert) dismiss()
@@ -72,11 +73,11 @@
   {/if}
   <header>
     <h2>{title}</h2>
-    <button class="icon small" aria-label="关闭" onclick={dismiss}><X size={18} /></button>
+    <button class="icon small" aria-label={tr("关闭")} onclick={dismiss}><X size={18} /></button>
   </header>
   {#if 'message' in current}
     {@const prompt = current}
-    <p>{current.message}</p>
+    <p>{tr(current.message)}</p>
     <footer>
       <button class={intro ? 'text-button' : 'secondary'} onclick={dismiss} data-focus={!intro || undefined}
         >{current.cancelLabel}</button

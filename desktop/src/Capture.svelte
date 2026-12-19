@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { type Subject, type BodyModel } from './api'
   import BodyOptions from './BodyOptions.svelte'
   import { onMount, untrack } from 'svelte'
@@ -44,12 +45,12 @@
       (kind === 'mic' ? source !== 'off' : kind === 'camera' ? !!cam : !!area) &&
       !s.active,
   )
-  const audioOptions = [
-    ['off', '不收音'],
-    ['process', '指定应用'],
-    ['mic', '麦克风'],
-    ['loopback', '系统回放'],
-  ]
+  const audioOptions = $derived([
+    ['off', tr('不收音')],
+    ['process', tr('指定应用')],
+    ['mic', tr('麦克风')],
+    ['loopback', tr('系统回放')],
+  ])
   function resetAudio(next: string) {
     source = next
     audioId = next === 'process' ? '' : (devices.find((d) => d.kind === next)?.device_id ?? '')
@@ -157,7 +158,7 @@
       close()
       await s.openJob(item)
       await s.refresh()
-    }, '正在连接所选设备')
+    }, tr('正在连接所选设备'))
   }
   onMount(() => {
     mounted = true
@@ -202,11 +203,11 @@
 {:else}
   <div class="stack capture">
     {#if working}
-      <div class="row"><LoaderCircle size={16} class="spin" />读取可用设备</div>
+      <div class="row"><LoaderCircle size={16} class="spin" />{tr("读取可用设备")}</div>
     {:else}
       {#if kind === 'roi'}
         <label class="pair"
-          >画面来源
+          >{tr("画面来源")}
           <select
             value={display}
             disabled={loadingFrame}
@@ -214,45 +215,45 @@
               selectTarget(e.currentTarget.value)
               if (anchored) void choose()
             }}
-            ><option value="">选择窗口</option>
-            <optgroup label="跟随窗口">
+            ><option value="">{tr("选择窗口")}</option>
+            <optgroup label={tr("跟随窗口")}>
               {#each windows as target}<option value={target.id}
-                  >{target.name}{target.minimized ? '（已最小化）' : ''}</option
+                  >{target.name}{target.minimized ? tr('（已最小化）') : ''}</option
                 >{/each}
             </optgroup>
-            <optgroup label="固定屏幕位置">
-              {#each monitors as d}<option value={d.device_id}>{d.name} {d.w}×{d.h}</option>{/each}
+            <optgroup label={tr("固定屏幕位置")}>
+              {#each monitors as d}<option value={d.device_id}>{tr(d.name)} {d.w}×{d.h}</option>{/each}
             </optgroup></select
           >
         </label>
         <div class="pick row">
-          {#if loadingFrame}<LoaderCircle size={15} class="spin" />读取窗口画面
+          {#if loadingFrame}<LoaderCircle size={15} class="spin" />{tr("读取窗口画面")}
           {:else if display}
             <span
-              >{anchored ? '跟随窗口' : '固定屏幕位置'}{area
+              >{anchored ? tr('跟随窗口') : tr('固定屏幕位置')}{area
                 ? ' ' + area.w + ' × ' + area.h + ' px'
                 : ''}</span
             >
             <span class="spacer"></span>
             <button class="text-button" onclick={() => choose()} disabled={!!s.active}
-              >{area ? '重新框选' : '框选画面'}</button
+              >{area ? tr('重新框选') : tr('框选画面')}</button
             >
             {#if shortcut && !s.failedKeys.includes(shortcut)}<kbd>{shortcut}</kbd>{/if}
           {:else if shortcut && !s.failedKeys.includes(shortcut)}
-            也可切到目标窗口，按 <kbd>{shortcut}</kbd> 框选
-          {:else}选择窗口后，在预览中框选画面。{/if}
+            {tr("也可切到目标窗口，按")} <kbd>{shortcut}</kbd> {tr("框选")}
+          {:else}{tr("选择窗口后，在预览中框选画面。")}{/if}
         </div>
       {:else if kind === 'camera'}
         <label class="pair"
-          >视频来源<select bind:value={cam} onchange={() => (confirmed = false)}
-            >{#if !cam && cameras.length}<option value="">选择摄像头</option>{/if}{#each cameras as d}<option
+          >{tr("视频来源")}<select bind:value={cam} onchange={() => (confirmed = false)}
+            >{#if !cam && cameras.length}<option value="">{tr("选择摄像头")}</option>{/if}{#each cameras as d}<option
                 value={d.device_id}>{d.name}</option
-              >{:else}<option value="">未发现摄像头</option>{/each}</select
+              >{:else}<option value="">{tr("未发现摄像头")}</option>{/each}</select
           ></label
         >
       {/if}
       <label class="pair"
-        >声音来源
+        >{tr("声音来源")}
         <select value={source} onchange={(e) => resetAudio(e.currentTarget.value)}>
           {#each audioOptions as [key, name]}{#if key !== 'off' || visual}<option value={key}>{name}</option
               >{/if}{/each}
@@ -262,46 +263,46 @@
         <label class="pair"
           >{zh(source)}
           <select bind:value={audioId} onchange={() => (confirmed = false)}>
-            <option value="">{inputs.length ? '选择音频来源' : '暂无可用设备'}</option>
+            <option value="">{inputs.length ? tr('选择音频来源') : tr('暂无可用设备')}</option>
             {#each inputs as d}<option value={d.device_id}>{d.name}</option>{/each}
           </select>
         </label>
-        {#if source === 'process'}<p class="risk">浏览器可能录入其他标签页的声音。</p>
-        {:else if source === 'loopback'}<p class="risk">包括其他应用播放的声音。</p>{/if}
+        {#if source === 'process'}<p class="risk">{tr("浏览器可能录入其他标签页的声音。")}</p>
+        {:else if source === 'loopback'}<p class="risk">{tr("包括其他应用播放的声音。")}</p>{/if}
         {#if visual && subject === 'single'}<label class="check"
-            ><input type="checkbox" bind:checked={confirmed} />画面与声音来自同一人</label
+            ><input type="checkbox" bind:checked={confirmed} />{tr("画面与声音来自同一人")}</label
           >{/if}
         <div class="row">
-          <label class="check"><input type="checkbox" bind:checked={transcript} />生成字幕</label>
+          <label class="check"><input type="checkbox" bind:checked={transcript} />{tr("生成字幕")}</label>
           {#if transcript && s.settings?.history}<label class="check"
-              ><input type="checkbox" bind:checked={saveText} />保存字幕</label
+              ><input type="checkbox" bind:checked={saveText} />{tr("保存字幕")}</label
             >{/if}
         </div>
       {/if}
       {#if visual}
         <label class="pair"
-          >人脸分析<select bind:value={subject} onchange={() => (confirmed = false)}>
-            <option value="single">单人跟踪</option><option value="multi">多人分别分析</option>
+          >{tr("人脸分析")}<select bind:value={subject} onchange={() => (confirmed = false)}>
+            <option value="single">{tr("单人跟踪")}</option><option value="multi">{tr("多人分别分析")}</option>
           </select></label
         >
         <BodyOptions enabled={body} change={(enabled) => (body = enabled)} bind:model={bodyModel} />
       {/if}
       <div class="segment"></div>
       {#if s.settings?.history}
-        <label class="check"><input type="checkbox" bind:checked={keep} />保存本次录制</label>
+        <label class="check"><input type="checkbox" bind:checked={keep} />{tr("保存本次录制")}</label>
       {/if}
       {#if keep}
-        <p class="risk">缓存上限 {s.settings?.cache_limit_mb} MB，存满时自动停止录制。</p>
+        <p class="risk">{tr("缓存上限")} {s.settings?.cache_limit_mb} {tr("MB，存满时自动停止录制。")}</p>
       {/if}
-      {#if s.active}<p class="risk">请先结束正在进行的任务。</p>{/if}
+      {#if s.active}<p class="risk">{tr("请先结束正在进行的任务。")}</p>{/if}
     {/if}
   </div>
   <footer>
-    <button class="text-button" onclick={() => refresh()} disabled={working || loadingFrame}>刷新设备</button
+    <button class="text-button" onclick={() => refresh()} disabled={working || loadingFrame}>{tr("刷新设备")}</button
     ><span class="spacer"></span>
-    <button class="secondary" onclick={close}>取消</button>
+    <button class="secondary" onclick={close}>{tr("取消")}</button>
     <button class="primary" disabled={!valid || !!s.busy} onclick={start}
-      ><Radio size={16} />{keep ? '录制并分析' : '开始采集'}</button
+      ><Radio size={16} />{keep ? tr('录制并分析') : tr('开始采集')}</button
     >
   </footer>
 {/if}

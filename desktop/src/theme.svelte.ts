@@ -1,3 +1,4 @@
+import { tr } from './i18n.svelte'
 export const themes = [
   { id: 'studio', name: '清简' },
   { id: 'coral', name: '珊瑚' },
@@ -27,6 +28,6 @@ export function saveTheme(theme: Theme) {
   try {
     localStorage.setItem(key, theme)
   } catch {
-    throw new Error('主题未保存，请检查程序目录是否可写。')
+    throw new Error(tr('主题未保存，请检查程序目录是否可写。'))
   }
 }

@@ -1,3 +1,4 @@
+import { tr } from './i18n.svelte'
 import { open, save, confirm } from './prompts.svelte'
 import { untrack } from 'svelte'
 import {
@@ -457,7 +458,7 @@ export class Studio {
       )
       if (generation !== this.version || id !== this.item?.id) return
       const selected = study.lines.find((l) => l.from_ms === moment.start && l.to_ms === moment.end)
-      if (!selected) throw Error('台词已更新，请重新选择。')
+      if (!selected) throw Error(tr('台词已更新，请重新选择。'))
       if (saved?.target?.id === id && saved.target.segment === moment.segment && saved.preview) {
         const old = saved.preview.data.records.A
         if (
@@ -931,25 +932,25 @@ export class Studio {
       const path = await open({
         multiple: false,
         directory: false,
-        filters: [{ name: '音视频与图片', extensions: mediaTypes }],
+        filters: [{ name: tr('音视频与图片'), extensions: mediaTypes }],
       })
       if (path) await this.importPaths([path])
     })
   }
   singleFileOnly() {
-    this.error = { code: 'SINGLE_FILE', message: '一次只能导入一个文件。' }
+    this.error = { code: 'SINGLE_FILE', message: tr('一次只能导入一个文件。') }
   }
   async importPaths(paths: string[]) {
     if (!paths.length) return
     if (paths.length !== 1) return this.singleFileOnly()
     if (this.isRealtime) {
-      this.error = { code: 'BUSY', message: '请先结束当前实时分析。' }
+      this.error = { code: 'BUSY', message: tr('请先结束当前实时分析。') }
       return
     }
     await this.task(async () => {
       const asset = await rpc<Asset>('import', { path: paths[0] })
       await this.setup(asset)
-    }, '读取素材')
+    }, tr('读取素材'))
   }
   clear() {
     void this.savePlayback()
@@ -1035,10 +1036,10 @@ export class Studio {
   async leave() {
     await this.savePlayback()
     if (this.running && this.isRealtime) {
-      const ok = await confirm('离开会结束分析，已完成的部分会保留。', {
-        title: '离开当前分析？',
-        okLabel: '结束并离开',
-        cancelLabel: '继续分析',
+      const ok = await confirm(tr('离开会结束分析，已完成的部分会保留。'), {
+        title: tr('离开当前分析？'),
+        okLabel: tr('结束并离开'),
+        cancelLabel: tr('继续分析'),
       })
       if (!ok) return false
       await this.control('finish')
@@ -1103,7 +1104,7 @@ export class Studio {
     const form = $state.snapshot(this.form) as Request
     const req = forAsset(form, this.asset)
     await this.task(async () => {
-      if (!req) throw new Error('未找到与所选通道匹配的文件。')
+      if (!req) throw new Error(tr('未找到与所选通道匹配的文件。'))
       const job = await rpc<Session>('create', { request: req })
       let modelFailure: Fault | undefined
       if (this.automatic) {
@@ -1121,8 +1122,8 @@ export class Studio {
       await this.openJob(job)
       await this.refresh()
       if (modelFailure)
-        this.error = { ...modelFailure, message: '本地解析已开始，分段请求未启动。' + modelFailure.message }
-    }, '正在提交')
+        this.error = { ...modelFailure, message: tr('本地解析已开始，分段请求未启动。') + modelFailure.message }
+    }, tr('正在提交'))
   }
   async openJob(item: Session) {
     if (item.id !== this.item?.id && !(await this.leave())) return
@@ -1757,7 +1758,7 @@ export class Studio {
         id,
         marker: {
           ...target,
-          label: this.markerText.trim() || '标记 ' + formatTime(target.at_ms, false),
+          label: this.markerText.trim() || tr('标记 ') + formatTime(target.at_ms, false),
         },
       })
       if (this.item?.id !== id) return
@@ -1774,7 +1775,7 @@ export class Studio {
     if (!this.item || this.exportTicket) return
     const id = this.item.id
     const dest = await save({
-      defaultPath: 'EmotionScope-' + this.item.id.slice(2, 10) + '.' + format,
+      defaultPath: 'ParaCue-' + this.item.id.slice(2, 10) + '.' + format,
       filters: [{ name: format.toUpperCase(), extensions: [format] }],
     })
     if (!dest || this.item?.id !== id || this.exportTicket) return
@@ -1801,7 +1802,7 @@ export class Studio {
         clearTimeout(timer)
         this.exportRows = 0
       }
-    }, '导出中')
+    }, tr('导出中'))
   }
   async shortcut(name: string, target: string | null = null) {
     if (this.dialog === 'help') return
@@ -1826,7 +1827,7 @@ export class Studio {
       } else
         await rpc('marker', {
           id: active.id,
-          marker: { at_ms: active.progress_ms, segment_id: active.segment_id, label: '标记' },
+          marker: { at_ms: active.progress_ms, segment_id: active.segment_id, label: tr('标记') },
         })
     } else await this.control(name === 'pause' && active.status === 'paused' ? 'resume' : name, {}, active)
   }

@@ -4,7 +4,7 @@ const { studyPage } = require('./study-page.cjs')
 const assert = require('node:assert/strict')
 const http = require('node:http')
 async function main(){
-  assert.equal(process.env.EMOTIONSCOPE_QA_EXE,require('node:path').join(scratch,'work-qa016','EmotionScope.exe'))
+  assert.equal(process.env.EMOTIONSCOPE_QA_EXE,require('node:path').join(scratch,'work-qa016','ParaCue.exe'))
   const {page, shot, rpc, quit, importFile, errors,child}=await openApp()
   const study=studyPage(page)
   const button=(name)=>page.getByRole('button',{name,exact:true}).first()

@@ -31,7 +31,7 @@ def _seal_source(aid, url, index):
         return None
     data = json.dumps({"url": url, "index": index}).encode("ascii")
     try:
-        return win32crypt.CryptProtectData(data, "EmotionScope", aid.encode(), None, None, 1)
+        return win32crypt.CryptProtectData(data, "ParaCue", aid.encode(), None, None, 1)
     except pywintypes.error:
         return None
 

@@ -119,7 +119,7 @@ class Cloud:
             self.path.unlink(missing_ok=True)
             return
         encoded = json.dumps(config, ensure_ascii=False).encode("utf8")
-        secret = win32crypt.CryptProtectData(encoded, "EmotionScope", None, None, None, 1)
+        secret = win32crypt.CryptProtectData(encoded, "ParaCue", None, None, None, 1)
         save_private(self.path, {"sealed": base64.b64encode(secret).decode("ascii")})
 
     def cancel(self, ticket=None):

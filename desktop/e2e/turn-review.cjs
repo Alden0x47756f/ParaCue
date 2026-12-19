@@ -33,7 +33,7 @@ async function compareClient(app,id,data){
   }
 }
 async function main(){
-  assert.equal(process.env.EMOTIONSCOPE_QA_EXE,path.join(qa,'EmotionScope.exe'))
+  assert.equal(process.env.EMOTIONSCOPE_QA_EXE,path.join(qa,'ParaCue.exe'))
   let app=await openApp()
   let id=process.env.EMOTIONSCOPE_TEST_SID
   const keep=process.env.EMOTIONSCOPE_KEEP_TEST==='1'

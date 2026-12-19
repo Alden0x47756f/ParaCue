@@ -51,7 +51,7 @@ if __name__ == "__main__":
     spec["servers"] = [{"url": "http://127.0.0.1:18765"}]
     write(DOCS / "openapi.json", spec)
     text = [
-        "# EmotionScope 输出主题",
+        "# ParaCue 输出主题",
         "",
         "时间使用源媒体毫秒。区间为左闭右开。点事件的起止相同。按同一会话内的事件 ID 保留最新修订。",
         "",

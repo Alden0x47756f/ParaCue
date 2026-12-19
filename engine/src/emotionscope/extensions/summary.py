@@ -1,4 +1,4 @@
-"""Reserved, opt-in summary contract. No provider ships with EmotionScope 0.1."""
+"""Reserved, opt-in summary contract. No provider ships with ParaCue 0.1."""
 
 from __future__ import annotations
 from datetime import datetime

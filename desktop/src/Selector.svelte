@@ -1,11 +1,12 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount } from 'svelte'
   import { getCurrentWindow } from '@tauri-apps/api/window'
   import { host } from './api'
   let start = $state<number[]>([]),
     end = $state<number[]>([])
   let selecting = $state(false)
-  let hint = $state('在屏幕上拖动框选，按 Esc 取消')
+  let hint = $state(tr('在屏幕上拖动框选，按 Esc 取消'))
   let dpr = $state(window.devicePixelRatio)
   let x = $derived(Math.min(start[0] || 0, end[0] || 0)),
     y = $derived(Math.min(start[1] || 0, end[1] || 0))
@@ -16,7 +17,7 @@
     selecting = false
     end = [e.clientX, e.clientY]
     if (w * dpr < 48 || h * dpr < 48) {
-      hint = '选区过小，请重新拖动'
+      hint = tr('选区过小，请重新拖动')
       start = []
       end = []
       return

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr, observation } from './i18n.svelte'
   import FocusTitle from './FocusTitle.svelte'
   import { onMount, onDestroy, tick, untrack } from 'svelte'
   import { ArrowUpRight, LoaderCircle, Plus, Settings2, Trash2, Copy, Check } from '@lucide/svelte'
@@ -244,7 +245,7 @@
       copied = true
       error = ''
     } catch {
-      error = '无法写入剪贴板，请检查系统权限。'
+      error = tr('无法写入剪贴板，请检查系统权限。')
     }
   }
 </script>
@@ -252,34 +253,34 @@
 <section
   bind:this={container}
   class="stack study panel-scroll"
-  aria-label="陈述与证据复核"
+  aria-label={tr("陈述与证据复核")}
   onfocusin={pin}
   oninput={pin}
 >
-  {#if restore}<button class="text-button last" onclick={restore}>查看上次复核</button>{/if}
+  {#if restore}<button class="text-button last" onclick={restore}>{tr("查看上次复核")}</button>{/if}
   {#if study.stale && !changed}
-    <div class="risk">原话已校订。{p ? '下方保留上次的复核结果。' : '请重新读取台词。'}</div>
+    <div class="risk">{tr("原话已校订。")}{p ? tr('下方保留上次的复核结果。') : tr('请重新读取台词。')}</div>
   {/if}
   {#if !p || changed}
     {#if !compact}
       <div class="row range">
         <strong
-          >{extended && !changed ? '已补齐整句' : fromTimeline ? '当前选段' : '分析范围'}{s.item?.segment_id
-            ? ' 片段 ' + (segment + 1)
+          >{extended && !changed ? tr('已补齐整句') : fromTimeline ? tr('当前选段') : tr('分析范围')}{s.item?.segment_id
+            ? tr(' 片段 ') + (segment + 1)
             : ''}</strong
         >
         <span class="spacer"></span>
-        <input aria-label="复核起点" disabled={busy} bind:value={begin} />至
-        <input aria-label="复核终点" disabled={busy} bind:value={finish} />
+        <input aria-label={tr("复核起点")} disabled={busy} bind:value={begin} />{tr("至")}
+        <input aria-label={tr("复核终点")} disabled={busy} bind:value={finish} />
         <button class="secondary compact" disabled={busy || !!validation} onclick={load}
-          >{busy ? '读取中' : '读取台词'}</button
+          >{busy ? tr('读取中') : tr('读取台词')}</button
         >
       </div>
       {#if !manual || changed}
         <div class="row">
-          {#if missing}<small>选段内没有完整台词</small>{/if}
+          {#if missing}<small>{tr("选段内没有完整台词")}</small>{/if}
           <span class="spacer"></span>
-          <button class="text-button" disabled={!!validation || busy} onclick={typeQuote}>手动录入原话</button
+          <button class="text-button" disabled={!!validation || busy} onclick={typeQuote}>{tr("手动录入原话")}</button
           >
         </div>
       {/if}
@@ -288,21 +289,21 @@
       <fieldset disabled={busy} class="stack">
         {#if manual}
           <label
-            >手动录入原话
+            >{tr("手动录入原话")}
             <textarea
-              aria-label="手动录入原话"
+              aria-label={tr("手动录入原话")}
               rows="4"
               maxlength="1800"
               bind:value={selected.corrected}
-              placeholder="输入这个时段的陈述，可在下方添加对照材料。"
+              placeholder={tr("输入这个时段的陈述，可在下方添加对照材料。")}
             ></textarea>
           </label>
           {#if selected.probes && faces.length}
             <label class="pick"
-              >观察人脸<select aria-label="观察人脸" bind:value={selected.face}>
-                <option value="auto">仅一张脸时选取</option>
-                {#each faces as f}<option value={f}>人脸 {f.toUpperCase()}</option>{/each}
-                <option value="">不使用人脸</option>
+              >{tr("观察人脸")}<select aria-label={tr("观察人脸")} bind:value={selected.face}>
+                <option value="auto">{tr("仅一张脸时选取")}</option>
+                {#each faces as f}<option value={f}>{tr("人脸")} {f.toUpperCase()}</option>{/each}
+                <option value="">{tr("不使用人脸")}</option>
               </select></label
             >
           {/if}
@@ -322,15 +323,15 @@
             <p class="selected-answer">{study.answer.text}</p>
           </div>
           <div class="row">
-            <button class="text-button" onclick={() => (adjust = true)}>调整选句和声画</button>
+            <button class="text-button" onclick={() => (adjust = true)}>{tr("调整选句和声画")}</button>
             <span class="spacer"></span>
-            {#if selected.linked}<small>已确认 {selected.face.toUpperCase()}</small>{/if}
+            {#if selected.linked}<small>{tr("已确认")} {selected.face.toUpperCase()}</small>{/if}
           </div>
         {:else}
           <label class="pick"
-            ><strong>复核陈述</strong>
+            ><strong>{tr("复核陈述")}</strong>
             <select
-              aria-label="复核陈述"
+              aria-label={tr("复核陈述")}
               value={selected.answer}
               onchange={(e) => {
                 study.select(e.currentTarget.value, selectedFace)
@@ -351,9 +352,9 @@
           </div>
           {#if study.index > 0}
             <label class="pick"
-              >引用前文
-              <select aria-label="引用前文" bind:value={selected.prior}>
-                <option value="">不指定</option>
+              >{tr("引用前文")}
+              <select aria-label={tr("引用前文")} bind:value={selected.prior}>
+                <option value="">{tr("不指定")}</option>
                 {#each study.lines.slice(0, study.index).reverse() as l}<option value={l.ref}
                     >{lineTitle(l)}</option
                   >{/each}
@@ -362,71 +363,71 @@
           {/if}
         {/if}
         <label class="pick question"
-          >复核问题
+          >{tr("复核问题")}
           <textarea
-            aria-label="复核问题"
+            aria-label={tr("复核问题")}
             rows="2"
             maxlength="1200"
             bind:value={selected.question}
-            placeholder="输入想问的问题或补充背景（选填）"
+            placeholder={tr("输入想问的问题或补充背景（选填）")}
           ></textarea>
         </label>
         {#if !manual && !compact}
           <details open={!!selected.corrected || selected.linked}>
-            <summary>发言人、画面与校订</summary>
+            <summary>{tr("发言人、画面与校订")}</summary>
             <div class="stack options">
               <div class="choices">
                 <label
-                  >发言人
+                  >{tr("发言人")}
                   <select
-                    aria-label="复核发言人"
+                    aria-label={tr("复核发言人")}
                     bind:value={selected.speaker}
                     onchange={() => (selected.linked = false)}
                   >
-                    <option value="">原标注  {speaker(study.answer.speaker)}</option>
+                    <option value="">{tr("原标注")}  {speaker(study.answer.speaker)}</option>
                     {#each study.speakers as k}<option value={k}>{speaker(k)}</option>{/each}
-                    <option value="unknown">未确定</option>
+                    <option value="unknown">{tr("未确定")}</option>
                   </select>
                 </label>
                 {#if selected.probes}<label
-                    >观察人脸
+                    >{tr("观察人脸")}
                     <select
-                      aria-label="观察人脸"
+                      aria-label={tr("观察人脸")}
                       bind:value={selected.face}
                       onchange={() => (selected.linked = false)}
                     >
-                      <option value="auto">仅一张脸时选取</option>
-                      {#each faces as f}<option value={f}>人脸 {f.toUpperCase()}</option>{/each}
-                      <option value="">不使用人脸</option>
+                      <option value="auto">{tr("仅一张脸时选取")}</option>
+                      {#each faces as f}<option value={f}>{tr("人脸")} {f.toUpperCase()}</option>{/each}
+                      <option value="">{tr("不使用人脸")}</option>
                     </select>
                   </label>{/if}
               </div>
               {#if selected.probes && selected.face && selected.face !== 'auto' && (selected.speaker || study.answer.speaker) && selected.speaker !== 'unknown'}
                 <label class="check"
-                  ><input type="checkbox" bind:checked={selected.linked} />我已确认 {selected.face.toUpperCase()}
-                  是这句话的发言人</label
+                  ><input type="checkbox" bind:checked={selected.linked} />{tr("我已确认")} {selected.face.toUpperCase()}
+                  {tr("是这句话的发言人")}</label
                 >
               {/if}
               <details open={!!selected.corrected}>
-                <summary>校订陈述原文</summary>
+                <summary>{tr("校订陈述原文")}</summary>
                 <textarea
-                  aria-label="人工校订"
+                  aria-label={tr("人工校订")}
                   rows="2"
                   maxlength="1800"
                   bind:value={selected.corrected}
-                  placeholder="保留原始转写，校订仅用于本次复核"
+                  placeholder={tr("保留原始转写，校订仅用于本次复核")}
                 ></textarea>
               </details>
             </div>
           </details>
         {/if}
         {#if !manual}
-          <small>将按时间顺序发送选段内全部 {study.lines.length} 条完整台词，重点复核所选陈述。</small>
+          <small>{study.lines.length === 1 ? tr("将按时间顺序发送选段内全部 1 条完整台词，重点复核所选陈述。") : tr("将按时间顺序发送选段内全部 {0} 条完整台词，重点复核所选陈述。", study.lines.length)}</small>
         {/if}
         <label class="pick"
-          >发送范围
+          >{tr("发送范围")}
           <select
-            aria-label="发送范围"
+            aria-label={tr("发送范围")}
             value={selected.probes ? 'probe' : 'text'}
             onchange={(e) => {
               selected.probes = e.currentTarget.value === 'probe'
@@ -437,13 +438,13 @@
               }
             }}
           >
-            <option value="probe">附带观测，由模型自行取舍</option>
-            <option value="text">仅原话与材料</option>
+            <option value="probe">{tr("附带观测，由模型自行取舍")}</option>
+            <option value="text">{tr("仅原话与材料")}</option>
           </select>
         </label>
         {#if selected.probes && (canReview || selected.include_review)}
           <label class="check"
-            ><input type="checkbox" bind:checked={selected.include_review} />附上选区内已生成的情绪概览</label
+            ><input type="checkbox" bind:checked={selected.include_review} />{tr("附上选区内已生成的情绪概览")}</label
           >
         {/if}
         {#if selected.probes && (selected.response_id || (entry.episode && parseTime(begin) === entry.from_ms && parseTime(finish) === entry.to_ms))}
@@ -455,41 +456,41 @@
                 selected.response_id = e.currentTarget.checked ? (entry.episode?.id ?? '') : ''
                 study.edit()
               }}
-            />附上本轮反应与此前 5 分钟的个人统计
+            />{tr("附上本轮反应与此前 5 分钟的个人统计")}
           </label>
         {/if}
         <div class="row evidence">
-          <strong>独立记录</strong><span class="spacer"></span>
+          <strong>{tr("独立记录")}</strong><span class="spacer"></span>
           <button
             class="secondary compact"
             disabled={selected.sources.length >= 6}
             onclick={() => selected.sources.push({ source: '', date: '', relation: 'unclear', text: '' })}
-            ><Plus size={15} />添加记录</button
+            ><Plus size={15} />{tr("添加记录")}</button
           >
         </div>
         {#each selected.sources as record, i}
           <div class="record">
             <div class="row">
               <strong>E{i + 1}</strong>
-              <input aria-label="记录来源" maxlength="120" placeholder="来源" bind:value={record.source} />
+              <input aria-label={tr("记录来源")} maxlength="120" placeholder={tr("来源")} bind:value={record.source} />
               <input
-                aria-label="记录时间"
+                aria-label={tr("记录时间")}
                 maxlength="60"
-                placeholder="时间（选填）"
+                placeholder={tr("时间（选填）")}
                 bind:value={record.date}
               />
-              <select aria-label="记录关系" bind:value={record.relation}>
-                {#each Object.entries(relations) as [k, v]}<option value={k}>{v}</option>{/each}
+              <select aria-label={tr("记录关系")} bind:value={record.relation}>
+                {#each Object.entries(relations) as [k, v]}<option value={k}>{tr(v)}</option>{/each}
               </select>
-              <button class="icon small" aria-label="移除记录" onclick={() => selected.sources.splice(i, 1)}
+              <button class="icon small" aria-label={tr("移除记录")} onclick={() => selected.sources.splice(i, 1)}
                 ><Trash2 size={15} /></button
               >
             </div>
             <textarea
-              aria-label="记录内容"
+              aria-label={tr("记录内容")}
               rows="2"
               maxlength="1200"
-              placeholder="记录原文、适用范围或出处"
+              placeholder={tr("记录原文、适用范围或出处")}
               bind:value={record.text}
             ></textarea>
           </div>
@@ -505,16 +506,16 @@
           finish = formatTime(to)
           await load()
           extended = true
-        }}>选区只包含部分台词，补齐整句</button
+        }}>{tr("选区只包含部分台词，补齐整句")}</button
       >
     {:else if missing && s.item?.request.channels.includes('audio')}<Captions {segment} reload={load} />{/if}
     {#if study.answer && !s.item?.request.retention.transcript}<p class="small-text">
-        本次复核随会话关闭清除。
+        {tr("本次复核随会话关闭清除。")}
       </p>{/if}
   {:else}
     {#if p.data.question}
       <div class="question-preview">
-        <small>复核问题</small>
+        <small>{tr("复核问题")}</small>
         <p>{p.data.question}</p>
       </div>
     {/if}
@@ -528,10 +529,10 @@
         </div>
         <p>{finding.reason}</p>
         {#if scores.length}
-          <dl class="scores" aria-label="模型研判，满分 100">
+          <dl class="scores" aria-label={tr("模型研判，满分 100")}>
             {#each scores as item}
-              <div title={item.key === 'deception' ? '模型综合研判分值，不代表说谎概率' : '模型研判分值'}>
-                <dt>{item.label}</dt>
+              <div title={item.key === 'deception' ? tr('模型综合研判分值，不代表说谎概率') : tr('模型研判分值')}>
+                <dt>{tr(item.label)}</dt>
                 <dd>{item.score}<span> / 100</span></dd>
               </div>
             {/each}
@@ -542,14 +543,14 @@
           <details class="signals">
             <summary
               >{finding.priority
-                ? '核查优先级' + priorities[finding.priority] + '，查看依据'
-                : '查看分析依据'}</summary
+                ? tr('核查优先级') + tr(priorities[finding.priority]) + tr('，查看依据')
+                : tr('查看分析依据')}</summary
             >
             {#each scanKeys as key}
-              {#if finding.scan?.[key]}<p><b>{scanLabels[key]}</b>　{finding.scan[key]}</p>{/if}
+              {#if finding.scan?.[key]}<p><b>{tr(scanLabels[key])}</b>　{finding.scan[key]}</p>{/if}
             {/each}
             {#if study.result?.signals}
-              <small>{decisions[study.result.signals.decision]}　{study.result.signals.reason}</small>
+              <small>{tr(decisions[study.result.signals.decision])}　{study.result.signals.reason}</small>
             {/if}
           </details>
         {/if}
@@ -571,31 +572,31 @@
     {/if}
     {#if selected.sources.length}<div class="summary">
         <div>
-          <small>记录关系  人工标注</small>
-          <h3>{p.verdict}</h3>
+          <small>{tr("记录关系  人工标注")}</small>
+          <h3>{tr(p.verdict)}</h3>
         </div>
       </div>{/if}
     {#snippet originals()}
       {#each study.records as [ref, r]}
         <article>
           {#if 'source' in r}
-            <strong>{ref}  {relations[r.relation]}</strong>　{r.source}
+            <strong>{ref}  {tr(relations[r.relation])}</strong>　{r.source}
             {r.date}
             <p>{r.text}</p>
           {:else}
             <button class="jump" disabled={!!ticket} onclick={() => jump(r.from_ms)}>
               {ref} {r.manual
-                ? '手动录入'
+                ? tr('手动录入')
                 : ref === 'A'
-                  ? '陈述'
+                  ? tr('陈述')
                   : ref === 'P'
-                    ? '前文'
-                    : '上下文'}　{formatTime(r.from_ms)} – {formatTime(r.to_ms)} {speaker(r.speaker)}
+                    ? tr('前文')
+                    : tr('上下文')}　{formatTime(r.from_ms)} – {formatTime(r.to_ms)} {speaker(r.speaker)}
               <ArrowUpRight size={14} />
             </button>
             <p>{r.text}</p>
-            {#if 'original_speaker' in r}<small>手动调整前  {speaker(r.original_speaker)}</small>{/if}
-            {#if r.corrected}<p>人工校订　{r.corrected}</p>{/if}
+            {#if 'original_speaker' in r}<small>{tr("手动调整前")}  {speaker(r.original_speaker)}</small>{/if}
+            {#if r.corrected}<p>{tr("人工校订")}　{r.corrected}</p>{/if}
           {/if}
         </article>
       {/each}
@@ -605,42 +606,42 @@
         {@const focus = p.data.records.A}
         <article>
           <button class="jump" onclick={() => jump(focus.from_ms)} disabled={!!ticket}>
-            复核陈述　{formatTime(focus.from_ms)} {speaker(focus.speaker)}
+            {tr("复核陈述")}　{formatTime(focus.from_ms)} {speaker(focus.speaker)}
           </button>
           <p>{focus.corrected || focus.text}</p>
         </article>
       {/if}
       <details>
         <summary
-          >查看完整原文（{study.records.filter(([, r]) => 'from_ms' in r).length} 条台词{selected.sources
+          >{tr("查看完整原文（")}{study.records.filter(([, r]) => 'from_ms' in r).length} {tr("条台词")}{selected.sources
             .length
-            ? '，' + selected.sources.length + ' 条记录'
-            : ''}）</summary
+            ? tr('，') + selected.sources.length + tr(' 条记录')
+            : ''}{tr("）")}</summary
         >
         <div class="stack options">{@render originals()}</div>
       </details>
     {:else}
       {@render originals()}
     {/if}
-    {#if p.data.voice_gap_ms != null}<small>语音间隔 {(p.data.voice_gap_ms / 1000).toFixed(2)} 秒</small>
+    {#if p.data.voice_gap_ms != null}<small>{tr("语音间隔")} {(p.data.voice_gap_ms / 1000).toFixed(2)} {tr("秒")}</small>
     {:else if p.data.voice_overlap_ms != null}<small
-        >语音重叠 {(p.data.voice_overlap_ms / 1000).toFixed(2)} 秒</small
+        >{tr("语音重叠")} {(p.data.voice_overlap_ms / 1000).toFixed(2)} {tr("秒")}</small
       >
-    {:else if p.data.interval_ms != null}<small>字幕边界间隔 {p.data.interval_ms} ms</small>{/if}
+    {:else if p.data.interval_ms != null}<small>{tr("字幕边界间隔")} {p.data.interval_ms} ms</small>{/if}
     {#if p.data.windows}
       <div class="row">
-        <strong>前后对照</strong>
+        <strong>{tr("前后对照")}</strong>
         {#if p.data.face}<small
-            >人脸 {p.data.face.toUpperCase()}  {p.data.linked
-              ? '陈述时段已确认'
-              : '声画归属未确认'}</small
+            >{tr("人脸")} {p.data.face.toUpperCase()}  {p.data.linked
+              ? tr('陈述时段已确认')
+              : tr('声画归属未确认')}</small
           >{/if}
       </div>
       <table>
         <thead
           ><tr
-            ><th>时段</th><th>音高中位数</th><th>能量中位数</th>
-            {#if p.data.face}<th>常见表情</th><th>可见动作</th>{/if}
+            ><th>{tr("时段")}</th><th>{tr("音高中位数")}</th><th>{tr("能量中位数")}</th>
+            {#if p.data.face}<th>{tr("常见表情")}</th><th>{tr("可见动作")}</th>{/if}
           </tr></thead
         >
         <tbody>
@@ -651,9 +652,9 @@
                 ><button
                   class="jump"
                   disabled={!!ticket || w.from_ms === w.to_ms}
-                  onclick={() => jump(w.from_ms)}>{label} <ArrowUpRight size={12} /></button
+                  onclick={() => jump(w.from_ms)}>{tr(label)} <ArrowUpRight size={12} /></button
                 >
-                <small>{((w.to_ms - w.from_ms) / 1000).toFixed(2)} 秒</small></td
+                <small>{((w.to_ms - w.from_ms) / 1000).toFixed(2)} {tr("秒")}</small></td
               >
               <td>{value(w.pitch_hz, 'Hz')}</td><td>{value(w.dbfs, 'dBFS')}</td>
               {#if p.data.face}<td>{counts(w.expressions)}</td><td>{movements(w)}</td>{/if}
@@ -661,44 +662,44 @@
           {/each}
         </tbody>
       </table>
-      <small>上表使用全音轨。复核按可用数据附带发言人声学统计、短时动作、笑容与眼动摘要。</small>
+      <small>{tr("上表使用全音轨。复核按可用数据附带发言人声学统计、短时动作、笑容与眼动摘要。")}</small>
       {#if p.data.response}<details open>
-          <summary>本轮反应与此前 5 分钟的个人统计</summary>
+          <summary>{tr("本轮反应与此前 5 分钟的个人统计")}</summary>
           {#each p.data.response.phases as phase}
-            <p>{phase.label}  {phase.summary}</p>
+            <p>{tr(phase.label)}  {observation(phase.summary)}</p>
           {/each}
         </details>
       {/if}
       {#if p.data.emotion_review}<details>
-          <summary>附带的情绪概览</summary>
+          <summary>{tr("附带的情绪概览")}</summary>
           <p>{p.data.emotion_review.summary}</p>
         </details>{/if}
-    {:else}<small>仅原话与材料  不附带声画观测或情绪概览</small>{/if}
+    {:else}<small>{tr("仅原话与材料  不附带声画观测或情绪概览")}</small>{/if}
     <details>
-      <summary>查看发送内容{p.warnings.length ? '  ' + p.warnings.length + ' 条提示' : ''}</summary>
-      {#if p.warnings.length}<p>{p.warnings.join(' ')}</p>{/if}
+      <summary>{tr("查看发送内容")}{p.warnings.length ? '  ' + p.warnings.length + tr(' 条提示') : ''}</summary>
+      {#if p.warnings.length}<p>{p.warnings.map(w => tr(w)).join(' ')}</p>{/if}
       <pre>{JSON.stringify(p.data, null, 2)}</pre>
     </details>
     {#if study.result && !finding}
       <div class="row evidence">
-        <strong><FocusTitle text="模型建议" /></strong><small
+        <strong><FocusTitle text={tr("模型建议")} /></strong><small
           >{study.result.model}  {study.result.protocol}</small
         >
       </div>
-      {#if study.result.normalized}<small>已在本地处理回复中未转义的引号。</small>{/if}
+      {#if study.result.normalized}<small>{tr("已在本地处理回复中未转义的引号。")}</small>{/if}
       {#each study.result.statements as claim}
         <article class="claim">
           <strong>“{claim.quote}”</strong>
           {#each Object.entries(fields) as [key, label]}
             {@const v = claim[key as keyof typeof fields]}
-            {#if v && v !== '未说明'}<div class="detail"><small>{label}</small>{v}</div>{/if}
+            {#if v && v !== '未说明'}<div class="detail"><small>{tr(label)}</small>{v}</div>{/if}
           {/each}
         </article>
       {/each}
-      {#if study.result.checks.length}<strong>备选解释与核查问题</strong>{/if}
+      {#if study.result.checks.length}<strong>{tr("备选解释与核查问题")}</strong>{/if}
       {#each study.result.checks as check}
         <article>
-          {#if check.refs.length}<small>引用 {check.refs.join('  ')}</small>{/if}
+          {#if check.refs.length}<small>{tr("引用")} {check.refs.join('  ')}</small>{/if}
           {#if check.alternative}<p>{check.alternative}</p>{/if}
           {#if check.question}<strong>{check.question}</strong>{/if}
         </article>
@@ -707,23 +708,23 @@
       <button class="service" disabled={!!ticket} onclick={configure}>
         <Settings2 size={16} />
         {#if active}<span
-            >{isLocal(active.base_url) ? '本机' : '远程'}  {active.model}<small>{active.base_url}</small
+            >{isLocal(active.base_url) ? tr('本机') : tr('远程')}  {active.model}<small>{active.base_url}</small
             ></span
           >
-        {:else}配置模型辅助分析{/if}
+        {:else}{tr("配置模型辅助分析")}{/if}
       </button>
-      {#if active}<small>确认后仅发送上述内容。原始音视频留在本机。</small>{/if}
+      {#if active}<small>{tr("确认后仅发送上述内容。原始音视频留在本机。")}</small>{/if}
     {/if}
   {/if}
-  {#if error || validation}<div class="risk" role="alert">{validation || error}</div>{/if}
+  {#if error || validation}<div class="risk" role="alert">{tr(validation || error)}</div>{/if}
 </section>
 <footer>
   {#if ticket}
-    <LoaderCircle size={16} class="spin" />正在复核
-    <button class="secondary" onclick={() => cancelCloud(ticket)}>取消请求</button>
+    <LoaderCircle size={16} class="spin" />{tr("正在复核")}
+    <button class="secondary" onclick={() => cancelCloud(ticket)}>{tr("取消请求")}</button>
   {:else if p && !changed}
     {#if study.stale}
-      <button class="text-button" onclick={load} disabled={busy || !!validation}>读取新台词</button>
+      <button class="text-button" onclick={load} disabled={busy || !!validation}>{tr("读取新台词")}</button>
     {:else}<button
         class="text-button"
         onclick={() => {
@@ -731,25 +732,25 @@
           error = ''
           copied = false
           top()
-        }}>返回编辑</button
+        }}>{tr("返回编辑")}</button
       >
     {/if}
     <span class="spacer"></span>
     <button class="secondary" onclick={copy}
-      >{#if copied}<Check size={15} />已复制{:else}<Copy size={15} />复制报告{/if}</button
+      >{#if copied}<Check size={15} />{tr("已复制")}{:else}<Copy size={15} />{tr("复制报告")}{/if}</button
     >
     {#if active && !study.result && !study.stale}
-      <button class="primary" onclick={send}>发送并复核</button>
-    {:else}<button class="primary" onclick={close}>本地观察</button>{/if}
+      <button class="primary" onclick={send}>{tr("发送并复核")}</button>
+    {:else}<button class="primary" onclick={close}>{tr("本地观察")}</button>{/if}
   {:else}
     <button class="destination text-button" title={active?.base_url} disabled={busy} onclick={configure}>
       <Settings2 size={14} />
       <span class="ellipsis"
-        >{active ? (isLocal(active.base_url) ? '本机' : '远程') + '  ' + active.model : '配置模型'}</span
+        >{active ? (isLocal(active.base_url) ? tr('本机') : tr('远程')) + '  ' + active.model : tr('配置模型')}</span
       >
     </button>
-    <button class="secondary" disabled={!ready} onclick={() => preview(true)}>直接发送</button>
-    <button class="primary" disabled={!ready} onclick={() => preview()}>预览发送内容</button>
+    <button class="secondary" disabled={!ready} onclick={() => preview(true)}>{tr("直接发送")}</button>
+    <button class="primary" disabled={!ready} onclick={() => preview()}>{tr("预览发送内容")}</button>
   {/if}
 </footer>
 
@@ -806,6 +807,9 @@
     grid-template-columns: 84px minmax(0, 1fr);
     align-items: center;
     gap: 8px;
+  }
+  :global(html[lang='en']) .pick {
+    grid-template-columns: 120px minmax(0, 1fr);
   }
   .pick select,
   .choices select {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { Flag } from '@lucide/svelte'
   import { formatTime } from './api'
   import { studio as s } from './studio.svelte'
@@ -25,7 +26,7 @@
 
 <div class="marker-menu" popover="auto" bind:this={menu}>
   <button onclick={add}
-    ><Flag size={15} />添加标记<span class="time">{formatTime(target?.point.at_ms ?? 0)}</span></button
+    ><Flag size={15} />{tr("添加标记")}<span class="time">{formatTime(target?.point.at_ms ?? 0)}</span></button
   >
 </div>
 

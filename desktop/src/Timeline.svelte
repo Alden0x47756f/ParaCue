@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr, locale } from './i18n.svelte'
   import MarkerDrop from './MarkerDrop.svelte'
   import {
     ZoomIn,
@@ -102,7 +103,7 @@
         ],
   )
   let rowH = $derived((height - laneTop - 1) / tracks.length)
-  let left = $derived(s.curves ? (width < 600 ? 88 : 112) : 56)
+  let left = $derived(s.curves ? (width < 600 && locale.language !== 'en' ? 88 : 112) : (locale.language === 'en' ? 82 : 56))
   const right = 10
   function showActions(block?: Block) {
     hover = null
@@ -289,7 +290,7 @@
     if (!points.length && !s.running) {
       c.fillStyle = '#727986'
       c.textAlign = 'center'
-      c.fillText('暂无表情数据', mixLeft + mixAxis / 2, (top + bottom) / 2)
+      c.fillText(tr('暂无表情数据'), mixLeft + mixAxis / 2, (top + bottom) / 2)
     }
   }
   function drawBody(c: CanvasRenderingContext2D, y: number) {
@@ -298,7 +299,7 @@
     const h = Math.max(2, Math.min(17, rowH - 4))
     if (!blocks.length && rowH >= 14) {
       c.fillStyle = '#777f8d'
-      c.fillText('本段暂无动作', left + 5, mid)
+      c.fillText(tr('本段暂无动作'), left + 5, mid)
     }
     for (const [i, block] of blocks.entries()) {
       const x = Math.max(left, xAt(block.start))
@@ -445,7 +446,7 @@
                 : m.cues.some((v) => v.face)
                   ? '#235fcf'
                   : '#8d40ac'
-          const text = m.question ? '问答' : m.title.split('、')[0]
+          const text = m.question ? tr('问答') : m.title.split(tr('、'))[0]
           const w = c.measureText(text).width + 16
           const fit = w <= available && rowH >= 20
           if (fit) {
@@ -468,7 +469,7 @@
             yy = y + rowH / 2
           const color =
             r.topic === 'user.marker' ? '#dd5334' : r.topic === 'face.action' ? '#1d4ed8' : '#9940bc'
-          const note = describe(r) || '标记'
+          const note = describe(r) || tr('标记')
           const max = Math.min(146, (i + 1 < events.length ? xAt(eventTime(events[i + 1])) : width) - a - 7)
           const length = Math.min(max, c.measureText(note).width + 22)
           if (a < left - 8 || a > width) return
@@ -590,13 +591,13 @@
     if (pos.moment) {
       const t = pos.moment.turn
       return track === 'speechBand' && t
-        ? (t.speaker_id ? speakerLabel(t.speaker_id, s.item?.speaker_names) + '　' : '') + t.text
+        ? (t.speaker_id ? speakerLabel(t.speaker_id, s.item?.speaker_names) + tr('　') : '') + t.text
         : pos.moment.title
     }
     if (track === 'faceBand') {
       const top = ranked[0]
       const temporal = inspected ? !!temporalFor(inspected, s.singleFrame) : at?.temporal
-      return top ? zh(top.key) + ' ' + top.percent + '%' + (temporal ? ' 时序' : ' 单帧') : '—'
+      return top ? zh(top.key) + ' ' + top.percent + '%' + (temporal ? tr(' 时序') : tr(' 单帧')) : '—'
     }
     if (track === 'expression' && inspected) {
       if (s.metric === 'valence' || s.metric === 'arousal') return inspected.data[s.metric]?.toFixed(2) ?? '—'
@@ -605,12 +606,12 @@
     if (track === 'expression' && !['valence', 'arousal'].includes(s.metric) && s.smooth) {
       if (!at) return '—'
       const index = expressionKeys.findIndex((key) => key === s.metric)
-      return percent(at.values[index], 1) + (at.estimated ? '（含插值）' : '')
+      return percent(at.values[index], 1) + (at.estimated ? tr('（含插值）') : '')
     }
     if (!track || ['events', 'speechBand', 'moments', 'body'].includes(track)) return ''
     if (track === 'vad') {
-      if (s.overview.gaps.some(([a, b, r]) => r === 'audio_gap' && a <= pos.ms && pos.ms < b)) return '缺失'
-      return s.overview.speech.some(([a, b]) => a <= pos.ms && pos.ms < b) ? '有人声' : '—'
+      if (s.overview.gaps.some(([a, b, r]) => r === 'audio_gap' && a <= pos.ms && pos.ms < b)) return tr('缺失')
+      return s.overview.speech.some(([a, b]) => a <= pos.ms && pos.ms < b) ? tr('有人声') : '—'
     }
     const series = s.overview.series[track]
     if (!series?.length) return '—'
@@ -763,7 +764,7 @@
   function explainUnit(target: HTMLOptionElement) {
     const box = target.getBoundingClientRect()
     if (!box.width || !target.closest('select')?.matches(':open')) return
-    unitTip.textContent = unitHints[target.value]
+    unitTip.textContent = tr(unitHints[target.value])
     unitTip.showPopover()
     const x = box.right + 26
     unitTip.style.left =
@@ -826,6 +827,7 @@
     if (!drag) hover = null
   })
   $effect(() => {
+    void locale.language
     draw()
   })
   $effect(() => {
@@ -839,27 +841,27 @@
 
 <section
   class="timeline"
-  aria-label="分析时间轴"
+  aria-label={tr("分析时间轴")}
   data-from={s.axisLow}
   data-to={s.axisHigh}
   data-mode={s.singleFrame ? 'frame' : 'temporal'}
 >
   <div class="toolbar">
-    <h3>时间轴</h3>
+    <h3>{tr("时间轴")}</h3>
     {#if s.ahead}
       <button
         class="pill scope"
-        aria-label="切换时间轴范围"
+        aria-label={tr("切换时间轴范围")}
         aria-pressed={s.showAll}
-        title={s.showAll ? '只看已播放的区间' : '显示全部已解析区间'}
-        onclick={() => s.toggleScope()}>{s.showAll ? '全部结果' : '已播区间'}</button
+        title={s.showAll ? tr('只看已播放的区间') : tr('显示全部已解析区间')}
+        onclick={() => s.toggleScope()}>{s.showAll ? tr('全部结果') : tr('已播区间')}</button
       >
     {/if}
     {#if s.multi}
       <select
         class="pill subject"
-        title="切换人脸、表情曲线及肢体动作"
-        aria-label="分析人脸"
+        title={tr("切换人脸、表情曲线及肢体动作")}
+        aria-label={tr("分析人脸")}
         value={s.faceChoice}
         disabled={!s.faceTracks.length}
         onchange={(e) => {
@@ -869,22 +871,22 @@
       >
         <option value=""
           >{s.faceTracks.length
-            ? '自动' + (s.faceId ? ' ' + s.faceId.toUpperCase() : '')
-            : '暂无人脸'}</option
+            ? tr('自动') + (s.faceId ? ' ' + s.faceId.toUpperCase() : '')
+            : tr('暂无人脸')}</option
         >
         {#each s.faceOptions as face}<option value={face.id}
-            >人脸 {face.id.toUpperCase()} {formatTime(face.start_ms, false)}</option
+            >{tr("人脸")} {face.id.toUpperCase()} {formatTime(face.start_ms, false)}</option
           >
         {/each}
         {#if s.faceOptions.length < s.faceTracks.length}
-          <option value="more">显示其余轨迹（{s.faceTracks.length - s.faceOptions.length}）</option>
-        {:else if s.includeBrief}<option value="less">收起其余轨迹</option>{/if}
+          <option value="more">{tr("显示其余轨迹（")}{s.faceTracks.length - s.faceOptions.length}{tr("）")}</option>
+        {:else if s.includeBrief}<option value="less">{tr("收起其余轨迹")}</option>{/if}
       </select>
     {/if}
     {#if s.item && s.item.segment_id > 0}
       <select
         class="pill"
-        aria-label="连续段"
+        aria-label={tr("连续段")}
         value={s.combined ? -1 : s.segment}
         onchange={(e) => {
           s.combined = e.currentTarget.value === '-1'
@@ -901,13 +903,13 @@
           void s.windowRows(true)
         }}
       >
-        <option value={-1}>全部片段</option>
-        {#each Array(s.item.segment_id + 1) as _, i}<option value={i}>片段 {i + 1}</option>{/each}
+        <option value={-1}>{tr("全部片段")}</option>
+        {#each Array(s.item.segment_id + 1) as _, i}<option value={i}>{tr("片段")} {i + 1}</option>{/each}
       </select>
     {/if}
 
     {#if s.selection}
-      <button class="badge" title="取消选区" onclick={() => (s.selection = null)}
+      <button class="badge" title={tr("取消选区")} onclick={() => (s.selection = null)}
         >{formatTime(s.selection[0])} – {formatTime(s.selection[1])}<X size={12} /></button
       >
     {/if}
@@ -916,75 +918,75 @@
       class="mini follow"
       class:selected={s.followLatest}
       aria-pressed={s.followLatest}
-      title={s.followLatest ? '停止跟随，保留当前窗口' : '放大后让窗口右端跟随播放位置'}
+      title={s.followLatest ? tr('停止跟随，保留当前窗口') : tr('放大后让窗口右端跟随播放位置')}
       onclick={() => {
         hover = null
         s.toggleFollowLatest()
-      }}><ChevronsRight size={15} />跟随播放</button
+      }}><ChevronsRight size={15} />{tr("跟随播放")}</button
     >
     {#if s.canUseTemporal}
       <button
         class="mini"
-        aria-label="切换时间轴表情来源"
+        aria-label={tr("切换时间轴表情来源")}
         aria-pressed={!s.singleFrame}
-        title={s.singleFrame ? 'Py-Feat 单帧，切换到时序判断' : 'Conv16 时序，切换到原始单帧'}
+        title={s.singleFrame ? tr('Py-Feat 单帧，切换到时序判断') : tr('Conv16 时序，切换到原始单帧')}
         onclick={() => {
           hover = null
           s.setSingleFrame(!s.singleFrame)
-        }}><ArrowLeftRight size={14} />{s.singleFrame ? '单帧' : '时序'}</button
+        }}><ArrowLeftRight size={14} />{s.singleFrame ? tr('单帧') : tr('时序')}</button
       >
     {/if}
     <button
       class="mini"
       class:selected={s.curves}
       aria-pressed={s.curves}
-      aria-label="详细曲线"
-      title="切换详细曲线"
+      aria-label={tr("详细曲线")}
+      title={tr("切换详细曲线")}
       onclick={() => {
         s.curves = !s.curves
         hover = null
         s.chart(true)
-      }}><ChartNoAxesCombined size={15} />曲线</button
+      }}><ChartNoAxesCombined size={15} />{tr("曲线")}</button
     >
     {#if s.curves}
       <button
         class="mini"
         class:selected={s.smooth}
         aria-pressed={s.smooth}
-        title="按时间平滑表情趋势，同一轨迹短暂丢失后可插值。关闭查看原始分数"
+        title={tr("按时间平滑表情趋势，同一轨迹短暂丢失后可插值。关闭查看原始分数")}
         onclick={() => {
           s.smooth = !s.smooth
           s.chart(true)
-        }}>{s.smooth ? '平滑中' : '平滑'}</button
+        }}>{s.smooth ? tr('平滑中') : tr('平滑')}</button
       >{/if}
     {#if visual && s.asset?.kind === 'video' && s.asset.path && (!s.running || s.liveFile)}
       <button
         class="mini"
         class:selected={s.selectingRegion || !!s.item?.request.visual_region}
         aria-pressed={s.selectingRegion}
-        title="在视频画面上框选人脸检测范围"
+        title={tr("在视频画面上框选人脸检测范围")}
         disabled={s.seeking}
-        onclick={() => (s.selectingRegion = !s.selectingRegion)}><ScanLine size={15} />选区</button
+        onclick={() => (s.selectingRegion = !s.selectingRegion)}><ScanLine size={15} />{tr("选区")}</button
       >
     {/if}
     <span class="divider"></span>
     <button
       class="icon small"
-      title="缩小"
-      aria-label="缩小"
+      title={tr("缩小")}
+      aria-label={tr("缩小")}
       disabled={s.zoom <= 1}
       onclick={() => s.setZoom(s.zoom / 1.6)}><ZoomOut size={16} /></button
     >
-    <button class="ratio time" title="查看全程" onclick={() => s.setZoom(1)}
+    <button class="ratio time" title={tr("查看全程")} onclick={() => s.setZoom(1)}
       >{s.zoom.toFixed(s.zoom > 10 ? 0 : 1)}×</button
     >
-    <button class="icon small" title="放大" aria-label="放大" onclick={() => s.setZoom(s.zoom * 1.6)}
+    <button class="icon small" title={tr("放大")} aria-label={tr("放大")} onclick={() => s.setZoom(s.zoom * 1.6)}
       ><ZoomIn size={16} /></button
     >
     <button
       class="icon small"
-      title="隐藏时间轴"
-      aria-label="隐藏时间轴"
+      title={tr("隐藏时间轴")}
+      aria-label={tr("隐藏时间轴")}
       onclick={() => (s.showTimeline = false)}><ChevronDown size={16} /></button
     >
   </div>
@@ -998,7 +1000,7 @@
         <canvas
           class="mix-cursor"
           role="slider"
-          aria-label="表情变化"
+          aria-label={tr("表情变化")}
           aria-valuenow={s.position}
           aria-valuemin={0}
           aria-valuemax={s.duration}
@@ -1010,11 +1012,11 @@
           {...interactions}
         ></canvas>
         <div class="legend">
-          <strong>表情分数</strong>
+          <strong>{tr("表情分数")}</strong>
           {#each legend as row}
             <span>
               <i style:background={expressionColors[row.key] ?? '#dbe1e9'}></i>
-              {row.key === 'other' ? '其他' : zh(row.key)}
+              {row.key === 'other' ? tr('其他') : zh(row.key)}
               <b>{row.percent == null ? '' : row.percent + '%'}</b>
             </span>
           {/each}
@@ -1029,7 +1031,7 @@
             style:top={Math.max(0, Math.min(height - 120, hover.y - 55)) + 'px'}
           >
             <strong
-              >{formatTime(hover.ms)}{at?.estimated ? '　含短时插值' : !at ? '　暂无表情数据' : ''}</strong
+              >{formatTime(hover.ms)}{at?.estimated ? tr('　含短时插值') : !at ? tr('　暂无表情数据') : ''}</strong
             >
             {#each ranked as row}
               <span
@@ -1048,7 +1050,7 @@
       <canvas
         class="interactive"
         role="slider"
-        aria-label="移动播放头"
+        aria-label={tr("移动播放头")}
         aria-valuenow={s.position}
         aria-valuemin={0}
         aria-valuemax={s.duration}
@@ -1057,30 +1059,30 @@
         bind:this={overlay}
         {...interactions}
       ></canvas>
-      {#if showMap}<span class="whole">已解析</span>{/if}
+      {#if showMap}<span class="whole">{tr("已解析")}</span>{/if}
       {#each tracks as track, i}
         <div class="lane-label" style:height={rowH + 'px'} style:top={laneTop + rowH * i + 'px'}>
-          {#if track === 'faceBand'}表情
-          {:else if track === 'speechBand'}声音
-          {:else if track === 'moments'}变化
+          {#if track === 'faceBand'}{tr("表情")}
+          {:else if track === 'speechBand'}{tr("声音")}
+          {:else if track === 'moments'}{tr("变化")}
           {:else if track === 'body'}
             <button
               class="body-link"
-              aria-label="查看肢体动作记录"
-              title="查看肢体动作记录"
+              aria-label={tr("查看肢体动作记录")}
+              title={tr("查看肢体动作记录")}
               onclick={() => showActions()}
             >
-              {s.curves ? '肢体动作' : '肢体'}{#if gestures.length}<span>{gestures.length}</span>{/if}
+              {s.curves ? tr('肢体动作') : tr('肢体')}{#if gestures.length}<span>{gestures.length}</span>{/if}
             </button>
           {:else if track === 'expression'}
-            <select class="curve" aria-label="表情曲线" bind:value={s.metric} onchange={() => s.chart(true)}>
+            <select class="curve" aria-label={tr("表情曲线")} bind:value={s.metric} onchange={() => s.chart(true)}>
               {#each metrics as m}<option value={m}>{zh(m)}</option>{/each}
             </select>
           {:else if track === 'au'}
             <select
               class="curve"
-              aria-label="动作单元曲线"
-              title={unitHints[s.au]}
+              aria-label={tr("动作单元曲线")}
+              title={tr(unitHints[s.au])}
               bind:value={s.au}
               onchange={() => {
                 hideUnit()
@@ -1093,20 +1095,20 @@
             >
               {#each units as u}<option
                   value={u}
-                  aria-label={u + ' ' + unitHints[u]}
+                  aria-label={u + ' ' + tr(unitHints[u])}
                   onpointerenter={(e) => explainUnit(e.currentTarget)}
                   onpointerleave={hideUnit}
                   onfocus={(e) => explainUnit(e.currentTarget)}
                   onblur={hideUnit}>{u}</option
                 >{/each}
             </select>
-          {:else if track === 'vad'}语音活动
+          {:else if track === 'vad'}{tr("语音活动")}
           {:else if track === 'pitch' || track === 'energy'}
-            <select class="curve" aria-label="声音曲线" bind:value={soundMetric}>
-              <option value="energy">能量 dBFS</option>
-              <option value="pitch">音高 Hz</option>
+            <select class="curve" aria-label={tr("声音曲线")} bind:value={soundMetric}>
+              <option value="energy">{tr("能量 dBFS")}</option>
+              <option value="pitch">{tr("音高 Hz")}</option>
             </select>
-          {:else}事件{/if}
+          {:else}{tr("事件")}{/if}
         </div>
       {/each}
       {#if hover && !hover.mix && !drag}
@@ -1126,14 +1128,14 @@
     </div>
   </div>
   <MarkerMenu bind:this={markerMenu} />
-  <div id="range-tools" popover="auto" bind:this={rangeTools} role="group" aria-label="分析选区">
-    {#if visual}<button onclick={() => analyze('behavior')}><ScanFace size={16} />行为对照</button>{/if}
-    {#if s.canCompare}<button onclick={() => analyze('contrast')}><AudioLines size={16} />声画对照</button
+  <div id="range-tools" popover="auto" bind:this={rangeTools} role="group" aria-label={tr("分析选区")}>
+    {#if visual}<button onclick={() => analyze('behavior')}><ScanFace size={16} />{tr("行为对照")}</button>{/if}
+    {#if s.canCompare}<button onclick={() => analyze('contrast')}><AudioLines size={16} />{tr("声画对照")}</button
       >{/if}
     {#if audio || visual}<button onclick={() => analyze('study')}
-        ><BookOpenCheck size={16} />转到测谎模式</button
+        ><BookOpenCheck size={16} />{tr("转到测谎模式")}</button
       >{/if}
-    <button onclick={() => analyze('cloud')}><Cloud size={16} />情绪分析</button>
+    <button onclick={() => analyze('cloud')}><Cloud size={16} />{tr("情绪分析")}</button>
   </div>
   <div class="unit-tip" bind:this={unitTip} role="tooltip" popover="manual"></div>
 </section>
@@ -1408,6 +1410,10 @@
       background: var(--soft);
       color: var(--ink);
     }
+  }
+  :global(html[lang='en']) .lane-label,
+  :global(html[lang='en']) .lane-label select {
+    width: 108px;
   }
   .tip {
     position: absolute;

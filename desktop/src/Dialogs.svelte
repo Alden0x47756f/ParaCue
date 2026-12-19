@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { onMount } from 'svelte'
   import {
     X,
@@ -46,22 +47,22 @@
   import { dialogMotion } from './dialogMotion'
   import { faceGroupRows, matchingGroups } from './faceGroups'
   let { testOnOpen = false }: { testOnOpen?: boolean } = $props()
-  const captureTitles: Record<string, string> = { roi: '屏幕选区', camera: '摄像头', mic: '录制声音' }
-  const titles: Record<string, string> = {
-    settings: '设置',
-    cloud: '情绪分析',
-    behavior: '行为对照',
-    contrast: '声画对照',
-    url: '导入网页视频',
-    export: '导出分析结果',
-    marker: '添加标记',
-    close: '仍有任务在运行',
-    help: '快捷键',
-    diagnostics: '分析详情',
-    delete: '删除会话',
-    api: '开发者接口',
-    benchmark: '本机性能测试',
-  }
+  const captureTitles: Record<string, string> = $derived({ roi: tr('屏幕选区'), camera: tr('摄像头'), mic: tr('录制声音') })
+  const titles: Record<string, string> = $derived({
+    settings: tr('设置'),
+    cloud: tr('情绪分析'),
+    behavior: tr('行为对照'),
+    contrast: tr('声画对照'),
+    url: tr('导入网页视频'),
+    export: tr('导出分析结果'),
+    marker: tr('添加标记'),
+    close: tr('仍有任务在运行'),
+    help: tr('快捷键'),
+    diagnostics: tr('分析详情'),
+    delete: tr('删除会话'),
+    api: tr('开发者接口'),
+    benchmark: tr('本机性能测试'),
+  })
   let dialog = $state<HTMLDialogElement>()
   let selected = $state<Topic[]>([])
   let kind = $state('jsonl')
@@ -131,7 +132,7 @@
         {s.dialog === 'capture' ? captureTitles[s.captureKind] : titles[s.dialog]}
       {/if}
     </h2>
-    <button class="icon small" aria-label="关闭" onclick={leave}><X size={19} /></button>
+    <button class="icon small" aria-label={tr("关闭")} onclick={leave}><X size={19} /></button>
   </header>
   <div class="dialog-body">
     {#if s.dialog === 'settings'}<Preferences {close} />
@@ -146,41 +147,41 @@
     {:else if s.dialog === 'close'}
       <p>
         {#if s.active && s.active.request.source.kind !== 'asset' && !s.active.asset_id}
-		  退出会丢弃当前录制。放到托盘可继续录制。
+		  {tr("退出会丢弃当前录制。放到托盘可继续录制。")}
 		  {:else if s.jobs.some(modelBusy)}
-		  退出会中断分段分析或整体核对，缩小到托盘可继续处理。
+		  {tr("退出会中断分段分析或整体核对，缩小到托盘可继续处理。")}
 		  {:else if s.jobs.some((j) => j.repairing)}
-		  退出会中断本地补转写，缩小到托盘可继续处理。
+		  {tr("退出会中断本地补转写，缩小到托盘可继续处理。")}
 		  {:else if s.active?.request.mode === 'live'}
-		  退出会结束当前分析，缩小到托盘可继续运行。
+		  {tr("退出会结束当前分析，缩小到托盘可继续运行。")}
 		  {:else}
-		  缩小到托盘可继续处理当前任务。
+		  {tr("缩小到托盘可继续处理当前任务。")}
 		  {/if}
 	  </p>
       <footer>
-        <button class="text-button" onclick={leave}>返回</button><span class="spacer"></span><button
+        <button class="text-button" onclick={leave}>{tr("返回")}</button><span class="spacer"></span><button
           class="secondary"
           onclick={async () => {
             await s.savePlayback()
             await windowAction('exit')
-          }}>退出程序</button
+          }}>{tr("退出程序")}</button
         ><button
           class="primary"
           onclick={() => {
             close()
             void windowAction('hide')
-          }}>放到托盘</button
+          }}>{tr("放到托盘")}</button
         >
       </footer>
     {:else if s.dialog === 'delete'}
       <p>
-        删除“{s.deleteItem
-          ?.name}”的分析结果、字幕、标记和报告？其他会话未使用的本地副本、下载、录制和预览文件也会一并删除。
+        {tr("删除“")}{s.deleteItem
+          ?.name}{tr("”的分析结果、字幕、标记和报告？其他会话未使用的本地副本、下载、录制和预览文件也会一并删除。")}
       </p>
       <footer>
-        <button class="secondary" onclick={close}>取消</button><button
+        <button class="secondary" onclick={close}>{tr("取消")}</button><button
           class="danger"
-          onclick={() => s.remove()}><Trash2 size={15} />删除会话</button
+          onclick={() => s.remove()}><Trash2 size={15} />{tr("删除会话")}</button
         >
       </footer>
     {:else if s.dialog === 'marker'}
@@ -191,32 +192,32 @@
         }}
       >
         <label class="stack"
-          ><span class="time">位置 {formatTime(s.markerTarget?.at_ms ?? s.position)}</span>
-          <input maxlength={160} placeholder="写下需要复核的内容" bind:value={s.markerText} /></label
+          ><span class="time">{tr("位置")} {formatTime(s.markerTarget?.at_ms ?? s.position)}</span>
+          <input maxlength={160} placeholder={tr("写下需要复核的内容")} bind:value={s.markerText} /></label
         >
         <footer>
-          <button class="secondary" type="button" onclick={close}>取消</button><button
+          <button class="secondary" type="button" onclick={close}>{tr("取消")}</button><button
             class="primary"
-            type="submit"><Flag size={15} />保存标记</button
+            type="submit"><Flag size={15} />{tr("保存标记")}</button
           >
         </footer>
       </form>
     {:else if s.dialog === 'export' && item}
       <div class="stack">
         <div class="row">
-          <strong>导出格式</strong><span class="spacer"></span>
+          <strong>{tr("导出格式")}</strong><span class="spacer"></span>
           <div class="tabs">
             <button class:active={kind === 'jsonl'} onclick={() => updateExport('jsonl')}>JSONL</button
             ><button class:active={kind === 'csv'} onclick={() => updateExport('csv')}>CSV</button>
           </div>
         </div>
-        {#if kind === 'csv'}<p class="small-text">CSV 每次导出一项。</p>{/if}
+        {#if kind === 'csv'}<p class="small-text">{tr("CSV 每次导出一项。")}</p>{/if}
         {#if s.selection}<label class="check"
-            ><input type="checkbox" bind:checked={only} />仅导出选区  {formatTime(s.selection[0])} – {formatTime(
+            ><input type="checkbox" bind:checked={only} />{tr("仅导出选区")}  {formatTime(s.selection[0])} – {formatTime(
               s.selection[1],
             )}</label
           >{/if}
-        {#if item.segment_id > 0}<span>当前片段 {s.segment + 1}</span>{/if}
+        {#if item.segment_id > 0}<span>{tr("当前片段")} {s.segment + 1}</span>{/if}
         <div class="export-list">
           {#each exported as module}
             <label class="check" title={module.id + '  ' + module.description}>
@@ -230,22 +231,22 @@
               {:else}
                 <input type="checkbox" bind:group={selected} value={module.id} />
               {/if}
-              {module.label}</label
+              {tr(module.label)}</label
             >
           {/each}
         </div>
       </div>
       <footer>
-        {#if s.busy === '导出中'}<span class="row" role="status"
-            ><LoaderCircle class="spin" size={15} />导出中 {#if s.exportRows}<RollingNumber
+        {#if s.busy === tr('导出中')}<span class="row" role="status"
+            ><LoaderCircle class="spin" size={15} />{tr("导出中")} {#if s.exportRows}<RollingNumber
                 value={String(s.exportRows)}
-              /> 条{/if}</span
+              /> {tr("条")}{/if}</span
           >{/if}
-        <button class="secondary" onclick={close}>取消</button><button
+        <button class="secondary" onclick={close}>{tr("取消")}</button><button
           class="primary"
           disabled={!selected.length || !!s.busy}
           onclick={() => s.exportFile(kind, selected, only ? s.selection : null)}
-          ><Download size={15} />选择保存位置</button
+          ><Download size={15} />{tr("选择保存位置")}</button
         >
       </footer>
     {:else if s.dialog === 'diagnostics' && item}
@@ -254,96 +255,96 @@
           <h3>{item.name}</h3>
           <span class="small-text"
             >{date(item.created_ms)}  {zh(item.status)}  {item.request.follow_player
-              ? '同步观看'
+              ? tr('同步观看')
               : zh(item.request.mode)}</span
           >
         </div>
         <div class="grid">
-          <div>已提交事件<strong>{item.watermark_seq}</strong></div>
-          <div>画面采样<strong>{item.vision_counts?.frames ?? '—'}</strong></div>
-          <div>检出人脸比例<strong>{percent(item.coverage, 1)}</strong></div>
-          <div>跳过帧数<strong>{item.dropped ?? 0}</strong></div>
+          <div>{tr("已提交事件")}<strong>{item.watermark_seq}</strong></div>
+          <div>{tr("画面采样")}<strong>{item.vision_counts?.frames ?? '—'}</strong></div>
+          <div>{tr("检出人脸比例")}<strong>{percent(item.coverage, 1)}</strong></div>
+          <div>{tr("跳过帧数")}<strong>{item.dropped ?? 0}</strong></div>
           <div>
             {item.backend.pyfeat?.batch_peak && item.backend.pyfeat.batch_peak > 1
-              ? '批次均摊每帧 P95'
-              : '视觉处理 P95'}<strong>{item.p95_step_ms != null ? item.p95_step_ms + ' ms' : '—'}</strong>
+              ? tr('批次均摊每帧 P95')
+              : tr('视觉处理 P95')}<strong>{item.p95_step_ms != null ? item.p95_step_ms + ' ms' : '—'}</strong>
           </div>
-          <div>模型初始化<strong>{item.cold_ms != null ? item.cold_ms + ' ms' : '—'}</strong></div>
+          <div>{tr("模型初始化")}<strong>{item.cold_ms != null ? item.cold_ms + ' ms' : '—'}</strong></div>
         </div>
         {#if item.request.channels.includes('visual')}<p class="small-text">
-            追踪 {item.request.sampling.vision_hz === 'native'
-              ? '按原帧'
+            {tr("追踪")} {item.request.sampling.vision_hz === 'native'
+              ? tr('按原帧')
               : item.request.sampling.vision_hz + ' Hz'}{#if item.request.vision !== 'mediapipe'}
-              {' '}表情 {item.request.sampling.expression_hz === 'native'
-                ? '按采样点'
-                : item.request.sampling.expression_hz + ' Hz'}  设备 {deviceLabels[
+              {' '}{tr("表情")} {item.request.sampling.expression_hz === 'native'
+                ? tr('按采样点')
+                : item.request.sampling.expression_hz + ' Hz'}  {tr("设备")} {tr(deviceLabels[
                 item.request.backend
-              ]}{/if}
+              ])}{/if}
           </p>{/if}
         {#if item.request.mode === 'batch' && item.kind !== 'image' && item.backend.pyfeat?.backend === 'cuda' && ['paused', 'running'].includes(item.status) && !item.ending}
           <GpuBatch
             value={item.request.gpu_batch ?? 1}
             commit={(n) => void s.control('parallel', { gpu_batch: n }, item)}
           />
-          <p class="small-text">从下一批开始生效，仅调整当前任务。</p>
+          <p class="small-text">{tr("从下一批开始生效，仅调整当前任务。")}</p>
         {/if}
         {#if grouped.merged}
           <details class="face-groups">
             <summary>
-              同人归并
+              {tr("同人归并")}
               <span class="small-text">
-                已归并 {grouped.merged} 个编号{#if item.face_samples}
-                   采样 {item.face_samples} 次{/if}
+                {tr("已归并")} {grouped.merged} {tr("个编号")}{#if item.face_samples}
+                   {tr("采样")} {item.face_samples} {tr("次")}{/if}
               </span>
             </summary>
             {#if item.face_confirmed?.length}
-              <p class="small-text">稳定编号　{item.face_confirmed.map((k) => k.toUpperCase()).join('　')}</p>
+              <p class="small-text">{tr("稳定编号")}　{item.face_confirmed.map((k) => k.toUpperCase()).join(tr('　'))}</p>
             {/if}
             {#if searchGroups}
               <input
                 type="search"
                 bind:value={faceQuery}
-                aria-label="查找人脸编号"
-                placeholder="查找编号，如 F40"
+                aria-label={tr("查找人脸编号")}
+                placeholder={tr("查找编号，如 F40")}
               />
             {/if}
             <div class="group-list">
               <table>
                 <thead>
-                  <tr><th scope="col">显示编号</th><th scope="col">并入的原编号</th></tr>
+                  <tr><th scope="col">{tr("显示编号")}</th><th scope="col">{tr("并入的原编号")}</th></tr>
                 </thead>
                 <tbody>
                   {#each matchingGroups(grouped.groups, searchGroups ? faceQuery : '') as group (group.id)}
-                    <tr><th scope="row"><span>{group.id}</span></th><td>{group.sources.join('　')}</td></tr>
+                    <tr><th scope="row"><span>{group.id}</span></th><td>{group.sources.join(tr('　'))}</td></tr>
                   {:else}
-                    <tr><td colspan="2">未找到归并记录</td></tr>
+                    <tr><td colspan="2">{tr("未找到归并记录")}</td></tr>
                   {/each}
                 </tbody>
               </table>
             </div>
           </details>
         {:else if item.face_samples}
-          <p class="small-text">同人归并  采样 {item.face_samples} 次，暂无合并编号</p>
+          <p class="small-text">{tr("同人归并  采样")} {item.face_samples} {tr("次，暂无合并编号")}</p>
         {/if}
-        <h3>实际运行设备</h3>
+        <h3>{tr("实际运行设备")}</h3>
         {#if item.backend.pyfeat?.gpu}<p class="small-text">
-            {item.backend.pyfeat.gpu}  CUDA {item.backend.pyfeat.cuda}  Py-Feat 辅助 CPU 线程 {item.backend
+            {item.backend.pyfeat.gpu}  CUDA {item.backend.pyfeat.cuda}  {tr("Py-Feat 辅助 CPU 线程")} {item.backend
               .pyfeat.cpu_threads}
           </p>{/if}
         {#if item.request.mode === 'batch' && item.kind !== 'image' && item.backend.pyfeat?.batch_requested && item.backend.pyfeat?.batch_peak}
           {@const gpu = item.backend.pyfeat}
           <p class="small-text">
-            {#if item.request.gpu_batch !== gpu.batch_requested && item.status === 'running'}正在切换批次 
-            {:else}当前上限 {gpu.batch_limit} 帧 
-            {/if}实际最大 {gpu.batch_peak} 帧  已处理 {gpu.batch_runs} 批
+            {#if item.request.gpu_batch !== gpu.batch_requested && item.status === 'running'}{tr("正在切换批次")}
+            {:else}{tr("当前上限")} {gpu.batch_limit} {tr("帧")}
+            {/if} {tr("实际最大")} {gpu.batch_peak} {tr("帧  已处理")} {gpu.batch_runs} {tr("批")}
           </p>
         {/if}
         {#if item.backend.pyfeat?.batch_reductions && item.backend.pyfeat?.backend === 'cuda'}
-          <p class="risk">显存不足，本次任务已降至每批 {item.backend.pyfeat.batch_limit} 帧。</p>
+          <p class="risk">{tr("显存不足，本次任务已降至每批")} {item.backend.pyfeat.batch_limit} {tr("帧。")}</p>
         {/if}
         {#if item.backend.sensevoice?.backend === 'cuda' && item.backend.sensevoice.batch_peak}
           <p class="small-text">
-            语音已识别 {item.backend.sensevoice.segments} 段  每批最多 {item.backend.sensevoice.batch_peak} 段
+            {tr("语音已识别")} {item.backend.sensevoice.segments} {tr("段  每批最多")} {item.backend.sensevoice.batch_peak} {tr("段")}
           </p>
         {/if}
         {#each Object.entries(item.backend) as [name, backend]}
@@ -354,12 +355,12 @@
             {#if backend.reason}<span class="small-text">{zh(backend.reason)}</span>{/if}
             <span class="badge">{backend.backend.toUpperCase()}</span>
           </div>
-        {:else}<span class="muted">未加载分析模型</span>{/each}
+        {:else}<span class="muted">{tr("未加载分析模型")}</span>{/each}
         {#each item.failures ?? [] as f}<div class="risk">{zh(f[0])}  {zh(f[1])}</div>{/each}
-        {#if item.error}<div class="risk">{item.error.message} <code>{item.error.code}</code></div>{/if}
+        {#if item.error}<div class="risk">{tr(item.error.message)} <code>{item.error.code}</code></div>{/if}
         <StageTimes job={item} />
         <details>
-          <summary>技术参数</summary>
+          <summary>{tr("技术参数")}</summary>
           <pre>{JSON.stringify(
               {
                 sampling: item.request.sampling,
@@ -373,9 +374,9 @@
         </details>
       </div>
       <footer>
-        <button class="secondary" onclick={() => (s.dialog = 'api')}>开发者接口</button><button
+        <button class="secondary" onclick={() => (s.dialog = 'api')}>{tr("开发者接口")}</button><button
           class="primary"
-          onclick={close}>完成</button
+          onclick={close}>{tr("完成")}</button
         >
       </footer>
     {:else if s.dialog === 'help'}
@@ -383,10 +384,10 @@
     {/if}
   </div>
   {#if s.error}<div class="error" role="alert">
-      <AlertTriangle size={16} /><span>{s.error.message}</span><button
+      <AlertTriangle size={16} /><span>{tr(s.error.message)}</span><button
         class="icon small"
         onclick={removeError}
-        aria-label="关闭错误"><X size={14} /></button
+        aria-label={tr("关闭错误")}><X size={14} /></button
       >
     </div>{/if}
 </dialog>

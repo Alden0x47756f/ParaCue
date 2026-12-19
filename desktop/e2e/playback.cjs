@@ -7,7 +7,7 @@ const assert = require('node:assert/strict')
 ;(async () => {
   const dir = fs.mkdtempSync(path.join(scratch, 'playback-'))
   const file = path.join(dir, '访谈与转场.mp4')
-  const ffmpeg = path.join(scratch, 'portable/EmotionScope/runtime/ffmpeg/ffmpeg.exe')
+  const ffmpeg = path.join(scratch, 'portable/ParaCue/runtime/ffmpeg/ffmpeg.exe')
   execFileSync(
     ffmpeg,
     [

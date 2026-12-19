@@ -10,7 +10,7 @@ from .contracts import ServiceError
 
 
 def parser():
-    root = argparse.ArgumentParser(prog="emotionscope", description="EmotionScope 本机命令行")
+    root = argparse.ArgumentParser(prog="paracue-cli", description="ParaCue 本机命令行")
     cmds = root.add_subparsers(dest="action", required=True)
     for name in (
         "capabilities",

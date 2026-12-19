@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import { tick, untrack } from 'svelte'
   import { ChevronRight, Hand, Pause, Play } from '@lucide/svelte'
   import { studio as s } from './studio.svelte'
@@ -118,17 +119,17 @@
   <div class="empty">
     <Hand size={24} />
     {#if status === 'unavailable'}
-      <b>本次肢体模型不可用</b>
-      <span>请在「设置 → 模型」检查姿态和手部。</span>
+      <b>{tr("本次肢体模型不可用")}</b>
+      <span>{tr("请在「设置 → 模型」检查姿态和手部。")}</span>
     {:else}
-      <b>本次未开启肢体动作</b>
+      <b>{tr("本次未开启肢体动作")}</b>
       {#if canPrepare}
-        <button class="text-button" onclick={prepare}>在重新分析时开启<ChevronRight size={14} /></button>
+        <button class="text-button" onclick={prepare}>{tr("在重新分析时开启")}<ChevronRight size={14} /></button>
       {:else if !s.bodyAvailable}
-        <span>缺少姿态或手部模型。</span>
+        <span>{tr("缺少姿态或手部模型。")}</span>
       {:else}
         <button class="text-button" onclick={() => (s.dialog = 'settings')}
-          >在设置中默认开启<ChevronRight size={14} /></button
+          >{tr("在设置中默认开启")}<ChevronRight size={14} /></button
         >
       {/if}
     {/if}
@@ -137,7 +138,7 @@
   <div class="controls">
     {#if s.multi && s.faceTracks.length}
       <select
-        aria-label="肢体动作人脸"
+        aria-label={tr("肢体动作人脸")}
         value={s.faceChoice}
         onchange={(e) => {
           if (!['more', 'less'].includes(e.currentTarget.value)) {
@@ -147,31 +148,31 @@
           s.pickFaceOption(e.currentTarget)
         }}
       >
-        <option value="">自动{s.faceId ? ' ' + s.faceId.toUpperCase() : ''}</option>
+        <option value="">{tr("自动")}{s.faceId ? ' ' + s.faceId.toUpperCase() : ''}</option>
         {#each s.faceOptions as f (f.id)}
           <option value={f.id}>{f.id.toUpperCase()} {formatTime(f.start_ms, false)}</option>
         {/each}
         {#if s.faceOptions.length < s.faceTracks.length}
-          <option value="more">显示其余轨迹（{s.faceTracks.length - s.faceOptions.length}）</option>
-        {:else if s.includeBrief}<option value="less">收起其余轨迹</option>{/if}
+          <option value="more">{tr("显示其余轨迹（")}{s.faceTracks.length - s.faceOptions.length}{tr("）")}</option>
+        {:else if s.includeBrief}<option value="less">{tr("收起其余轨迹")}</option>{/if}
       </select>
     {/if}
     {#if counts.size > 1}
       <select
-        aria-label="动作类型"
+        aria-label={tr("动作类型")}
         value={kind}
         onchange={(e) => {
           selected = e.currentTarget.value
           reset()
         }}
       >
-        <option value="">全部动作（{rows.length}）</option>
+        <option value="">{tr("全部动作（")}{rows.length}{tr("）")}</option>
         {#each counts as [key, count]}
-          <option value={key}>{zh(key)}（{count}）</option>
+          <option value={key}>{zh(key)}{tr("（")}{count}{tr("）")}</option>
         {/each}
       </select>
     {:else}
-      <span class="total">{counts.size ? zh([...counts.keys()][0]) : '动作记录'} {rows.length}</span>
+      <span class="total">{counts.size ? zh([...counts.keys()][0]) : tr('动作记录')} {rows.length}</span>
     {/if}
   </div>
   <div class="state" class:active>
@@ -194,7 +195,7 @@
             <b>{describe(row)}</b>
             <small
               >{row.track_id?.toUpperCase()}{#if s.combined && s.item?.segment_id}
-                {' '}片段 {(row.segment_id ?? 0) + 1}{/if}</small
+                {' '}{tr("片段")} {(row.segment_id ?? 0) + 1}{/if}</small
             >
           </button>
           {#each spans as [a, b]}
@@ -212,7 +213,7 @@
                   class="play"
                   disabled={s.playLocked}
                   onclick={() => replay(row, a, b)}
-                  aria-label={(replaying ? '暂停' : '回放') + describe(row) + ' ' + formatTime(a)}
+                  aria-label={(replaying ? tr('暂停') : tr('回放')) + describe(row) + ' ' + formatTime(a)}
                 >
                   {#if replaying}<Pause size={13} />{:else}<Play fill="currentColor" size={13} />{/if}
                 </button>
@@ -222,15 +223,15 @@
         </div>
       {/each}
       {#if shown.length > limit}<button class="text-button more" onclick={() => (limit += 80)}
-          >加载更多（剩余 {shown.length - limit} 条）</button
+          >{tr("加载更多（剩余")} {shown.length - limit} {tr("条）")}</button
         >{/if}
     </div>
   {:else}
     <div class="empty">
       <span
         >{s.multi && s.faceId ? s.faceId.toUpperCase() + ' ' : ''}{s.item?.backend?.body?.backend === 'cpu'
-          ? '模型已加载，暂无动作记录'
-          : '暂无动作记录'}</span
+          ? tr('模型已加载，暂无动作记录')
+          : tr('暂无动作记录')}</span
       >
     </div>
   {/if}

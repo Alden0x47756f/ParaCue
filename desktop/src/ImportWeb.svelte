@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from './i18n.svelte'
   import RollingNumber from './RollingNumber.svelte'
   import { Globe, LoaderCircle } from '@lucide/svelte'
   import { onMount } from 'svelte'
@@ -67,8 +68,8 @@
   <input
     type="text"
     inputmode="url"
-    aria-label="网页地址"
-    placeholder="粘贴视频链接"
+    aria-label={tr("网页地址")}
+    placeholder={tr("粘贴视频链接")}
     disabled={!!active || submitting}
     bind:value={s.url}
     onkeydown={(e) => {
@@ -83,19 +84,19 @@
   {#if active}
     <div class="row">
       <LoaderCircle class="spin" size={16} />{s.urlAsset?.status === 'resolving'
-        ? '正在读取视频信息'
-        : '正在获取视频'} <span class="spacer"></span>{#if s.urlAsset?.progress != null}<RollingNumber
+        ? tr('正在读取视频信息')
+        : tr('正在获取视频')} <span class="spacer"></span>{#if s.urlAsset?.progress != null}<RollingNumber
           value={percent(s.urlAsset.progress)}
         />{/if}
     </div>
     <div class="track"><i style:width={percent(s.urlAsset?.progress || 0)}></i></div>
   {:else}
-    {#if s.url.trim() && !valid}<p class="small-text">请检查视频链接。</p>{/if}
-    {#if s.urlAsset?.status === 'failed'}<p class="risk">{s.urlAsset.error?.message}</p>{/if}
+    {#if s.url.trim() && !valid}<p class="small-text">{tr("请检查视频链接。")}</p>{/if}
+    {#if s.urlAsset?.status === 'failed'}<p class="risk">{tr(s.urlAsset.error?.message)}</p>{/if}
     {#if s.urlAsset?.candidates?.length}
       <label class="stack"
-        >请选择一条视频<select bind:value={selected}
-          ><option value={undefined}>选择单条资源</option>{#each s.urlAsset.candidates as entry}<option
+        >{tr("请选择一条视频")}<select bind:value={selected}
+          ><option value={undefined}>{tr("选择单条资源")}</option>{#each s.urlAsset.candidates as entry}<option
               value={entry.index}>{entry.title}</option
             >{/each}</select
         ></label
@@ -104,10 +105,10 @@
   {/if}
 </div>
 <footer>
-  <button class="secondary" onclick={stop}>{active ? '取消获取' : '取消'}</button>
+  <button class="secondary" onclick={stop}>{active ? tr('取消获取') : tr('取消')}</button>
   {#if !active}<button
       class="primary"
       disabled={submitting || !valid || !!(s.urlAsset?.candidates?.length && !selected)}
-      onclick={fetchMedia}><Globe size={15} />获取视频</button
+      onclick={fetchMedia}><Globe size={15} />{tr("获取视频")}</button
     >{/if}
 </footer>

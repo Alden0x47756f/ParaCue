@@ -15,7 +15,7 @@ async function openApp({skipWelcome=true}={}){
  await new Promise((res,rej)=>srv.listen(0,'127.0.0.1',res).once('error',rej))
  const port=srv.address().port
  await new Promise(res=>srv.close(res))
- const child=cp.spawn(process.env.EMOTIONSCOPE_QA_EXE||path.join(scratch,'EmotionScope-QA.exe'),['--headless'],{cwd:scratch,windowsHide:true,stdio:'ignore',env:{...process.env,EMOTIONSCOPE_QA_PORT:String(port)}})
+ const child=cp.spawn(process.env.EMOTIONSCOPE_QA_EXE||path.join(scratch,'ParaCue-QA.exe'),['--headless'],{cwd:scratch,windowsHide:true,stdio:'ignore',env:{...process.env,EMOTIONSCOPE_QA_PORT:String(port)}})
  let browser,page
  for(let i=0;i<100;i++){
    if(child.exitCode!==null)throw Error('Desktop exited with '+child.exitCode)
