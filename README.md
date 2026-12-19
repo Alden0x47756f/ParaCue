@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="docs/assets/paracue-wordmark.svg" alt="ParaCue" width="600">
+  <a id="paracue"><img src="docs/assets/paracue-wordmark.svg" alt="ParaCue" width="600"></a>
 </h1>
 
 <p align="center">
