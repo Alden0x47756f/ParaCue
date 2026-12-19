@@ -4,46 +4,39 @@
   <img src="docs/assets/paracue.svg" alt="ParaCue" width="100%">
 </h1>
 
-<p align="center"><strong>在同一条时间轴上回看原话、语气和动作</strong></p>
-
 <p align="center">
-  <a href="https://github.com/Alden0x47756f/ParaCue/releases/tag/v0.2.1"><strong>下载 Windows x64 便携版</strong></a> |
-  <a href="#工作台实览"><strong>工作台实览</strong></a> |
-  <a href="#核心改进">核心改进</a> |
-  <a href="#模型训练与评测"><strong>模型训练与评测</strong></a> |
-  <a href="#从源码运行">从源码运行</a> |
-  <a href="docs/使用说明.md">使用说明</a> |
-  <a href="#本机接口">开发者接口</a>
+  <a href="https://github.com/Alden0x47756f/ParaCue/releases/tag/v0.2.1"><strong>下载 Windows x64 便携版 0.2.1</strong></a> ·
+  <a href="#工作台实览">工作台实览</a> ·
+  <a href="docs/使用说明.md">使用说明</a> ·
+  <a href="#模型训练与评测">研究报告</a> ·
+  <a href="#从源码运行">从源码运行</a> ·
+  <a href="#本机接口">本机接口</a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Windows_11-x64-235b9d?style=flat-square" alt="Windows 11 x64">
-  <a href="desktop/package.json"><img src="https://img.shields.io/badge/version-0.2.1-126b5c?style=flat-square" alt="版本 0.2.1"></a>
-  <img src="https://img.shields.io/badge/Tauri_2-Svelte_5-485768?style=flat-square" alt="Tauri 2 和 Svelte 5">
-  <a href="engine/pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-346e87?style=flat-square" alt="Python 3.12"></a>
-  <a href="#许可证"><img src="https://img.shields.io/badge/code-MIT-126b5c?style=flat-square" alt="源码采用 MIT 许可证"></a>
-</p>
+受访者是听到问题就笑了，还是答到一半才笑？在 ParaCue 的「转写」里搜到那句回答，打开「反应过程」，把提问和回答连起来放一遍。点一下笑容记录，就能回到他笑起来的那一刻。
 
-**ParaCue** 是一款在 Windows 本机运行的访谈与对话分析工具。搜到一句回答，就能跳回原片，听清开口前停了多久，看看笑容出现在提问时还是回答后。转写、说话人区分、表情和动作分析都能离线运行，无需 API Key。
+转写、区分发言人、识别表情和动作都能在 Windows 本机离线完成，无需 API 密钥。
 
 ## 便携版下载
 
-Windows 11 x64，两个分卷共约 2.9 GB，内含 Python、WebView2 和 FFmpeg。将两个分卷下载到同一目录，用 7-Zip 解压 **.001** 即可。
+把两个分卷下载到同一目录，用 7-Zip 解压 **.001**。便携版适用于 Windows 11 x64，共约 2.9 GB，内含 Python、WebView2 和 FFmpeg。
 
 [分卷 1 (.001)](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.7z.001) | [分卷 2 (.002)](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.7z.002) | [SHA-256 校验值](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.sha256)
 
-首次使用请先查看[模型许可](#许可证)，双击 `Setup-Models.cmd`，按 Y 从原始来源下载并校验约 1.5 GB 的模型。已有完整模型时，可直接复制到 `models/`。完成后双击 `ParaCue.exe`，右上角 CN / EN 可切换中英文。
+先看[模型许可](#许可证)，再双击 `Setup-Models.cmd`，按 `Y` 下载并校验约 1.5 GB 的模型。已有完整模型可直接复制到 `models/`。双击 `ParaCue.exe` 启动，右上角的 **CN / EN** 可以切换语言。
 
 ## 工作台实览
 
+拖入一段访谈，勾选「画面」「声音」「字幕」。想同时看两个人的表情，先选[「多人分别分析」](docs/使用说明.md#多人分别分析)，再点「开始分析」。分析跟着播放走，跳过的部分会在时间轴上留空。
+
 ![AMI 设计会议的两个同步机位，右侧高亮发言人 2 的转写，下方对齐表情、嘴角动作、语音活动和能量](docs/assets/workbench.png)
 
-**“Okay, this is our agenda.”** 在「转写」里搜索 `agenda`，点击这句就能回到会议开场。把播放头停在 **01:03.520**，切换画面中的 F1 和 F2，右侧「读数」会跟着换人，底部的声音仍来自同一条会议混音。
+在这段会议录像里搜 `agenda`，点开 **“Okay, this is our agenda.”** 所在的那条转写。把播放头停在 **01:03.520**，分别点画面中的 F1 和 F2。「读数」会跟着换人，声音仍来自同一条会议混音。
 
 <table>
   <tr>
     <th width="50%">左侧 F1　有笑容 87%</th>
-    <th width="50%">右侧 F2　嘴角上扬 94%</th>
+    <th width="50%">右侧 F2　有笑容 94%</th>
   </tr>
   <tr>
     <td valign="top"><a href="docs/assets/reaction.png"><img src="docs/assets/reaction.png" width="100%" alt="F1 的读数面板，愉快分数为 81.5%"></a></td>
@@ -51,72 +44,49 @@ Windows 11 x64，两个分卷共约 2.9 GB，内含 Python、WebView2 和 FFmpeg
   </tr>
 </table>
 
-两人都有嘴角上扬的迹象，模型给出的「愉快」分数却相差近 50 个百分点。读数面板显示当前位置的分数，主图时间轴开启了平滑。要看笑容持续了多久，可以把整句话选出来。
+两人的嘴角都在上扬，模型给出的「愉快」分数却分别是 **81.5%** 和 **32.1%**。单靠这些数值很难判断两人当时的心情。选中整句话回放，可以看看他们笑起来时正谈到哪儿。
 
 <details>
-<summary>查看这 6.3 秒内的两次笑容和前后对照</summary>
+<summary>回看 F1 在这 6.3 秒里的两次笑容</summary>
 
-选中 **00:57.920–01:04.224**，在「本地观察」中选择 F1。工作台标出了两次笑容，第一次持续 401 毫秒，第二次从 00:59.600 开始，持续约 4 秒。右侧可以对照这句话之前、期间和之后的表情分数及全音轨音高。
+在时间轴上拖选 **00:57.920–01:04.224**，点「转到测谎模式」，在「本地观察」里选 F1。程序标出了两次笑容。第一次持续 401 毫秒，第二次从 00:59.600 开始，持续约 4 秒。点记录就能回看，右侧还列出了选段之前、期间和之后的表情分数及全音轨音高。
 
 ![本地观察页面，左下列出两次笑容的起点和持续时间，右侧对照选段前后的读数](docs/assets/review.png)
 
 </details>
 
-> **素材与方法**　AMI Consortium 的 [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。取自[情景式设计会议 ES2004a](https://groups.inf.ed.ac.uk/ami/download/) 原片 00:30–03:00，裁切并排展示 Closeup4 和 Closeup1，配同步的 Mix-Headset 混音。截图时间从片段开头算起。转写、曲线和动作均由本地模型生成，未经人工修正，不能据此确定参与者的内心感受。
+> 画面取自 AMI Consortium 的 [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。我们截取[设计会议 ES2004a](https://groups.inf.ed.ac.uk/ami/download/) 的 00:30–03:00，裁切并排展示 Closeup4 和 Closeup1，配同步的 Mix-Headset 混音。截图从截取处计时。转写、动作和曲线均由本地模型生成，未经人工修正。时间轴开启了平滑，「读数」显示暂停时刻的分数。
 
-按 `M` 标记当前位置，滚轮缩放时间轴，拖选一段可以对照或导出。桌面分析跟随播放，暂停时会停下，快进跳过的部分会留空。连续处理多个文件可用[命令行批处理](docs/使用说明.md#命令行批处理)。
-
-## 核心改进
-
-| 回看时的问题 | ParaCue 的做法 |
-| --- | --- |
-| 刚才的表情变化只出现了一帧吗？ | [Conv16](engine/src/emotionscope/vision/temporal.py) 读取同一张脸最近最多 4 秒的变化。可以切回 Py-Feat 单帧分数，逐帧核对转折。 |
-| 这个人这次回答得比平时慢吗？ | [问答分析](engine/src/emotionscope/analysis/responses.py)在提问前固定个人参照，只用同一连续段内此前最多 5 分钟的记录。重叠讲话单列，样本不足时显示正在积累参照。 |
-| 镜头里笑的人正在说话吗？ | 每帧最多跟踪 4 张脸。人脸与发言人独立编号，可以[分时段校订对应关系](docs/使用说明.md#多人分别分析)。归属不清时，[声画对照](engine/src/emotionscope/analysis/alignment.py)分开显示各路证据。 |
-| 托腮几秒会记成多少次动作？ | [时序融合](engine/src/emotionscope/vision/posture.py)结合手、脸和上肢的连续位置，把持续动作合为一条记录并更新结束时间。肢体分析按需开启，动作不参与整段倾向打分。 |
+同一画面里，F1 和发言人 1 可能是两个人。确认谁在说话后，可以在「转写 → 校订」里按时段关联人脸和发言人。想知道这次回答和平时有什么不同，打开[「反应」](docs/使用说明.md#反应过程)，就能和这个人提问前最多 5 分钟的记录作比较。按 `M` 可标记当前位置。
 
 ## 模型训练与评测
 
-两篇研究报告记录了模型的训练过程、基线对比和失败实验。
+### 什么时候值得试试「按语气加权」
 
-- [《从一帧表情到一句话的情绪倾向》](docs/temporal-fusion.md) 介绍 Conv16 和 Deep32 如何识别表情变化，以及声音和转写如何影响整句判断。
-- [《一段回答里，哪些时刻值得回看？》](docs/ParaCue-模型训练与实验报告.md) 研究如何找回回答对应的提问，并结合笑容起落、声画反差和个人基线，筛选值得回看的时刻。
-
-### 用连续画面识别表情
-
-保持 Py-Feat 权重不变，用它的输出训练了一个只有 **1,046 个参数**的时序卷积分类器。它把表情分数、20 个面部动作单元、效价和唤醒度合成 29 维输入，只用当前和过去的画面。下表比较六类表情的宏 F1，每类权重相同。
-
-| 测试集 | Py-Feat 逐帧投票 | 线性统计模型 | Conv16 | 相对投票提升 |
-| --- | ---: | ---: | ---: | ---: |
-| CREMA-D 留出 14 人，1,073 段 | 56.71% | 65.03% | **65.97%** | **+9.27 个百分点** |
-| RAVDESS 跨库 24 人，1,055 段 | 61.57% | **74.77%** | 74.23% | **+12.67 个百分点** |
-
-提升按未舍入的分数计算。两套数据都是表演视频。Conv16 在两套数据上都优于投票，和只看均值、标准差的线性模型各有胜负。
-
-### 把声音和原话加回来
-
-在 CH-SIMS v2(s) 的同一批 **715 段中文视频**上，任务是判断整段表达偏负向、中性还是正向。从 Py-Feat 逐帧投票到默认的声画等权，宏 F1 从 **39.70% 升至 57.06%**，多判对 **154 段**。单看加入声音和自动转写这一步，相对视觉融合 V1 改对了 78 段，也改错了 26 段。
+在[「声画对照」](docs/使用说明.md#声画对照)里，画面默认占一半权重，声音和转写合占另一半。用 CH-SIMS v2(s) 的 **715 段中文视频**判断整段表达偏负向、中性还是正向，这套方案比 Py-Feat 逐帧投票多判对了 154 段。负向多了 126 段，正向多了 68 段，中性少了 40 段。
 
 ![CH-SIMS v2(s) 的五种方法对比。宏 F1 依次为 39.70%、48.30%、51.09%、57.06%、57.85%。默认等权判对 428 段，按语气加权判对 437 段。](docs/assets/fusion.svg)
 
-与逐帧投票相比，等权融合多认出了 126 段负向表达，代价是中性召回率从 **91.15% 降至 55.75%**。可选的「按语气加权」让宏 F1 再提高 0.79 个百分点。这批视频中有 44 段单看画面偏正向，结合整段内容却偏中性或负向。两种融合策略都只判对其中 22 段。
+如果想少漏掉负向表达，可以试试「按语气加权」。在这批视频里，它比等权多判对 19 段负向表达，同时少判对 8 段正向和 2 段中性表达。
 
-### 动作检测与推理速度
+不过，有 44 段视频，标注者单看画面觉得偏正向，听到声音和原话后却评为中性或负向。要找这类反差，换设置帮助不大。两种方法各判对了 22 段。
 
-- **手部靠近脸部**　IFADV 和 AMI 的 18 场自然对话里，时序融合与连续确认让事件 F1 从 **24.8% 提高到 47.5%**。73 次标注动作命中 52 次，146 条提示中还有 94 条未匹配，适合用来筛选回看位置。
-- **多人跟踪**　把 SFace 计算图中的量化与反量化操作显式展开后，在 RTX 5080 上，单张人脸的特征提取延迟中位数从 **101.521 ms 降到 2.067 ms**。计时只覆盖这一步，未计入视频解码与人脸检测。
+### 两篇研究报告
 
-[查看训练方法、置信区间和失败案例 →](docs/evaluation.md)　[获取混淆矩阵和事件计数 →](docs/evaluation.json)
+- [《从一帧表情到一句话的情绪倾向》](docs/temporal-fusion.md)里，Deep32 在两套表演视频上胜过 Conv16，换成影视片段却频频判错中性表情。工作台因此沿用 Conv16。
+- [《一段回答里，哪些时刻值得回看？》](docs/ParaCue-模型训练与实验报告.md)从一次分句错误讲起。程序找回了被截掉的 41 秒，接下来该挑哪两条变化让人先看？
+
+[评测汇总](docs/evaluation.md)还列出了近脸动作的误报、个人参照的效果和 SFace 耗时。[混淆矩阵和事件计数](docs/evaluation.json)可用于[复算主要分数](docs/evaluation.md#复算首页数字)。
 
 ## 数据与隐私
 
-本地会话、缓存和媒体副本保存在 `data/`，个人设置保存在 `config/settings.json`。本机 HTTP 接口默认关闭。可在「设置 → 存储与联网」调整[保存策略](docs/使用说明.md#实时和隐私)。
+会话、缓存和媒体副本保存在 `data/`，个人设置保存在 `config/settings.json`。本机 HTTP 接口默认关闭。处理私人素材前，可在「设置 → 存储与联网」调整[保存策略](docs/使用说明.md#实时和隐私)。
 
-导入网页视频会访问对应网站。测试远程模型连接、发送复核或开启分段分析会向所选服务发出请求。使用私人材料前，可在「预览发送内容」里检查原话、问题和附带观测。
+导入网页视频会访问来源网站。测试远程模型连接、提交复核或开启分段分析会向所选服务发出请求。提交复核前，点「预览发送内容」检查原话、问题和附带的观测记录。
 
 ## 从源码运行
 
-仓库包含桌面端、分析引擎和项目训练的小模型权重。首次运行需要在本机安装依赖、下载第三方权重并构建桌面程序。已有完整开发环境时，直接运行项目根目录的 `ParaCue.exe`。
+仓库包含桌面端、分析引擎和项目训练的小模型权重。第三方权重需另行下载。
 
 在 Windows 11 x64 上准备 Git、Python 3.12、uv、Node.js 22、pnpm、Rust MSVC、Visual Studio C++ 构建工具、Windows SDK、WebView2 和 FFmpeg。请确认 `ffmpeg` 在 PATH 中。使用 NVIDIA 加速还需要兼容的显卡驱动。
 
@@ -134,7 +104,7 @@ $py = ".\engine\.venv\Scripts\python.exe"
 
 ### 2. 准备分析引擎和模型
 
-先阅读[模型清单](models/manifest.json)和 [Py-Feat 权重说明](models/py-feat.LICENSE)。下面的命令会下载 Py-Feat 的指定版本，提取推理所需的代码，再下载并校验模型。ONNX 用于转换 YuNet 和 SFace。
+先阅读[模型清单](models/manifest.json)和 [Py-Feat 权重说明](models/py-feat.LICENSE)。下面的命令从指定版本的 Py-Feat 中提取推理代码，再下载并校验模型。ONNX 用于转换 YuNet 和 SFace。
 
 ```powershell
 New-Item -ItemType Directory -Force .dev | Out-Null
@@ -154,7 +124,7 @@ uv pip install --python $py --no-deps "onnx==1.17.0"
 .\ParaCue.exe
 ```
 
-构建脚本会把可执行文件放到项目根目录。程序会从同一目录下加载引擎和模型，单独复制这个 exe 无法运行。
+构建后，`ParaCue.exe` 和 `paracue-cli.exe` 都在项目根目录。请保留同目录下的引擎和模型，单独复制可执行文件无法运行。
 
 ## 本机接口
 
@@ -164,22 +134,8 @@ uv pip install --python $py --no-deps "onnx==1.17.0"
 - [HTTP 接口](docs/openapi.json)及 [Python 只读示例](examples/read_turns.py)展示如何读取已授权的会话。
 - [示例事件](tests/fixtures/session.jsonl)可用于查看数据格式。
 
-<details>
-<summary>代码目录</summary>
-
-| 路径 | 内容 |
-| --- | --- |
-| `desktop/src/` | Svelte 和 TypeScript 界面、播放器、时间轴、复核面板 |
-| `desktop/src-tauri/` | Rust 桌面窗口、系统采集、引擎启动和命令行入口 |
-| `engine/src/emotionscope/` | Python 分析引擎、转写、事件存储和本机接口 |
-| `config/`、`models/` | 默认设置、第三方模型来源、校验值和许可说明 |
-| `tools/` | 构建、模型准备、校验和测试脚本 |
-| `engine/tests/`、`desktop/e2e/`、`tests/` | 引擎测试、桌面交互测试和示例数据 |
-
-</details>
-
 ## 许可证
 
-ParaCue 的源代码和文档采用 [MIT 许可证](LICENSE)。截图中的 AMI 录像画面、模型权重、训练数据和第三方组件不在这份授权范围内。
+ParaCue 的源代码和文档采用 [MIT 许可证](LICENSE)。截图中的 AMI 录像、模型权重、训练数据和第三方组件各有自己的许可。
 
-Py-Feat 的代码和预训练权重适用不同条款。项目使用的 `face_multitask_v28.safetensors` 标注为非商业研究用途。各模型的来源和许可见[模型清单](models/manifest.json)。
+项目使用的 [Py-Feat 权重](models/py-feat.LICENSE) `face_multitask_v28.safetensors` 限非商业研究使用。其他模型的来源、许可和校验值见[模型清单](models/manifest.json)。
