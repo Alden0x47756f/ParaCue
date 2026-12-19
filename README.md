@@ -23,6 +23,14 @@
 
 ![ParaCue 工作台在 00:51.185 显示人脸网格、动作记录和语音时间轴](docs/assets/workbench.png)
 
+## 便携版下载
+
+将两个分卷下载到同一目录，用解压软件解压 **.001**。便携版适用于 Windows 11 x64，共约 2.9 GB，内含 Python、WebView2 和 FFmpeg。
+
+[分卷 1 (.001)](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.7z.001) | [分卷 2 (.002)](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.7z.002) | [SHA-256 校验值](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.sha256)
+
+先看[模型许可](#许可证)，再双击 `Setup-Models.cmd`，按 `Y` 下载并校验约 1.5 GB 的模型。已有完整模型可直接复制到 `models/`。双击 `ParaCue.exe` 启动，右上角的 **CN / EN** 可以切换语言。内置 CLI，原生支持 AI Agent 调用和批量分析，提供结构化 JSON 输出及本地 HTTP API，方便集成到现有工作流或进行二次开发。
+
 ## 功能
 
 <table>
@@ -45,23 +53,13 @@
 
 [工作台实览](#工作台实览) · [数据与隐私](#数据与隐私) · [本机接口](#本机接口)
 
-## 便携版下载
-
-将两个分卷下载到同一目录，用解压软件解压 **.001**。便携版适用于 Windows 11 x64，共约 2.9 GB，内含 Python、WebView2 和 FFmpeg。
-
-[分卷 1 (.001)](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.7z.001) | [分卷 2 (.002)](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.7z.002) | [SHA-256 校验值](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.sha256)
-
-先看[模型许可](#许可证)，再双击 `Setup-Models.cmd`，按 `Y` 下载并校验约 1.5 GB 的模型。已有完整模型可直接复制到 `models/`。双击 `ParaCue.exe` 启动，右上角的 **CN / EN** 可以切换语言。
-
 ## 工作台实览
-
-三张截图都停在 **00:51.185**，已开启 **478 点人脸网格**。点击任一面板，查看带视频和时间轴的完整工作台。
 
 <table>
   <tr>
-    <th width="33%">反应 · 回看前后变化</th>
-    <th width="33%">转写 · 定位原话</th>
-    <th width="33%">读数 · 对照表情与声音</th>
+    <th width="33%">反应</th>
+    <th width="33%">转写</th>
+    <th width="33%">读数</th>
   </tr>
   <tr>
     <td valign="top"><a href="docs/assets/responses.png"><img src="docs/assets/responses-panel.png" width="100%" alt="反应页列出前后发言中的音量和头部动作变化"></a></td>
@@ -69,25 +67,6 @@
     <td valign="top"><a href="docs/assets/readings.png"><img src="docs/assets/readings-panel.png" width="100%" alt="读数页显示嘴角上扬、音高和能量"></a></td>
   </tr>
 </table>
-
-<details>
-<summary>展开查看三张完整工作台截图</summary>
-
-**反应 · 回看前后变化**
-
-![反应 · 回看前后变化 · 00:51.185](docs/assets/responses.png)
-
-**转写 · 定位原话**
-
-![转写 · 定位原话 · 00:51.185](docs/assets/transcript.png)
-
-**读数 · 对照表情与声音**
-
-![读数 · 对照表情与声音 · 00:51.185](docs/assets/readings.png)
-
-</details>
-
-画面来自《60 Minutes》访谈 [Extended Interview: Anthropic CEO Dario Amodei](https://www.youtube.com/watch?v=drOg1MMECHI)。截图使用本地双语字幕版的 **33:22–34:28**，片段内的 **00:51.185** 对应本地视频的 **34:13.185**。画面中的双语字幕来自视频，右侧转写、动作和时间轴由 ParaCue 在本机生成。
 
 ## 模型训练与评测
 
