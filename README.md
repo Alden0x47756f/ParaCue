@@ -1,8 +1,8 @@
 <h1 align="center">ParaCue</h1>
 
 <p align="center">
-  <strong>搜一句原话，回看说话时的语气、表情和动作。</strong><br>
-  Windows 访谈与会议分析工具，离线转写、区分发言人，无需 API 密钥。
+  <strong>帮助你分析人物说话时的表情、语气和动作。</strong><br>
+  Windows 图片、视频与语音情绪分析工具，支持离线转写、区分发言人。
 </p>
 
 <p align="center">
