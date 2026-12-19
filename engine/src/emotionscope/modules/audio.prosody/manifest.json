@@ -1,0 +1,28 @@
+{
+  "id": "audio.prosody",
+  "version": "1.1",
+  "input": "audio",
+  "label": "韵律特征",
+  "fields": [
+    "f0_hz",
+    "rms_dbfs",
+    "pause_ms",
+    "spectral_ratio_db"
+  ],
+  "units": {
+    "f0_hz": "Hz",
+    "rms_dbfs": "dBFS",
+    "pause_ms": "毫秒",
+    "spectral_ratio_db": "dB"
+  },
+  "sensitive": true,
+  "description": "输出音高、能量与停顿信息。有效有声帧可附带 2–4 kHz 与 0.1–2 kHz 的能量比，单位为 dB。",
+  "example": {
+    "f0_hz": 214.6,
+    "rms_dbfs": -18.3,
+    "pause_ms": 0,
+    "spectral_ratio_db": -14.2
+  },
+  "ttl_ms": 220,
+  "dependencies": []
+}

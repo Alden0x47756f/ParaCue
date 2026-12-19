@@ -1,0 +1,21 @@
+{
+  "id": "face.shape",
+  "version": "1.0",
+  "input": "visual",
+  "label": "形状权重",
+  "fields": [
+    "weights"
+  ],
+  "units": {},
+  "sensitive": true,
+  "description": "输出面部形状权重，用于表情映射。",
+  "example": {
+    "weights": {
+      "mouthSmileLeft": 0.62,
+      "mouthSmileRight": 0.58,
+      "browInnerUp": 0.14
+    }
+  },
+  "ttl_ms": 220,
+  "dependencies": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "audio.expression",
+  "version": "1.0",
+  "input": "audio",
+  "label": "语音表情",
+  "fields": [
+    "label",
+    "score",
+    "events",
+    "speaker_id",
+    "solo_ms"
+  ],
+  "units": {},
+  "sensitive": true,
+  "description": "语气、声音事件、发言人编号及可用的独说区间（毫秒）。",
+  "example": {
+    "label": "happy",
+    "speaker_id": "s1",
+    "score": null,
+    "events": [
+      "Laughter"
+    ]
+  },
+  "ttl_ms": 0,
+  "dependencies": [
+    "audio.vad"
+  ]
+}

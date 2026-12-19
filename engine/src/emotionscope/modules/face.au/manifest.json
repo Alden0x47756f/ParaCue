@@ -1,0 +1,24 @@
+{
+  "id": "face.au",
+  "version": "1.0",
+  "input": "visual",
+  "label": "动作单元",
+  "fields": [
+    "values",
+    "scale"
+  ],
+  "units": {},
+  "sensitive": true,
+  "description": "输出面部动作单元强度，不混合量表。",
+  "example": {
+    "values": {
+      "AU06": 0.41,
+      "AU12": 0.83
+    },
+    "scale": "probability"
+  },
+  "ttl_ms": 500,
+  "dependencies": [
+    "face.box"
+  ]
+}

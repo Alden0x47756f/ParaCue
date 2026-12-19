@@ -1,0 +1,435 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font-family: 'DM Sans Variable', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  color: #0a0a0a;
+  background: white;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  --ink: #0a0a0a;
+  --slate: #45515e;
+  --steel: #626872;
+  --line: #e5e7eb;
+  --surface: #f7f8fa;
+  --soft: #f2f3f5;
+  --error: #b43236;
+  --visual: #245fea;
+  --audio: #9f45c4;
+  --mark: #e15632;
+  --success: #16735b;
+  --shadow: 0 4px 20px #1822340c;
+}
+html,
+body,
+#app {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+body {
+  min-width: 0;
+}
+#app {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.35px;
+}
+h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+input,
+select,
+textarea {
+  background: white;
+  border: 1px solid #dfe2e8;
+  border-radius: 10px;
+  padding: 8px 12px;
+  outline: none;
+}
+input:focus,
+select:focus,
+textarea:focus,
+.search:focus-within {
+  border-color: #444;
+  box-shadow: 0 0 0 2px #0001;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #90959f;
+}
+input[type='range'] {
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  accent-color: #171719;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--ink);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  margin: 0;
+  flex: none;
+}
+select {
+  cursor: pointer;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+/* Share a top-layer picker across forms and compact workbench controls. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  :is(.dialog-body, .setup) select {
+    height: 36px;
+    padding: 0 24px 0 11px;
+    line-height: 34px;
+  }
+  :is(.dialog-body, .setup, .people) select {
+    /* Device and video titles can otherwise push the chevron out of view. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: clip;
+    overflow-wrap: anywhere;
+  }
+  select:not([multiple], [size]) {
+    appearance: base-select;
+    position: relative;
+    &:open {
+      border-color: var(--form-focus, #8a919c);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 7%, transparent);
+    }
+    &::picker-icon {
+      content: '';
+      position: absolute;
+      right: var(--chevron-inset, 11px);
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border: solid var(--slate);
+      border-width: 0 1.5px 1.5px 0;
+      rotate: 45deg;
+      translate: 0 -5px;
+    }
+    &:open::picker-icon {
+      rotate: 225deg;
+      translate: 0 -2px;
+    }
+    &::picker(select) {
+      appearance: base-select;
+      position-area: var(--picker-area, block-end span-inline-start);
+      position-try-order: normal;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+      min-width: clamp(112px, anchor-size(width), min(420px, 92vw));
+      max-height: min(var(--picker-height, 300px), 50vh - 36px);
+      max-width: min(420px, 92vw);
+      overflow: auto;
+      overscroll-behavior: contain;
+      margin-block: 5px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--glass-tint);
+      color: var(--ink);
+      text-align: start;
+      font-weight: 400;
+      font-size: max(13px, 1em);
+      line-height: 1.5;
+      box-shadow:
+        0 3px 8px #131e3b0b,
+        0 12px 32px -7px #131e3b38;
+    }
+    option {
+      padding: 7px;
+      gap: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    option + option {
+      margin-top: 2px;
+    }
+    option:enabled:hover:not(:checked) {
+      background: var(--soft);
+    }
+    option:checked {
+      background: var(--accent-soft);
+      font-weight: 550;
+    }
+    option::checkmark {
+      order: 1;
+      margin-left: auto;
+      color: var(--control, var(--ink));
+    }
+    option:focus-visible {
+      outline: 2px solid var(--control, var(--slate));
+      outline-offset: -2px;
+    }
+  }
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  white-space: nowrap;
+  font-weight: 500;
+  transition:
+    color 0.16s,
+    background-color 0.16s,
+    border-color 0.16s,
+    opacity 0.16s;
+}
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+button:focus-visible,
+a:focus-visible,
+canvas:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--visual);
+  outline-offset: 3px;
+}
+button svg,
+svg.lucide {
+  flex-shrink: 0;
+}
+button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.primary,
+.secondary,
+.quiet,
+.danger {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 550;
+  flex-shrink: 0;
+}
+.primary {
+  background: var(--ink);
+  color: white;
+}
+.primary:hover:not(:disabled) {
+  background: #303034;
+}
+.secondary {
+  border: 1px solid #d5d9df;
+  background: white;
+}
+.secondary:hover:not(:disabled) {
+  border-color: #8c929b;
+  background: #fafafa;
+}
+.quiet {
+  background: var(--soft);
+}
+.quiet:hover:not(:disabled) {
+  background: #e7eaf0;
+}
+.danger {
+  background: var(--error);
+  color: white;
+}
+.danger:hover:not(:disabled) {
+  background: #8c1a23;
+}
+.large {
+  height: 46px;
+  padding: 0 25px;
+  font-size: 15px;
+}
+.compact {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 13px;
+  gap: 6px;
+}
+.icon {
+  border-radius: 50%;
+  height: 36px;
+  width: 36px;
+  flex: none;
+  color: var(--slate);
+}
+.icon:hover:not(:disabled),
+.icon.selected {
+  color: var(--ink);
+  background: var(--soft);
+}
+.icon.small {
+  height: 30px;
+  width: 30px;
+}
+.text-button {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--slate);
+  height: 30px;
+  gap: 5px;
+}
+.text-button:hover:not(:disabled) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  background: var(--soft);
+  border-radius: 999px;
+  padding: 3px;
+}
+.tabs button {
+  padding: 6px 15px;
+  color: var(--steel);
+  font-size: 13px;
+}
+.tabs button:hover {
+  color: var(--ink);
+}
+.tabs button.active {
+  background: var(--ink);
+  color: #fff;
+}
+.small-text {
+  font-size: 12px;
+  color: var(--steel);
+}
+.muted {
+  color: var(--steel);
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.time {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0.01em;
+}
+.spacer {
+  flex: 1;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+.divider {
+  height: 18px;
+  border-left: 1px solid var(--line);
+  margin: 0 4px;
+}
+.segment {
+  height: 1px;
+  background: var(--line);
+  margin: 12px 0;
+}
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 12px;
+  padding: 4px 10px;
+  line-height: 1.3;
+  background: var(--surface);
+  color: var(--slate);
+  gap: 6px;
+}
+.track {
+  background: var(--soft);
+  border-radius: 4px;
+  height: 5px;
+  overflow: hidden;
+}
+.track > i {
+  height: 100%;
+  display: block;
+  background: var(--ink);
+  border-radius: 5px;
+  transition: width 0.2s;
+}
+.spin {
+  animation: spin 0.95s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8dbe0;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,55 @@
+[package]
+name = "emotionscope-host"
+version = "0.2.0"
+license = "MIT"
+description = "EmotionScope desktop"
+edition = "2021"
+default-run = "EmotionScope"
+
+[[bin]]
+name = "EmotionScope"
+path = "src/main.rs"
+
+[[bin]]
+name = "emotionscope-cli"
+path = "src/cli.rs"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+qa-ui = []
+
+[build-dependencies]
+tauri-build = {version="2", features=[]}
+
+[dependencies]
+tauri = {version="2", features=["tray-icon", "image-png", "protocol-asset"]}
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+serde = {version="1",features=["derive"]}
+serde_json = { version = "1", features = ["float_roundtrip"] }
+tokio = {version="1",features=["rt","sync","time","macros","net","io-util"]}
+uuid = {version="1",features=["v4"]}
+sha2 = "0.10"
+windows = {version="0.62",features=[
+  "Win32_Storage_FileSystem",
+  "Devices_Enumeration","Media_Capture_Frames","Media_MediaProperties","Graphics_Imaging","Storage_Streams",
+  "Win32_Foundation","Win32_Security","Win32_Security_Authorization","Win32_System_JobObjects",
+  "Win32_System_Threading","Win32_System_Pipes","Win32_Storage_FileSystem","Win32_System_Memory",
+  "Win32_UI_WindowsAndMessaging","Win32_UI_HiDpi","Win32_Graphics_Gdi","Win32_System_Com",
+  "Win32_System_Com_StructuredStorage","Win32_System_Variant","Win32_Media_Audio",
+  "Win32_Media_KernelStreaming","Win32_Media_Multimedia","Win32_System_WinRT",
+  "Win32_System_Diagnostics_ToolHelp","Win32_System_Performance"
+]}
+windows-capture = "2"
+wasapi = "0.23"
+webview2-com = "0.39"
+parking_lot = "0.12"
+
+[profile.release]
+strip = true
+opt-level = 2
+codegen-units = 12
+
+[profile.dev]
+debug = 0

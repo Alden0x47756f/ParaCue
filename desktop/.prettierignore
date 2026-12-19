@@ -1,0 +1,4 @@
+src/event.generated.ts
+src-tauri/target
+src-tauri/gen
+dist

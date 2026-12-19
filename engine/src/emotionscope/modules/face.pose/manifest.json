@@ -1,0 +1,25 @@
+{
+  "id": "face.pose",
+  "version": "1.0",
+  "input": "visual",
+  "label": "人脸姿态",
+  "fields": [
+    "yaw_deg",
+    "pitch_deg",
+    "roll_deg"
+  ],
+  "units": {
+    "yaw_deg": "度",
+    "pitch_deg": "度",
+    "roll_deg": "度"
+  },
+  "sensitive": true,
+  "description": "输出头部姿态角，判断转头与点头。",
+  "example": {
+    "yaw_deg": 12.5,
+    "pitch_deg": -3.2,
+    "roll_deg": 1.8
+  },
+  "ttl_ms": 220,
+  "dependencies": []
+}

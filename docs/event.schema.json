@@ -1,0 +1,1187 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "v": {
+      "const": 1,
+      "default": 1,
+      "title": "V",
+      "type": "integer"
+    },
+    "session_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_.:-]+$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "segment_id": {
+      "default": 0,
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Segment Id",
+      "type": "integer"
+    },
+    "seq": {
+      "minimum": 1,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "event_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_.:-]+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "rev": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Rev",
+      "type": "integer"
+    },
+    "topic": {
+      "title": "Topic",
+      "type": "string",
+      "enum": [
+        "face.box",
+        "face.mesh",
+        "face.shape",
+        "face.au",
+        "face.pose",
+        "face.expression",
+        "face.action",
+        "body.action",
+        "body.motion",
+        "audio.vad",
+        "audio.prosody",
+        "audio.expression",
+        "speech.text",
+        "state.expression",
+        "system.quality",
+        "user.marker"
+      ]
+    },
+    "track_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Track Id"
+    },
+    "start_ms": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Start Ms",
+      "type": "integer"
+    },
+    "end_ms": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "End Ms",
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "unavailable",
+        "ambiguous",
+        "gap",
+        "warming_up"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    },
+    "quality": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Quality"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+    }
+  },
+  "required": [
+    "session_id",
+    "seq",
+    "event_id",
+    "topic",
+    "track_id",
+    "start_ms",
+    "end_ms",
+    "status",
+    "quality",
+    "source",
+    "data"
+  ],
+  "title": "SignalEvent",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Box": {
+      "additionalProperties": true,
+      "properties": {
+        "xywh": {
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Xywh",
+          "type": "array"
+        },
+        "det_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Det Score"
+        }
+      },
+      "required": [
+        "xywh",
+        "det_score"
+      ],
+      "title": "Box",
+      "type": "object"
+    },
+    "Mesh": {
+      "additionalProperties": true,
+      "properties": {
+        "points": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 4096,
+          "minItems": 1,
+          "title": "Points",
+          "type": "array"
+        },
+        "layout": {
+          "title": "Layout",
+          "type": "string"
+        }
+      },
+      "required": [
+        "points",
+        "layout"
+      ],
+      "title": "Mesh",
+      "type": "object"
+    },
+    "Shape": {
+      "additionalProperties": true,
+      "properties": {
+        "weights": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Weights",
+          "type": "object"
+        }
+      },
+      "required": [
+        "weights"
+      ],
+      "title": "Shape",
+      "type": "object"
+    },
+    "AU": {
+      "additionalProperties": true,
+      "properties": {
+        "values": {
+          "additionalProperties": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Values",
+          "type": "object"
+        },
+        "scale": {
+          "enum": [
+            "probability",
+            "intensity_0_5"
+          ],
+          "title": "Scale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "values",
+        "scale"
+      ],
+      "title": "AU",
+      "type": "object"
+    },
+    "Pose": {
+      "additionalProperties": true,
+      "properties": {
+        "yaw_deg": {
+          "title": "Yaw Deg",
+          "type": "number"
+        },
+        "pitch_deg": {
+          "title": "Pitch Deg",
+          "type": "number"
+        },
+        "roll_deg": {
+          "title": "Roll Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "yaw_deg",
+        "pitch_deg",
+        "roll_deg"
+      ],
+      "title": "Pose",
+      "type": "object"
+    },
+    "FaceDynamics": {
+      "additionalProperties": true,
+      "description": "A short causal window. These are clip-model inputs, separate from the default readout.",
+      "properties": {
+        "model": {
+          "const": "deep32-anchored-v1",
+          "title": "Model",
+          "type": "string"
+        },
+        "from_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "From Ms",
+          "type": "integer"
+        },
+        "to_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "To Ms",
+          "type": "integer"
+        },
+        "scores": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "smile": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Smile",
+          "type": "number"
+        },
+        "direction": {
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Direction",
+          "type": "array"
+        },
+        "adjusted_smile": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Adjusted Smile",
+          "type": "number"
+        }
+      },
+      "required": [
+        "model",
+        "from_ms",
+        "to_ms",
+        "scores",
+        "smile",
+        "direction",
+        "adjusted_smile"
+      ],
+      "title": "FaceDynamics",
+      "type": "object"
+    },
+    "TemporalExpression": {
+      "additionalProperties": true,
+      "properties": {
+        "scores": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "top": {
+          "title": "Top",
+          "type": "string"
+        },
+        "model": {
+          "const": "conv16-v1",
+          "title": "Model",
+          "type": "string"
+        },
+        "from_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "From Ms",
+          "type": "integer"
+        },
+        "to_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "To Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "scores",
+        "top",
+        "model",
+        "from_ms",
+        "to_ms"
+      ],
+      "title": "TemporalExpression",
+      "type": "object"
+    },
+    "Expression": {
+      "additionalProperties": true,
+      "properties": {
+        "scores": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "top": {
+          "title": "Top",
+          "type": "string"
+        },
+        "valence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valence"
+        },
+        "arousal": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arousal"
+        },
+        "temporal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemporalExpression"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dynamics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FaceDynamics"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "scores",
+        "top"
+      ],
+      "title": "Expression",
+      "type": "object"
+    },
+    "Action": {
+      "additionalProperties": true,
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "peak_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Peak Ms",
+          "type": "integer"
+        },
+        "strength": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Strength",
+          "type": "number"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "peak_ms",
+        "strength",
+        "evidence"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "BodyAction": {
+      "additionalProperties": true,
+      "properties": {
+        "kind": {
+          "enum": [
+            "arms_folded",
+            "hand_at_chin",
+            "hand_at_cheek",
+            "hand_at_mouth",
+            "hand_near_face"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "samples": {
+          "minimum": 3,
+          "title": "Samples",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "samples"
+      ],
+      "title": "BodyAction",
+      "type": "object"
+    },
+    "BodyMotion": {
+      "additionalProperties": false,
+      "description": "Magnitude only. The current event time ends the measurement interval.",
+      "properties": {
+        "from_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "From Ms",
+          "type": "integer"
+        },
+        "arm_speed": {
+          "minimum": 0,
+          "title": "Arm Speed",
+          "type": "number"
+        },
+        "joints": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Joints",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "from_ms",
+        "arm_speed",
+        "joints"
+      ],
+      "title": "BodyMotion",
+      "type": "object"
+    },
+    "Vad": {
+      "additionalProperties": true,
+      "properties": {
+        "speech": {
+          "title": "Speech",
+          "type": "boolean"
+        },
+        "p_speech": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P Speech",
+          "type": "number"
+        }
+      },
+      "required": [
+        "speech",
+        "p_speech"
+      ],
+      "title": "Vad",
+      "type": "object"
+    },
+    "Prosody": {
+      "additionalProperties": true,
+      "properties": {
+        "f0_hz": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "F0 Hz"
+        },
+        "rms_dbfs": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rms Dbfs"
+        },
+        "pause_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Pause Ms",
+          "type": "integer"
+        },
+        "spectral_ratio_db": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spectral Ratio Db"
+        }
+      },
+      "required": [
+        "f0_hz",
+        "rms_dbfs",
+        "pause_ms"
+      ],
+      "title": "Prosody",
+      "type": "object"
+    },
+    "Voice": {
+      "additionalProperties": true,
+      "properties": {
+        "speaker_id": {
+          "anyOf": [
+            {
+              "pattern": "^s[1-9][0-9]{0,5}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker Id"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "events": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "solo_ms": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solo Ms"
+        }
+      },
+      "required": [
+        "label",
+        "score",
+        "events"
+      ],
+      "title": "Voice",
+      "type": "object"
+    },
+    "Transcript": {
+      "additionalProperties": true,
+      "properties": {
+        "speaker_id": {
+          "anyOf": [
+            {
+              "pattern": "^s[1-9][0-9]{0,5}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker Id"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "language": {
+          "title": "Language",
+          "type": "string"
+        },
+        "final": {
+          "title": "Final",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "language",
+        "final"
+      ],
+      "title": "Transcript",
+      "type": "object"
+    },
+    "State": {
+      "additionalProperties": true,
+      "properties": {
+        "scores": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "top": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Top"
+        },
+        "basis": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_.:-]+$",
+            "type": "string"
+          },
+          "title": "Basis",
+          "type": "array"
+        },
+        "attribution": {
+          "enum": [
+            "unknown",
+            "confirmed_single",
+            "visual",
+            "audio"
+          ],
+          "title": "Attribution",
+          "type": "string"
+        },
+        "conflict": {
+          "title": "Conflict",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scores",
+        "top",
+        "basis",
+        "attribution",
+        "conflict"
+      ],
+      "title": "State",
+      "type": "object"
+    },
+    "Quality": {
+      "additionalProperties": true,
+      "properties": {
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "effective_hz": {
+          "minimum": 0,
+          "title": "Effective Hz",
+          "type": "number"
+        },
+        "lag_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Lag Ms",
+          "type": "integer"
+        },
+        "dropped": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Dropped",
+          "type": "integer"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "module",
+        "effective_hz",
+        "lag_ms",
+        "dropped"
+      ],
+      "title": "Quality",
+      "type": "object"
+    },
+    "Marker": {
+      "additionalProperties": true,
+      "properties": {
+        "label": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "Marker",
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "face.box"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Box"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "face.mesh"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Mesh"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "face.shape"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Shape"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "face.au"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/AU"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "face.pose"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Pose"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "face.expression"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Expression"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "face.action"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Action"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "body.action"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/BodyAction"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "body.motion"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/BodyMotion"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "audio.vad"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Vad"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "audio.prosody"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Prosody"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "audio.expression"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Voice"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "speech.text"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Transcript"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "state.expression"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/State"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "system.quality"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Quality"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "user.marker"
+          },
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Marker"
+          }
+        }
+      }
+    }
+  ]
+}

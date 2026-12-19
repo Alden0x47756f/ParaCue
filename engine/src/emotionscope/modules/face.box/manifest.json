@@ -1,0 +1,24 @@
+{
+  "id": "face.box",
+  "version": "1.0",
+  "input": "visual",
+  "label": "人脸框",
+  "fields": [
+    "xywh",
+    "det_score"
+  ],
+  "units": {},
+  "sensitive": true,
+  "description": "定位画面中的人脸并给出置信度。",
+  "example": {
+    "xywh": [
+      0.31,
+      0.22,
+      0.18,
+      0.24
+    ],
+    "det_score": 0.97
+  },
+  "ttl_ms": 220,
+  "dependencies": []
+}

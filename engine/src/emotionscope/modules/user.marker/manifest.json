@@ -1,0 +1,17 @@
+{
+  "id": "user.marker",
+  "version": "1.0",
+  "input": "manual",
+  "label": "人工标记",
+  "fields": [
+    "label"
+  ],
+  "units": {},
+  "sensitive": true,
+  "description": "记录书签或人工复核备注。",
+  "example": {
+    "label": "检查嘴角变化"
+  },
+  "ttl_ms": 0,
+  "dependencies": []
+}

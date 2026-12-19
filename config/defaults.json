@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "backend": "auto",
+  "model_dir": "models",
+  "vision": "pyfeat",
+  "speech_backend": "auto",
+  "speed": "standard",
+  "history": true,
+  "save_transcript": false,
+  "enable_transcript": true,
+  "cache_limit_mb": 4096,
+  "cache_ttl_hours": 24,
+  "network": "local_only",
+  "shortcuts": {
+    "region": "Ctrl+Alt+A",
+    "pause": "Ctrl+Alt+S",
+    "marker": "Ctrl+Alt+M",
+    "finish": "Ctrl+Alt+E"
+  },
+  "api": {
+    "enabled": false,
+    "port": 18765
+  },
+  "cli": {
+    "permissions": [
+      "read"
+    ],
+    "topics": [
+      "face.expression",
+      "face.action",
+      "audio.vad",
+      "audio.prosody",
+      "audio.expression",
+      "state.expression",
+      "system.quality"
+    ]
+  },
+  "benchmark_seen": false
+}

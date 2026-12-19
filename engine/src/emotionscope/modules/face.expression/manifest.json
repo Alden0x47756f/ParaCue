@@ -1,0 +1,35 @@
+{
+  "id": "face.expression",
+  "version": "1.2",
+  "input": "visual",
+  "label": "面部表情",
+  "fields": [
+    "scores",
+    "top",
+    "valence",
+    "arousal",
+    "temporal",
+    "dynamics"
+  ],
+  "units": {},
+  "sensitive": true,
+  "description": "保留 Py-Feat 单帧七类分数、效价与唤醒度。temporal 为 Conv16 六类时序判断。双通道分析可另存 Deep32 的 dynamics，供片段对照使用。",
+  "example": {
+    "scores": {
+      "neutral": 0.12,
+      "happy": 0.63,
+      "sad": 0.05,
+      "angry": 0.04,
+      "fear": 0.03,
+      "disgust": 0.03,
+      "surprise": 0.1
+    },
+    "top": "happy",
+    "valence": 0.72,
+    "arousal": 0.45
+  },
+  "ttl_ms": 500,
+  "dependencies": [
+    "face.box"
+  ]
+}

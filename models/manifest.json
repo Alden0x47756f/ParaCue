@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "name": "pose_landmarker_full.task",
+      "module": "body_pose",
+      "version": "full/float16/1",
+      "sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+      "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",
+      "license": "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker"
+    },
+    {
+      "name": "hand_landmarker.task",
+      "module": "body_hands",
+      "version": "float16/1",
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      "license": "https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker"
+    },
+    {
+      "name": "efficientdet_lite0.tflite",
+      "module": "body_objects",
+      "version": "Lite0 INT8 / 1",
+      "sha256": "0720bf247bd76e6594ea28fa9c6f7c5242be774818997dbbeffc4da460c723bb",
+      "url": "https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite",
+      "license": "https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector"
+    },
+    {
+      "name": "face_landmarker.task",
+      "module": "mediapipe",
+      "version": "float16/1",
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "license": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker"
+    },
+    {
+      "name": "face_multitask_v28.safetensors",
+      "module": "pyfeat",
+      "version": "2.8",
+      "sha256": "e8bf7fe0a1a3d0612dc01213a3151d0a2fe40b4784881aab94000c4bb287992e",
+      "url": "https://huggingface.co/py-feat/face_multitask_v2/resolve/d710b6f48edfed379ba422953ee2f123e250e698/face_multitask_v28.safetensors",
+      "license": "py-feat.LICENSE"
+    },
+    {
+      "name": "yunet.onnx",
+      "module": "yunet",
+      "version": "2023mar",
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+      "license": "yunet.LICENSE"
+    },
+    {
+      "name": "yunet.cuda.safetensors",
+      "module": "yunet_cuda",
+      "version": "2023mar/cuda-kps",
+      "sha256": "c2557fac8fcc77a8c9d54f5ad6d85394a9b9dec595b7a1225706448b8f8770a0",
+      "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+      "source": "yunet.onnx",
+      "build": "tools/convert_yunet.py",
+      "license": "yunet.LICENSE"
+    },
+    {
+      "name": "sface.cuda.onnx",
+      "module": "sface_cuda",
+      "version": "2021dec/qdq",
+      "sha256": "d4dc634db4c058ce68c767066c37d40036ab5b8518870fdf072663e9636c1aa9",
+      "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec_int8.onnx",
+      "source": "sface.int8.onnx",
+      "build": "tools/convert_sface.py",
+      "license": "sface.LICENSE"
+    },
+    {
+      "name": "sface.int8.onnx",
+      "module": "sface",
+      "version": "2021dec/int8",
+      "sha256": "2b0e941e6f16cc048c20aee0c8e31f569118f65d702914540f7bfdc14048d78a",
+      "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec_int8.onnx",
+      "license": "sface.LICENSE"
+    },
+    {
+      "name": "silero_vad.onnx",
+      "module": "silero",
+      "version": "16k/512",
+      "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "url": "https://raw.githubusercontent.com/snakers4/silero-vad/master/src/silero_vad/data/silero_vad.onnx",
+      "license": "silero.LICENSE"
+    },
+    {
+      "name": "campplus.zh_en.onnx",
+      "module": "campplus",
+      "version": "zh-en/16k",
+      "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+      "license": "campplus.LICENSE"
+    },
+    {
+      "name": "pyannote.segmentation.onnx",
+      "module": "pyannote",
+      "version": "3.0/fp32",
+      "sha256": "220ad67ca923bef2fa91f2390c786097bf305bceb5e261d4af67b38e938e1079",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2",
+      "archive_member": "model.onnx",
+      "license": "pyannote.LICENSE"
+    },
+    {
+      "name": "sensevoice.fp32.onnx",
+      "module": "sensevoice_cuda",
+      "version": "2024-07-17/fp32",
+      "sha256": "977016bd9c79f9eb343430b5cc305e07ab64d5212dff41b0dcfa1694bee9a8cb",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17.tar.bz2",
+      "license": "sensevoice.LICENSE"
+    },
+    {
+      "name": "sensevoice.int8.onnx",
+      "module": "sensevoice",
+      "version": "2024-07-17/int8",
+      "sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17.tar.bz2",
+      "license": "sensevoice.LICENSE"
+    },
+    {
+      "name": "tokens.txt",
+      "module": "sensevoice",
+      "version": "2024-07-17/int8",
+      "sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17.tar.bz2",
+      "license": "sensevoice.LICENSE"
+    }
+  ]
+}

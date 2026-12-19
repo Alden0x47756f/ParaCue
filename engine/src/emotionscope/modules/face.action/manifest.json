@@ -1,0 +1,30 @@
+{
+  "id": "face.action",
+  "version": "1.0",
+  "input": "visual",
+  "label": "面部动作",
+  "fields": [
+    "kind",
+    "peak_ms",
+    "strength",
+    "evidence"
+  ],
+  "units": {
+    "peak_ms": "毫秒"
+  },
+  "sensitive": true,
+  "description": "检测眨眼、点头等短时动作事件。",
+  "example": {
+    "kind": "blink",
+    "peak_ms": 1520,
+    "strength": 0.82,
+    "evidence": [
+      "eye_aspect_ratio_drop"
+    ]
+  },
+  "ttl_ms": 0,
+  "dependencies": [
+    "face.shape",
+    "face.pose"
+  ]
+}

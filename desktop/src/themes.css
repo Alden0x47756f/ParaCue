@@ -1,0 +1,194 @@
+:root {
+  --accent: var(--ink);
+  --accent-hover: #303034;
+  --accent-soft: #edf3ff;
+  --glass-tint: #fff;
+  color: var(--ink);
+}
+
+:root[data-theme='coral'] {
+  font-family: 'DM Sans Variable', 'Microsoft YaHei UI', sans-serif;
+  --ink: #222;
+  --slate: #3f3f3f;
+  --steel: #6a6a6a;
+  --line: #ebebeb;
+  --surface: #f7f7f7;
+  --soft: #f2f2f2;
+  --error: #c13515;
+  --accent: #ff385c;
+  --accent-hover: #e00b41;
+  --accent-soft: #fff0f2;
+  --glass-tint: #fff9fa;
+  --form-focus: var(--ink);
+  --media-radius: 14px;
+  --control: var(--accent-hover);
+  --shadow: 0 0 0 1px #00000005, 0 2px 6px #0000000a, 0 4px 8px #00000019;
+}
+
+:root[data-theme='pine'] {
+  font-family: Inter, Arial, 'Microsoft YaHei UI', sans-serif;
+  --display: 'Space Grotesk', 'DM Sans Variable', 'Microsoft YaHei UI', sans-serif;
+  --mono: Consolas, 'Microsoft YaHei UI', monospace;
+  --ink: #212121;
+  --slate: #454549;
+  --steel: #616161;
+  --line: #d9d9dd;
+  --surface: #eeece7;
+  --soft: #f2f2f2;
+  --error: #b30000;
+  --accent: #17171c;
+  --accent-hover: #003c33;
+  --accent-soft: #edfce9;
+  --glass-tint: #f8f9f6;
+  --form-focus: #9b60aa;
+  --media-radius: 22px;
+  --control: #003c33;
+}
+
+/* Media and data keep their own semantic colours. */
+:root:is([data-theme='coral'], [data-theme='pine']) {
+  .primary,
+  .controls .playing:enabled {
+    background: var(--accent);
+  }
+  .primary:hover:not(:disabled),
+  .controls .playing:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  :is(input:not([type='range'], [type='radio'], [type='checkbox']), select, textarea):focus,
+  .home .search:focus-within {
+    border-color: var(--form-focus);
+    box-shadow: 0 0 0 1px var(--form-focus);
+  }
+  .home .search input:focus {
+    box-shadow: none;
+  }
+  input:is([type='range'], [type='checkbox'], [type='radio']) {
+    accent-color: var(--control);
+    box-shadow: none;
+  }
+  .work :is(.timeline, .upper > aside, .player:not(.expanded)) {
+    border-radius: var(--media-radius);
+  }
+  .player .scrub {
+    background: linear-gradient(90deg, var(--accent) var(--fill), var(--line) var(--fill));
+  }
+  .player .scrub::-webkit-slider-thumb,
+  .readout .gauge i,
+  .running-info .track i,
+  .bar .count,
+  .read-tabs button.active::after {
+    background: var(--accent);
+  }
+  .readout :is(.entry.hot, .action-row .action),
+  .home .kind-icon {
+    background: var(--accent-soft);
+    color: var(--control);
+  }
+  .home .row {
+    border-color: var(--line);
+  }
+  .home .row:hover {
+    background: var(--surface);
+  }
+}
+
+:root[data-theme='coral'] {
+  :is(.primary, .secondary):not(.compact) {
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .home .search {
+    background: white;
+    box-shadow: var(--shadow);
+    border: 1px solid #ddd;
+    padding: 3px 16px;
+  }
+  .home .kind-icon {
+    border-radius: 50%;
+  }
+  .home h2,
+  dialog h2 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .tabs button.active,
+  .modes button.mode-selected {
+    background: white;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    font-weight: 600;
+  }
+  :is(.dialog-body, .setup) :is(input:not([type]), input[type='number'], select, textarea) {
+    border-radius: 8px;
+  }
+  .primary:disabled {
+    background: #ffd1da;
+    color: #7b3845;
+    opacity: 1;
+  }
+}
+
+:root[data-theme='pine'] {
+  .bar .logo,
+  .home h1,
+  .home h2,
+  dialog h2 {
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .bar .logo {
+    font-size: 22px;
+    color: var(--control);
+    font-weight: 600;
+  }
+  .bar nav button.active::after {
+    background: #ff7759;
+  }
+  .home .kind-icon {
+    background: transparent;
+    color: var(--control);
+  }
+  .home h2 {
+    font-size: 22px;
+  }
+  .home .section-head .text-button {
+    color: var(--control);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .home .row:hover {
+    background: #f1f5ff;
+  }
+  .home :is(.created, .duration),
+  .work .time {
+    font-family: var(--mono);
+  }
+  .work .badge {
+    color: var(--control);
+    background: var(--accent-soft);
+  }
+  .tabs button.active,
+  .modes button.mode-selected {
+    background: var(--control);
+  }
+  .work .read-tabs button.active::after {
+    background: #ff7759;
+  }
+  .work :is(.facial .summary strong, .voice-label) {
+    color: var(--control);
+    font-weight: 500;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root:is([data-theme='coral'], [data-theme='pine']) .bar {
+    position: relative;
+    nav {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}

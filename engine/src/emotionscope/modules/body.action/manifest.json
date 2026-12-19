@@ -1,0 +1,13 @@
+{
+  "id": "body.action",
+  "version": "1.1",
+  "input": "visual",
+  "label": "肢体动作",
+  "fields": ["kind", "samples"],
+  "units": {"samples": "有效采样次数"},
+  "sensitive": true,
+  "description": "按人脸轨迹记录双臂交叉和手部近脸动作。延长动作时更新同一事件的修订号。",
+  "example": {"kind": "arms_folded", "samples": 4},
+  "ttl_ms": 0,
+  "dependencies": ["face.box"]
+}

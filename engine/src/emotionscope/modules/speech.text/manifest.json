@@ -1,0 +1,25 @@
+{
+  "id": "speech.text",
+  "version": "1.0",
+  "input": "audio",
+  "label": "语音文本",
+  "fields": [
+    "text",
+    "language",
+    "final",
+    "speaker_id"
+  ],
+  "units": {},
+  "sensitive": true,
+  "description": "输出语音识别文本及完成状态，可附带会话内的发言人编号。",
+  "example": {
+    "text": "今天的会议到这里结束。",
+    "language": "zh",
+    "speaker_id": "s1",
+    "final": true
+  },
+  "ttl_ms": 0,
+  "dependencies": [
+    "audio.vad"
+  ]
+}

@@ -1,0 +1,4 @@
+# Preserve the exact bytes checked by the engine on Windows.
+*.safetensors binary
+*.npz binary
+engine/src/emotionscope/analysis/segment_v1.json -text

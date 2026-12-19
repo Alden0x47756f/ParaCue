@@ -1,0 +1,28 @@
+{
+  "id": "system.quality",
+  "version": "1.0",
+  "input": "any",
+  "label": "系统质量",
+  "fields": [
+    "module",
+    "effective_hz",
+    "lag_ms",
+    "dropped",
+    "reason"
+  ],
+  "units": {
+    "effective_hz": "Hz",
+    "lag_ms": "毫秒"
+  },
+  "sensitive": false,
+  "description": "报告模块帧率、延迟与丢帧情况。",
+  "example": {
+    "module": "capture.camera",
+    "effective_hz": 29.97,
+    "lag_ms": 120,
+    "dropped": 2,
+    "reason": null
+  },
+  "ttl_ms": 5000,
+  "dependencies": []
+}

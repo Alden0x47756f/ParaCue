@@ -1,0 +1,5 @@
+{
+  "identifier": "selector",
+  "windows": ["selector"],
+  "permissions": ["core:window:allow-scale-factor"]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "state.expression",
+  "version": "1.0",
+  "input": "any",
+  "label": "综合表情",
+  "fields": [
+    "top",
+    "scores",
+    "basis",
+    "attribution",
+    "conflict"
+  ],
+  "units": {},
+  "sensitive": true,
+  "description": "给出表达估计、依据事件 ID、归属及冲突标志。",
+  "example": {
+    "top": "happy",
+    "scores": {
+      "neutral": 0.2,
+      "happy": 0.55,
+      "sad": 0.08,
+      "angry": 0.05,
+      "fear": 0.02,
+      "disgust": 0.03,
+      "surprise": 0.07
+    },
+    "basis": [
+      "e101",
+      "e202"
+    ],
+    "attribution": "confirmed_single",
+    "conflict": false
+  },
+  "ttl_ms": 500,
+  "dependencies": [
+    "face.expression",
+    "audio.expression"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "body.motion",
+  "version": "1.0",
+  "input": "visual",
+  "label": "手臂运动速度",
+  "fields": ["from_ms", "arm_speed", "joints"],
+  "units": {"from_ms": "毫秒", "arm_speed": "肩宽/秒", "joints": "有效关节数"},
+  "sensitive": true,
+  "description": "按人脸轨迹记录相邻两次采样中可见腕、肘相对同侧肩的平均运动速度。事件时间为后一次采样时间，遮挡或归属不清时缺测，不保存骨骼坐标。",
+  "example": {"from_ms": 1000, "arm_speed": 0.43, "joints": 3},
+  "ttl_ms": 350,
+  "dependencies": ["face.box", "body.action"]
+}

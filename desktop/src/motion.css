@@ -1,0 +1,86 @@
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  color: var(--ink);
+  border: 1px solid #ffffffbc;
+  border-radius: 22px;
+  background: var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0 #ffffffb8,
+    0 0 0 1px #1320420c,
+    0 6px 18px #1720390d,
+    0 26px 74px -12px #131e3b33;
+}
+
+dialog[open]::backdrop {
+  background: #11192d36;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    dialog[open] {
+      background:
+        linear-gradient(134deg, #ffffff80, transparent 48%, #ffffff26),
+        color-mix(in srgb, var(--glass-tint) 76%, transparent);
+      backdrop-filter: blur(28px) saturate(145%);
+    }
+    dialog[open]::backdrop {
+      backdrop-filter: blur(3px);
+    }
+    #app > .progress,
+    #app > .alert {
+      background: #17181be8;
+      backdrop-filter: blur(18px) saturate(135%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Svelte sets inert at the beginning of an outro. Keep the scrim in sync. */
+  dialog[open]::backdrop {
+    transition: opacity 170ms ease-in-out;
+  }
+  dialog[open][inert]::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .scroll > .home:not(.history),
+  .work > .strip,
+  .work > .layout,
+  .work > footer,
+  #app > .alert,
+  #app > .progress {
+    animation: page-rise 190ms cubic-bezier(0.22, 0.76, 0.28, 1);
+  }
+  .scroll > .home.history {
+    animation: history-in 190ms cubic-bezier(0.22, 0.76, 0.28, 1);
+  }
+  .bar nav button.active::after,
+  .read-tabs button.active::after {
+    animation: mark-active 165ms ease-out;
+  }
+}
+
+@keyframes page-rise {
+  from {
+    opacity: 0.65;
+    translate: 0 6px;
+  }
+}
+@keyframes history-in {
+  from {
+    opacity: 0.65;
+    translate: 7px 0;
+  }
+}
+@keyframes mark-active {
+  from {
+    scale: 0.58 1;
+  }
+}

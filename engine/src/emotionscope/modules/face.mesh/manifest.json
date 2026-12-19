@@ -1,0 +1,25 @@
+{
+  "id": "face.mesh",
+  "version": "1.0",
+  "input": "visual",
+  "label": "人脸网格",
+  "fields": [
+    "points",
+    "layout"
+  ],
+  "units": {},
+  "sensitive": true,
+  "description": "输出人脸关键点网格坐标，默认不存储。",
+  "example": {
+    "points": [
+      [
+        0.52,
+        0.44,
+        0.13
+      ]
+    ],
+    "layout": "mediapipe-478"
+  },
+  "ttl_ms": 220,
+  "dependencies": []
+}

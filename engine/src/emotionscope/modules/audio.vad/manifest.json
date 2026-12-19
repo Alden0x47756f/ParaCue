@@ -1,0 +1,19 @@
+{
+  "id": "audio.vad",
+  "version": "1.0",
+  "input": "audio",
+  "label": "语音活动",
+  "fields": [
+    "speech",
+    "p_speech"
+  ],
+  "units": {},
+  "sensitive": true,
+  "description": "判断音频中是否有人声。",
+  "example": {
+    "speech": true,
+    "p_speech": 0.96
+  },
+  "ttl_ms": 220,
+  "dependencies": []
+}
