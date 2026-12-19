@@ -21,7 +21,7 @@
   <a href="https://github.com/Alden0x47756f/ParaCue/issues">反馈问题</a>
 </p>
 
-![AMI 设计会议的两个同步机位，右侧高亮发言人 2 的转写，下方对齐表情、嘴角动作、语音活动和能量](docs/assets/workbench.png)
+![ParaCue 在访谈片段 00:51.185 标出嘴角上扬和转头，时间轴同步显示表情、语音活动和能量](docs/assets/workbench.png)
 
 ## 功能
 
@@ -59,35 +59,20 @@
 
 ## 工作台实览
 
-拖入一段访谈，勾选「画面」「声音」「字幕」。想同时看两个人的表情，先选[「多人分别分析」](docs/使用说明.md#多人分别分析)，再点「开始分析」。分析跟着播放走，跳过的部分会在时间轴上留空。
-
-在这段会议录像里搜 `agenda`，点开 **“Okay, this is our agenda.”** 所在的那条转写。把播放头停在 **01:03.520**，分别点画面中的 F1 和 F2。「读数」会跟着换人，声音仍来自同一条会议混音。
+片段停在 **00:51.185**。上方工作台的「变化」标出了嘴角上扬和转头。保持暂停，切到「转写」看他当时说到了哪一句，再到「读数」里对照面部动作、音高和能量。点击下图可查看完整工作台。
 
 <table>
   <tr>
-    <th width="50%">左侧 F1　有笑容 87%</th>
-    <th width="50%">右侧 F2　有笑容 94%</th>
+    <th width="50%">转写 · 定位这句话</th>
+    <th width="50%">读数 · 对照表情与声音</th>
   </tr>
   <tr>
-    <td valign="top"><a href="docs/assets/reaction.png"><img src="docs/assets/reaction.png" width="100%" alt="F1 的读数面板，愉快分数为 81.5%"></a></td>
-    <td valign="top"><a href="docs/assets/contrast.png"><img src="docs/assets/contrast.png" width="100%" alt="F2 的读数面板，愉快分数为 32.1%"></a></td>
+    <td valign="top"><a href="docs/assets/transcript.png"><img src="docs/assets/transcript-panel.png" width="100%" alt="转写页高亮发言人 2 从 00:46 开始的回答"></a></td>
+    <td valign="top"><a href="docs/assets/readings.png"><img src="docs/assets/readings-panel.png" width="100%" alt="同一帧的读数页显示嘴角上扬、音高和能量"></a></td>
   </tr>
 </table>
 
-两人的嘴角都在上扬，模型给出的「愉快」分数却分别是 **81.5%** 和 **32.1%**。单靠这些数值很难判断两人当时的心情。选中整句话回放，可以看看他们笑起来时正谈到哪儿。
-
-<details>
-<summary>回看 F1 在这 6.3 秒里的两次笑容</summary>
-
-在时间轴上拖选 **00:57.920–01:04.224**，点「转到测谎模式」，在「本地观察」里选 F1。程序标出了两次笑容。第一次持续 401 毫秒，第二次从 00:59.600 开始，持续约 4 秒。点记录就能回看，右侧还列出了选段之前、期间和之后的表情分数及全音轨音高。
-
-![本地观察页面，左下列出两次笑容的起点和持续时间，右侧对照选段前后的读数](docs/assets/review.png)
-
-</details>
-
-> 画面取自 AMI Consortium 的 [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。我们截取[设计会议 ES2004a](https://groups.inf.ed.ac.uk/ami/download/) 的 00:30–03:00，裁切并排展示 Closeup4 和 Closeup1，配同步的 Mix-Headset 混音。截图从截取处计时。转写、动作和曲线均由本地模型生成，未经人工修正。时间轴开启了平滑，「读数」显示暂停时刻的分数。
-
-同一画面里，F1 和发言人 1 可能是两个人。确认谁在说话后，可以在「转写 → 校订」里按时段关联人脸和发言人。想知道这次回答和平时有什么不同，打开[「反应」](docs/使用说明.md#反应过程)，就能和这个人提问前最多 5 分钟的记录作比较。按 `M` 可标记当前位置。
+画面来自《60 Minutes》访谈 [Extended Interview: Anthropic CEO Dario Amodei](https://www.youtube.com/watch?v=drOg1MMECHI)。截图使用本地双语字幕版的 **33:22–34:28**，片段内的 **00:51.185** 对应本地视频的 **34:13.185**。画面中的双语字幕来自视频，右侧转写、动作和时间轴由 ParaCue 在本机生成。
 
 ## 模型训练与评测
 
@@ -176,6 +161,6 @@ uv pip install --python $py --no-deps "onnx==1.17.0"
 
 ## 许可证
 
-ParaCue 的源代码和文档采用 [MIT 许可证](LICENSE)。截图中的 AMI 录像、模型权重、训练数据和第三方组件各有自己的许可。
+ParaCue 的源代码和文档采用 [MIT 许可证](LICENSE)。截图中的访谈画面及字幕、模型权重、训练数据和第三方组件各有自己的许可。
 
 项目使用的 [Py-Feat 权重](models/py-feat.LICENSE) `face_multitask_v28.safetensors` 限非商业研究使用。其他模型的来源、许可和校验值见[模型清单](models/manifest.json)。

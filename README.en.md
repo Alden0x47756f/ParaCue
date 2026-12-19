@@ -1,8 +1,8 @@
 <h1 align="center">ParaCue</h1>
 
 <p align="center">
-  <strong>Find a line and replay the tone, expressions, and gestures that went with it.</strong><br>
-  A Windows app for reviewing interviews and meetings. Transcribe and distinguish speakers offline without an API key.
+  <strong>Analyze facial expressions, tone of voice, and gestures as people speak.</strong><br>
+  Emotion analysis for images, video, and audio on Windows, with offline transcription and speaker diarization.
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
   <a href="https://github.com/Alden0x47756f/ParaCue/issues">Report an issue</a>
 </p>
 
-![Two synchronized camera views of an AMI design meeting. The transcript highlights Speaker 2 on the right. The timeline aligns expressions, lip corner movements, speech activity, and audio energy.](docs/assets/workbench.png)
+![ParaCue highlights a lip corner raise and head turn at 00:51.185 alongside expression, speech activity, and energy tracks](docs/assets/workbench.png)
 
 ## Features
 
@@ -59,35 +59,20 @@ Read the [model licenses](#license), then double-click `Setup-Models.cmd` and pr
 
 ## Workbench walkthrough
 
-Drop an interview into ParaCue and select **Visual**, **Audio**, and **Captions**. To follow both participants, choose [**Analyze each person**](docs/使用说明.md#多人分别分析) before clicking **Start analysis**. Analysis follows playback. It stops when you pause and leaves gaps on the timeline where you skip ahead.
-
-In this meeting clip, search for `agenda` and click the line containing **“Okay, this is our agenda.”** Pause at **01:03.520** and click each face in turn. **Readings** switches between F1 and F2. The audio track stays on the same meeting mix.
+At **00:51.185**, the Changes tab above marks a lip corner raise and a head turn. With playback paused, switch to Transcript to find the line, then open Readings to compare facial movements with pitch and energy. Click either panel for the full workbench.
 
 <table>
   <tr>
-    <th width="50%">F1 (left) · Smile detected 87%</th>
-    <th width="50%">F2 (right) · Smile detected 94%</th>
+    <th width="50%">Transcript · Find the line</th>
+    <th width="50%">Readings · Compare face and voice</th>
   </tr>
   <tr>
-    <td valign="top"><a href="docs/assets/reaction.png"><img src="docs/assets/reaction.png" width="100%" alt="Readings for F1 with a Happy score of 81.5%"></a></td>
-    <td valign="top"><a href="docs/assets/contrast.png"><img src="docs/assets/contrast.png" width="100%" alt="Readings for F2 with a Happy score of 32.1%"></a></td>
+    <td valign="top"><a href="docs/assets/transcript.png"><img src="docs/assets/transcript-panel.png" width="100%" alt="Transcript highlighting Speaker 2’s answer starting at 00:46"></a></td>
+    <td valign="top"><a href="docs/assets/readings.png"><img src="docs/assets/readings-panel.png" width="100%" alt="Readings at the same frame showing lip movement, pitch, and energy"></a></td>
   </tr>
 </table>
 
-Both people have raised lip corners, yet the model scores F1 at **81.5%** and F2 at **32.1%** for **Happy**. These scores alone tell us little about how either person felt. Replay the sentence to hear what they were discussing.
-
-<details>
-<summary>See the two smiles ParaCue marked for F1 in 6.3 seconds</summary>
-
-Select **00:57.920–01:04.224** on the timeline, click **Go to lie detection**, and choose F1 under **Local observations**. The first smile lasts 401 ms. The second starts at 00:59.600 and lasts about four seconds. Click either entry to replay it. The panel on the right compares expression scores and pitch from the full audio mix before, during, and after the selection.
-
-![Local observations showing the start and duration of both smiles at lower left and a comparison of readings around the selection on the right](docs/assets/review.png)
-
-</details>
-
-> Footage from the AMI Consortium’s [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We cropped the Closeup4 and Closeup1 views of [design meeting ES2004a](https://groups.inf.ed.ac.uk/ami/download/) at 00:30–03:00 and placed them side by side with the synchronized Mix-Headset audio. Timestamps start at the beginning of the clip. Local models generated the transcript, gestures, and curves without manual corrections. The timeline uses smoothing. **Readings** shows scores at the playhead.
-
-F1 and Speaker 1 can be different people. Once you know who is speaking, edit the transcript to link a face to a speaker for a specific time range. [**Responses**](docs/使用说明.md#反应过程) compares each person with up to five minutes of their own observations before the question. Press `M` to mark a moment for later.
+Interview footage from 60 Minutes, [Extended Interview: Anthropic CEO Dario Amodei](https://www.youtube.com/watch?v=drOg1MMECHI). The screenshots use **33:22–34:28** of a local copy with bilingual subtitles. **00:51.185** in the clip corresponds to **34:13.185** in that copy. The subtitles are part of the video. ParaCue generated the transcript, movement labels, and timeline locally.
 
 ## Model training and evaluation
 
@@ -182,6 +167,6 @@ The build places `ParaCue.exe` and `paracue-cli.exe` in the project root. Keep b
 
 ## License
 
-The [MIT License](LICENSE) covers ParaCue’s source code and documentation. The AMI footage, model weights, training data, and third-party components have separate terms.
+The [MIT License](LICENSE) covers ParaCue’s source code and documentation. The interview footage and subtitles, model weights, training data, and third-party components have separate terms.
 
 The [Py-Feat weight terms](models/py-feat.LICENSE) designate `face_multitask_v28.safetensors` for noncommercial research. See the [model manifest](models/manifest.json) for sources, licenses, and checksums.
