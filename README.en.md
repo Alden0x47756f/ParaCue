@@ -80,9 +80,9 @@ In [**Audio and video**](docs/使用说明.md#声画对照), ParaCue gives equal
 
 ### Model training reports (in Chinese)
 
-- [Facial Expression Recognition and Multimodal Sentiment Analysis](docs/temporal-fusion.md)<br>
+- [Facial Expression Recognition and Multimodal Sentiment Analysis](docs/面部表情识别与多模态情绪倾向分析.md)<br>
   Compared with frame-by-frame Py-Feat voting, Conv16 raised macro F1 for expression recognition on CREMA-D from **56.71% to 65.97%**. Giving equal weight to facial expressions and the combined audio and transcript raised macro F1 for sentiment classification on CH-SIMS v2(s) from **39.70% to 57.06%**.
-- [Question–Answer Matching and Reaction Localization in Conversations](docs/ParaCue-模型训练与实验报告.md)<br>
+- [Question–Answer Matching and Reaction Localization in Conversations](docs/对话中的问答匹配与反应定位.md)<br>
   On manual transcripts of 20 AMI meetings, the model improved question–answer matching F1 from **16.92% to 26.00%** and reduced false matches per hour from **22.42 to 7.56** compared with the original rules.
 
 [Evaluation summary](docs/evaluation.md) | [Confusion matrices and event counts](docs/evaluation.json) | [Recalculate the main scores](docs/evaluation.md#复算首页数字)
