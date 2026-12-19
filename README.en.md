@@ -111,12 +111,14 @@ Try **By tone** if missing negative statements matters more to you. Compared wit
 
 In 44 clips, annotators rated the visuals alone as positive but the full clip as neutral or negative. Switching settings made little difference for these cases. Each method got 22 of the 44 right.
 
-### Research reports (in Chinese)
+### Model training reports (in Chinese)
 
-- [From a single frame to the sentiment of an utterance](docs/temporal-fusion.md) explains why ParaCue still uses Conv16 for live expression scores even though Deep32 scored higher on two datasets of acted expressions.
-- [Which moments in an answer are worth revisiting?](docs/ParaCue-模型训练与实验报告.md) starts with an answer cut short by 41 seconds. It traces how ParaCue links an answer to a question and picks two changes to preview.
+- [Facial Expression Recognition and Multimodal Sentiment Analysis](docs/temporal-fusion.md)<br>
+  Compared with frame-by-frame Py-Feat voting, Conv16 raised macro F1 for expression recognition on CREMA-D from **56.71% to 65.97%**. Giving equal weight to facial expressions and the combined audio and transcript raised macro F1 for sentiment classification on CH-SIMS v2(s) from **39.70% to 57.06%**.
+- [Question–Answer Matching and Reaction Localization in Conversations](docs/ParaCue-模型训练与实验报告.md)<br>
+  On manual transcripts of 20 AMI meetings, the model improved question–answer matching F1 from **16.92% to 26.00%** and reduced false matches per hour from **22.42 to 7.56** compared with the original rules.
 
-The [evaluation summary](docs/evaluation.md) also covers false alerts for hand-to-face gestures, personal baselines, and SFace latency. Use the [confusion matrices and event counts](docs/evaluation.json) to [recalculate the main scores](docs/evaluation.md#复算首页数字).
+[Evaluation summary](docs/evaluation.md) | [Confusion matrices and event counts](docs/evaluation.json) | [Recalculate the main scores](docs/evaluation.md#复算首页数字)
 
 ## Data and privacy
 
