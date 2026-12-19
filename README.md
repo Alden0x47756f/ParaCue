@@ -27,23 +27,23 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top"><strong>转写与检索</strong><br>按发言人筛选，搜关键词跳回原片。听到识别错误，可以直接校订原话和发言人。</td>
-    <td width="50%" valign="top"><strong>问答回放</strong><br>连着播放提问和回答，点时间轴上的笑容，看看它出现在听题时还是回答中。</td>
+    <td width="50%" valign="top"><strong>转写与检索</strong><br>按发言人筛选，搜关键词跳回原片。观察到识别错误，也可以直接校订原话和发言人。</td>
+    <td width="50%" valign="top"><strong>实时采集</strong><br>录制屏幕、摄像头或声音，边采集边分析。按 M 或右键时间轴标记想回看的时刻。</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><strong>多人跟踪</strong><br>点画面中的人脸切换观察对象，分别查看每个人的表情曲线和动作记录。</td>
-    <td width="50%" valign="top"><strong>语音与表情</strong><br>在同一条时间轴上对照音高、能量和嘴角变化，听清哪句话前后出现了停顿。</td>
+    <td width="50%" valign="top"><strong>多人跟踪</strong><br>点画面中的人脸切换观察对象，可分别查看每个人的表情曲线和动作记录。</td>
+    <td width="50%" valign="top"><strong>语音与表情</strong><br>在同一条时间轴上对照音高、能量和嘴角变化，通过时序模型实现分析指数平滑与预测。</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><strong>肢体动作</strong><br>按人和动作筛选抱臂、手靠下巴等片段，点记录回看动作的起止过程。</td>
-    <td width="50%" valign="top"><strong>声画对照</strong><br>选取 0.5–30 秒，分别查看画面、声音和原话的情绪倾向，找出三者不一致的地方。</td>
+    <td width="50%" valign="top"><strong>导出与批处理</strong><br>拖选时间范围，只导出这段的分析结果。也可以用命令行依次处理多个视频。</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><strong>实时采集</strong><br>录制屏幕、摄像头或声音，边采集边分析。按 M 标记想回看的时刻。</td>
     <td width="50%" valign="top"><strong>导出与批处理</strong><br>拖选时间范围，只导出这段的分析结果。也可以用命令行依次处理多个视频。</td>
   </tr>
   <tr>
-    <td colspan="2" valign="top"><strong>大模型复核（可选）</strong><br>选中一句话，附上前文和观测记录，写下想核对的问题。发送前可预览交给模型的全部内容。</td>
+    <td colspan="2" valign="top"><strong>大模型情绪分析</strong><br>选中一段时间轴，自动附上对话上下文与观测记录，写下想核对的问题，交由云端/本地LLM进行综合分析，支持OpenAl Chat Completions，OpenAl Responses，Anthropic Messages协议。</td>
   </tr>
 </table>
 
@@ -115,7 +115,7 @@
 ## 数据与隐私
 
 <details>
-<summary>会话保存在本机。查看保存位置、保留设置和联网条件</summary>
+<summary>所有会话数据均保存在本机。查看保存位置、保留设置和联网条件</summary>
 
 会话、缓存和媒体副本保存在 `data/`，个人设置保存在 `config/settings.json`。本机 HTTP 接口默认关闭。处理私人素材前，可在「设置 → 存储与联网」调整[保存策略](docs/使用说明.md#实时和隐私)。
 
