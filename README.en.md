@@ -77,6 +77,11 @@ Press `M` to mark the current position, use the mouse wheel to zoom the timeline
 
 ## Model training and evaluation
 
+Two research reports (in Chinese) cover training methods, baseline comparisons, and failed experiments.
+
+- [From a single frame to the sentiment of an utterance](docs/temporal-fusion.md) examines how Conv16 and Deep32 track facial expressions and how audio and transcripts affect sentiment classification.
+- [Which moments in an answer are worth revisiting?](docs/ParaCue-模型训练与实验报告.md) explores how to link answers to questions and use smile timing, audiovisual mismatches, and personal baselines to select moments for review.
+
 ### Recognizing expressions across frames
 
 We kept the Py-Feat weights fixed and trained a temporal convolutional classifier with **1,046 parameters** on its outputs. Each frame contributes 29 features from expression scores, 20 facial action units, valence, and arousal. The classifier uses only the current and previous frames. The table reports macro F1, giving each of the six expression classes equal weight.
