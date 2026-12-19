@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#portable-download"><strong>Download</strong></a> ·
+  <a href="#portable-download"><strong>Download portable version</strong></a> ·
   <a href="#features">Features</a> ·
   <a href="docs/使用说明.md">Guide (Chinese)</a> ·
   <a href="#model-training-and-evaluation">Research</a> ·
@@ -23,93 +23,60 @@
 
 ![ParaCue at 00:51.185 with the face mesh, movement log, and speech timeline](docs/assets/workbench.png)
 
-## Features
-
-<table>
-  <tr>
-    <td width="50%" valign="top"><strong>Transcript search</strong><br>Filter by speaker, search for a phrase, and jump to the recording. Correct the wording or speaker as you listen.</td>
-    <td width="50%" valign="top"><strong>Question and answer replay</strong><br>Replay the exchange and click a smile to see whether it began during the question or the answer.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><strong>Multiple participants</strong><br>Click a face to follow that person’s expression curves and gestures independently.</td>
-    <td width="50%" valign="top"><strong>Voice and expression</strong><br>Compare pitch, audio energy, and lip movements on one timeline. Listen for pauses around a line.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><strong>Gestures</strong><br>Filter by person and gesture, then replay moments such as folded arms or a hand resting near the chin.</td>
-    <td width="50%" valign="top"><strong>Audio and video comparison</strong><br>Select 0.5–30 seconds to see where the face, voice, and transcript suggest different sentiments.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><strong>Live capture</strong><br>Analyze screen, camera, or audio recordings as you capture them. Press M to mark a moment for later.</td>
-    <td width="50%" valign="top"><strong>Export and batch processing</strong><br>Export results for a selected interval or process multiple recordings from the command line.</td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top"><strong>Optional model review</strong><br>Select a statement, add context and observations, and write a question. Preview the material before sending it to your chosen model.</td>
-  </tr>
-</table>
-
-[Walkthrough](#workbench-walkthrough) · [Data and privacy](#data-and-privacy) · [Local interfaces](#local-interfaces)
-
 ## Portable download
 
-The Windows 11 x64 package includes Python, WebView2, and FFmpeg. Download both parts (about 2.9 GB in total) to the same folder, then open **.001** in 7-Zip and extract it.
+The Windows 11 x64 package includes Python, WebView2, and FFmpeg. Download both parts (about 2.9 GB in total) to the same folder, then extract **.001** with an archive utility.
 
 [Part 1 (.001)](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.7z.001) | [Part 2 (.002)](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.7z.002) | [SHA-256 checksums](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue-0.2.1-win-x64.sha256)
 
 Read the [model licenses](#license), then double-click `Setup-Models.cmd` and press `Y` to download and verify about 1.5 GB of models. If you already have the full set, copy it into `models/`. Double-click `ParaCue.exe` to start. Switch languages with **CN / EN** in the upper-right corner.
 
-## Workbench walkthrough
+AI agents can use the built-in CLI to analyze files in batches. Structured JSON output and a local HTTP API let you integrate ParaCue into existing workflows or build your own tools.
 
-All three views are paused at **00:51.185** with the **478-point face mesh** enabled. Click a panel to see the full workbench with the video and timeline.
+## Features
 
 <table>
   <tr>
-    <th width="33%">Responses · Review changes</th>
-    <th width="33%">Transcript · Find the line</th>
-    <th width="33%">Readings · Compare face and voice</th>
+    <td width="50%" valign="top"><strong>Transcription and search</strong><br>Filter by speaker or search for keywords to jump to the matching passage in the recording. Correct the transcript or speaker labels as you listen.</td>
+    <td width="50%" valign="top"><strong>Live capture</strong><br>Analyze your screen, camera feed, or audio as you record. Press M or right-click the timeline to mark a moment for later.</td>
   </tr>
   <tr>
-    <td valign="top"><a href="docs/assets/responses.png"><img src="docs/assets/responses-panel.png" width="100%" alt="Responses showing changes in volume and head movement"></a></td>
-    <td valign="top"><a href="docs/assets/transcript.png"><img src="docs/assets/transcript-panel.png" width="100%" alt="Transcript highlighting the answer starting at 00:46"></a></td>
-    <td valign="top"><a href="docs/assets/readings.png"><img src="docs/assets/readings-panel.png" width="100%" alt="Readings showing lip movement, pitch, and energy"></a></td>
+    <td width="50%" valign="top"><strong>Multi-person tracking</strong><br>Click a face to switch between people and view each person’s expression curves and movement history.</td>
+    <td width="50%" valign="top"><strong>Voice and facial expressions</strong><br>Compare pitch, audio energy, and lip corner movements on one timeline. A temporal model smooths the readings and predicts how they change.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Gestures</strong><br>Filter by person and gesture to find moments when someone folds their arms or brings a hand to their chin. Click an entry to replay the gesture from start to finish.</td>
+    <td width="50%" valign="top"><strong>Export and batch processing</strong><br>Drag across the timeline to export results for just that interval. You can also process multiple videos in sequence from the command line.</td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top"><strong>Emotion analysis with an LLM</strong><br>Select a time range and enter your question. ParaCue automatically includes the surrounding dialogue and recorded observations for a local or cloud model to analyze. Supported APIs include OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages.</td>
   </tr>
 </table>
 
-<details>
-<summary>Show all three full workbench screenshots</summary>
+[Workbench screenshots](#workbench-screenshots) · [Data and privacy](#data-and-privacy) · [Local interfaces](#local-interfaces)
 
-**Responses · Review changes**
+## Workbench screenshots
 
-![Responses · Review changes · 00:51.185](docs/assets/responses.png)
-
-**Transcript · Find the line**
-
-![Transcript · Find the line · 00:51.185](docs/assets/transcript.png)
-
-**Readings · Compare face and voice**
-
-![Readings · Compare face and voice · 00:51.185](docs/assets/readings.png)
-
-</details>
-
-Interview footage from 60 Minutes, [Extended Interview: Anthropic CEO Dario Amodei](https://www.youtube.com/watch?v=drOg1MMECHI). The screenshots use **33:22–34:28** of a local copy with bilingual subtitles. **00:51.185** in the clip corresponds to **34:13.185** in that copy. The subtitles are part of the video. ParaCue generated the transcript, movement labels, and timeline locally.
+<table>
+  <tr>
+    <th width="33%">Responses</th>
+    <th width="33%">Transcript</th>
+    <th width="33%">Readings</th>
+  </tr>
+  <tr>
+    <td valign="top"><a href="docs/assets/responses.png"><img src="docs/assets/responses-panel.png" width="100%" alt="Responses showing changes in volume and head movement across turns"></a></td>
+    <td valign="top"><a href="docs/assets/transcript.png"><img src="docs/assets/transcript-panel.png" width="100%" alt="Transcript highlighting Speaker 2’s answer starting at 00:46"></a></td>
+    <td valign="top"><a href="docs/assets/readings.png"><img src="docs/assets/readings-panel.png" width="100%" alt="Readings showing raised lip corners, pitch, and energy"></a></td>
+  </tr>
+</table>
 
 ## Model training and evaluation
 
-### When to try “By tone”
+### When should I use “By tone”?
 
-In [**Audio and video**](docs/使用说明.md#声画对照), the picture gets half the weight by default. Audio and the transcript share the other half. We compared this setup with frame-by-frame Py-Feat voting on **715 Chinese-language clips** from CH-SIMS v2(s). The default method classified 154 more clips correctly overall. It got 126 more negative clips and 68 more positive clips right, but missed 40 more neutral clips.
+A speaker might smile while sounding annoyed, or keep a calm expression even as sadness comes through in their voice. Try **By tone** when the speaker’s expression and tone of voice don’t match.
 
-| Method | Macro F1 | Negative recall | Neutral recall | Correct clips |
-| --- | ---: | ---: | ---: | ---: |
-| Py-Feat voting | 39.70% | 22.38% | 91.15% | 274 |
-| Conv16 voting | 48.30% | 51.16% | 80.53% | 352 |
-| Visual fusion V1 | 51.09% | 42.44% | 60.18% | 376 |
-| **Equal (default)** | **57.06%** | **59.01%** | **55.75%** | **428** |
-| By tone | 57.85% | 64.53% | 53.98% | 437 |
-
-Try **By tone** if missing negative statements matters more to you. Compared with **Equal**, it classified 19 more negative clips correctly, at the cost of 8 positive and 2 neutral clips.
-
-In 44 clips, annotators rated the visuals alone as positive but the full clip as neutral or negative. Switching settings made little difference for these cases. Each method got 22 of the 44 right.
+In [**Audio and video**](docs/使用说明.md#声画对照), ParaCue gives equal weight to facial expressions (50%) and the voice and transcript combined (50%). With **By tone** enabled, ParaCue checks whether the voice and transcript together suggest negative sentiment while the face suggests otherwise. If it also detects an angry or sad tone for enough of the clip, the weight shifts to 72% for the voice and transcript and 28% for facial expressions. Otherwise, the default weights stay in place.
 
 ### Model training reports (in Chinese)
 
@@ -125,7 +92,7 @@ In 44 clips, annotators rated the visuals alone as positive but the full clip as
 <details>
 <summary>Sessions stay on your computer. See storage locations, retention settings, and network requests.</summary>
 
-ParaCue stores local sessions, cached files, and media copies in `data/` and personal settings in `config/settings.json`. The local HTTP interface is off by default. Adjust the [retention policy](docs/使用说明.md#实时和隐私) under **Settings → Storage and network**.
+ParaCue stores local sessions, cached files, and media copies in `data/` and personal settings in `config/settings.json`. The local HTTP interface is off by default. Before working with private recordings, you can adjust the [retention policy](docs/使用说明.md#实时和隐私) under **Settings → Storage and network**.
 
 Importing a web video contacts the source website. Testing a remote connection, requesting a review, or enabling automatic segment analysis sends requests to the selected service. Before submitting a review, use **Preview request** to check the transcript, question, and any observations you’ve included.
 
@@ -174,7 +141,7 @@ If you already have all the models, run `& $py tools\weights.py` to verify them 
 .\ParaCue.exe
 ```
 
-The build places `ParaCue.exe` and `paracue-cli.exe` in the project root. Keep both executables there with the engine and models.
+The build places `ParaCue.exe` and `paracue-cli.exe` in the project root. Keep both executables there with the engine and models. The executables won’t run on their own.
 
 </details>
 
