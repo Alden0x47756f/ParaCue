@@ -21,7 +21,7 @@
   <a href="https://github.com/Alden0x47756f/ParaCue/issues">反馈问题</a>
 </p>
 
-![ParaCue 在访谈片段 00:51.185 标出嘴角上扬和转头，时间轴同步显示表情、语音活动和能量](docs/assets/workbench.png)
+![ParaCue 工作台在 00:51.185 显示人脸网格、动作记录和语音时间轴](docs/assets/workbench.png)
 
 ## 功能
 
@@ -59,18 +59,37 @@
 
 ## 工作台实览
 
-片段停在 **00:51.185**。上方工作台的「变化」标出了嘴角上扬和转头。保持暂停，切到「转写」看他当时说到了哪一句，再到「读数」里对照面部动作、音高和能量。点击下图可查看完整工作台。
+三张截图都停在 **00:51.185**，已开启 **478 点人脸网格**。点击任一面板，查看带视频和时间轴的完整工作台。
 
 <table>
   <tr>
-    <th width="50%">转写 · 定位这句话</th>
-    <th width="50%">读数 · 对照表情与声音</th>
+    <th width="33%">反应 · 回看前后变化</th>
+    <th width="33%">转写 · 定位原话</th>
+    <th width="33%">读数 · 对照表情与声音</th>
   </tr>
   <tr>
+    <td valign="top"><a href="docs/assets/responses.png"><img src="docs/assets/responses-panel.png" width="100%" alt="反应页列出前后发言中的音量和头部动作变化"></a></td>
     <td valign="top"><a href="docs/assets/transcript.png"><img src="docs/assets/transcript-panel.png" width="100%" alt="转写页高亮发言人 2 从 00:46 开始的回答"></a></td>
-    <td valign="top"><a href="docs/assets/readings.png"><img src="docs/assets/readings-panel.png" width="100%" alt="同一帧的读数页显示嘴角上扬、音高和能量"></a></td>
+    <td valign="top"><a href="docs/assets/readings.png"><img src="docs/assets/readings-panel.png" width="100%" alt="读数页显示嘴角上扬、音高和能量"></a></td>
   </tr>
 </table>
+
+<details>
+<summary>展开查看三张完整工作台截图</summary>
+
+**反应 · 回看前后变化**
+
+![反应 · 回看前后变化 · 00:51.185](docs/assets/responses.png)
+
+**转写 · 定位原话**
+
+![转写 · 定位原话 · 00:51.185](docs/assets/transcript.png)
+
+**读数 · 对照表情与声音**
+
+![读数 · 对照表情与声音 · 00:51.185](docs/assets/readings.png)
+
+</details>
 
 画面来自《60 Minutes》访谈 [Extended Interview: Anthropic CEO Dario Amodei](https://www.youtube.com/watch?v=drOg1MMECHI)。截图使用本地双语字幕版的 **33:22–34:28**，片段内的 **00:51.185** 对应本地视频的 **34:13.185**。画面中的双语字幕来自视频，右侧转写、动作和时间轴由 ParaCue 在本机生成。
 

@@ -21,7 +21,7 @@
   <a href="https://github.com/Alden0x47756f/ParaCue/issues">Report an issue</a>
 </p>
 
-![ParaCue highlights a lip corner raise and head turn at 00:51.185 alongside expression, speech activity, and energy tracks](docs/assets/workbench.png)
+![ParaCue at 00:51.185 with the face mesh, movement log, and speech timeline](docs/assets/workbench.png)
 
 ## Features
 
@@ -59,18 +59,37 @@ Read the [model licenses](#license), then double-click `Setup-Models.cmd` and pr
 
 ## Workbench walkthrough
 
-At **00:51.185**, the Changes tab above marks a lip corner raise and a head turn. With playback paused, switch to Transcript to find the line, then open Readings to compare facial movements with pitch and energy. Click either panel for the full workbench.
+All three views are paused at **00:51.185** with the **478-point face mesh** enabled. Click a panel to see the full workbench with the video and timeline.
 
 <table>
   <tr>
-    <th width="50%">Transcript · Find the line</th>
-    <th width="50%">Readings · Compare face and voice</th>
+    <th width="33%">Responses · Review changes</th>
+    <th width="33%">Transcript · Find the line</th>
+    <th width="33%">Readings · Compare face and voice</th>
   </tr>
   <tr>
-    <td valign="top"><a href="docs/assets/transcript.png"><img src="docs/assets/transcript-panel.png" width="100%" alt="Transcript highlighting Speaker 2’s answer starting at 00:46"></a></td>
-    <td valign="top"><a href="docs/assets/readings.png"><img src="docs/assets/readings-panel.png" width="100%" alt="Readings at the same frame showing lip movement, pitch, and energy"></a></td>
+    <td valign="top"><a href="docs/assets/responses.png"><img src="docs/assets/responses-panel.png" width="100%" alt="Responses showing changes in volume and head movement"></a></td>
+    <td valign="top"><a href="docs/assets/transcript.png"><img src="docs/assets/transcript-panel.png" width="100%" alt="Transcript highlighting the answer starting at 00:46"></a></td>
+    <td valign="top"><a href="docs/assets/readings.png"><img src="docs/assets/readings-panel.png" width="100%" alt="Readings showing lip movement, pitch, and energy"></a></td>
   </tr>
 </table>
+
+<details>
+<summary>Show all three full workbench screenshots</summary>
+
+**Responses · Review changes**
+
+![Responses · Review changes · 00:51.185](docs/assets/responses.png)
+
+**Transcript · Find the line**
+
+![Transcript · Find the line · 00:51.185](docs/assets/transcript.png)
+
+**Readings · Compare face and voice**
+
+![Readings · Compare face and voice · 00:51.185](docs/assets/readings.png)
+
+</details>
 
 Interview footage from 60 Minutes, [Extended Interview: Anthropic CEO Dario Amodei](https://www.youtube.com/watch?v=drOg1MMECHI). The screenshots use **33:22–34:28** of a local copy with bilingual subtitles. **00:51.185** in the clip corresponds to **34:13.185** in that copy. The subtitles are part of the video. ParaCue generated the transcript, movement labels, and timeline locally.
 
