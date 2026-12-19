@@ -1,3 +1,5 @@
+<p align="center"><strong>简体中文</strong> | <a href="./README.en.md">English</a></p>
+
 <h1 align="center">
   <img src="docs/assets/paracue.svg" alt="ParaCue" width="100%">
 </h1>
