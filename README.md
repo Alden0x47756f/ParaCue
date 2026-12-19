@@ -1,21 +1,53 @@
-<p align="center"><strong>简体中文</strong> | <a href="./README.en.md">English</a></p>
-
-<h1 align="center">
-  <img src="docs/assets/paracue.svg" alt="ParaCue" width="100%">
-</h1>
+<h1 align="center">ParaCue</h1>
 
 <p align="center">
-  <a href="https://github.com/Alden0x47756f/ParaCue/releases/tag/v0.2.1"><strong>下载 Windows x64 便携版 0.2.1</strong></a> ·
-  <a href="#工作台实览">工作台实览</a> ·
-  <a href="docs/使用说明.md">使用说明</a> ·
-  <a href="#模型训练与评测">研究报告</a> ·
-  <a href="#从源码运行">从源码运行</a> ·
-  <a href="#本机接口">本机接口</a>
+  <strong>搜一句原话，回看说话时的语气、表情和动作。</strong><br>
+  Windows 访谈与会议分析工具，离线转写、区分发言人，无需 API 密钥。
 </p>
 
-受访者是听到问题就笑了，还是答到一半才笑？在 ParaCue 的「转写」里搜到那句回答，打开「反应过程」，把提问和回答连起来放一遍。点一下笑容记录，就能回到他笑起来的那一刻。
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows-11%20x64-0078D4?style=flat-square" alt="Windows 11 x64">
+  <a href="https://github.com/Alden0x47756f/ParaCue/releases/tag/v0.2.1"><img src="https://img.shields.io/badge/ParaCue-0.2.1-16835d?style=flat-square" alt="ParaCue 0.2.1"></a>
+  &nbsp; <strong>简体中文</strong> | <a href="./README.en.md">English</a> &nbsp;
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4c9ded?style=flat-square" alt="MIT"></a>
+</p>
 
-转写、区分发言人、识别表情和动作都能在 Windows 本机离线完成，无需 API 密钥。
+<p align="center">
+  <a href="#便携版下载"><strong>下载便携版</strong></a> ·
+  <a href="#功能">功能</a> ·
+  <a href="docs/使用说明.md">使用说明</a> ·
+  <a href="#模型训练与评测">研究报告</a> ·
+  <a href="#从源码构建">从源码构建</a> ·
+  <a href="https://github.com/Alden0x47756f/ParaCue/issues">反馈问题</a>
+</p>
+
+![AMI 设计会议的两个同步机位，右侧高亮发言人 2 的转写，下方对齐表情、嘴角动作、语音活动和能量](docs/assets/workbench.png)
+
+## 功能
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>转写与检索</strong><br>按发言人筛选，搜关键词跳回原片。听到识别错误，可以直接校订原话和发言人。</td>
+    <td width="50%" valign="top"><strong>问答回放</strong><br>连着播放提问和回答，点时间轴上的笑容，看看它出现在听题时还是回答中。</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>多人跟踪</strong><br>点画面中的人脸切换观察对象，分别查看每个人的表情曲线和动作记录。</td>
+    <td width="50%" valign="top"><strong>语音与表情</strong><br>在同一条时间轴上对照音高、能量和嘴角变化，听清哪句话前后出现了停顿。</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>肢体动作</strong><br>按人和动作筛选抱臂、手靠下巴等片段，点记录回看动作的起止过程。</td>
+    <td width="50%" valign="top"><strong>声画对照</strong><br>选取 0.5–30 秒，分别查看画面、声音和原话的情绪倾向，找出三者不一致的地方。</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>实时采集</strong><br>录制屏幕、摄像头或声音，边采集边分析。按 M 标记想回看的时刻。</td>
+    <td width="50%" valign="top"><strong>导出与批处理</strong><br>拖选时间范围，只导出这段的分析结果。也可以用命令行依次处理多个视频。</td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top"><strong>大模型复核（可选）</strong><br>选中一句话，附上前文和观测记录，写下想核对的问题。发送前可预览交给模型的全部内容。</td>
+  </tr>
+</table>
+
+[工作台实览](#工作台实览) · [数据与隐私](#数据与隐私) · [本机接口](#本机接口)
 
 ## 便携版下载
 
@@ -28,8 +60,6 @@
 ## 工作台实览
 
 拖入一段访谈，勾选「画面」「声音」「字幕」。想同时看两个人的表情，先选[「多人分别分析」](docs/使用说明.md#多人分别分析)，再点「开始分析」。分析跟着播放走，跳过的部分会在时间轴上留空。
-
-![AMI 设计会议的两个同步机位，右侧高亮发言人 2 的转写，下方对齐表情、嘴角动作、语音活动和能量](docs/assets/workbench.png)
 
 在这段会议录像里搜 `agenda`，点开 **“Okay, this is our agenda.”** 所在的那条转写。把播放头停在 **01:03.520**，分别点画面中的 F1 和 F2。「读数」会跟着换人，声音仍来自同一条会议混音。
 
@@ -80,11 +110,19 @@
 
 ## 数据与隐私
 
+<details>
+<summary>会话保存在本机。查看保存位置、保留设置和联网条件</summary>
+
 会话、缓存和媒体副本保存在 `data/`，个人设置保存在 `config/settings.json`。本机 HTTP 接口默认关闭。处理私人素材前，可在「设置 → 存储与联网」调整[保存策略](docs/使用说明.md#实时和隐私)。
 
 导入网页视频会访问来源网站。测试远程模型连接、提交复核或开启分段分析会向所选服务发出请求。提交复核前，点「预览发送内容」检查原话、问题和附带的观测记录。
 
+</details>
+
 ## 从源码构建
+
+<details>
+<summary>Windows 11 x64 · 查看环境要求、模型下载和 PowerShell 构建命令</summary>
 
 仓库包含桌面端、分析引擎和项目训练的小模型权重。第三方权重需另行下载。
 
@@ -125,6 +163,8 @@ uv pip install --python $py --no-deps "onnx==1.17.0"
 ```
 
 构建后，`ParaCue.exe` 和 `paracue-cli.exe` 都在项目根目录。请保留同目录下的引擎和模型，单独复制可执行文件无法运行。
+
+</details>
 
 ## 本机接口
 
