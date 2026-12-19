@@ -23,37 +23,35 @@
 
 **EmotionScope** 是一款在 Windows 本机运行的访谈与对话分析工具。搜到一句回答，就能跳回原片，听清开口前停了多久，看看笑容出现在提问时还是回答后。转写、说话人区分、表情和动作分析都能离线运行，无需 API Key。
 
-![EmotionScope 工作台，视频停在 00:26.500，右侧选中导演的回答，下方同步显示表情、嘴角动作、语音活动和能量](docs/assets/workbench.png)
-
-<p align="center"><sub>截图来自 0.2.0 工作台。访谈画面由 AI 生成，台词、曲线和读数均为演示数据。模型评测使用下文列出的数据集。</sub></p>
-
 ## 工作台实览
 
-把访谈拖进工作台，勾选「画面」「声音」「字幕」，点「开始分析」。以上图为例，在「转写」里搜索「旧报纸」，就能找到导演的回答。
+![AMI 设计会议的两个同步机位，右侧高亮发言人 2 的转写，下方对齐表情、嘴角动作、语音活动和能量](docs/assets/workbench.png)
+
+**“Okay, this is our agenda.”** 在「转写」里搜索 `agenda`，点击这句就能回到会议开场。把播放头停在 **01:03.520**，切换画面中的 F1 和 F2，右侧「读数」会跟着换人，底部的声音仍来自同一条会议混音。
 
 <table>
   <tr>
-    <th width="50%"><a href="docs/使用说明.md#反应过程">反应过程</a></th>
-    <th width="50%"><a href="docs/使用说明.md#声画对照">声画对照</a></th>
+    <th width="50%">左侧 F1 · 有笑容 87%</th>
+    <th width="50%">右侧 F2 · 嘴角上扬 94%</th>
   </tr>
   <tr>
-    <td>主持人问完 <strong>1.2 秒</strong>后，导演开始回答。点「峰值」跳到 00:26.500，展开读数就能对照她此前独自说话时的音高。</td>
-    <td>选中这 <strong>4.3 秒</strong>，展开「分路读数」。单看这句台词，模型判断偏中性。加入声音与画面后，整段倾向偏正向。</td>
-  </tr>
-  <tr>
-    <td valign="top"><a href="docs/assets/reaction.png"><img src="docs/assets/reaction.png" width="100%" alt="问答详情，含起点、峰值、回到常态和个人参照"></a></td>
-    <td valign="top"><a href="docs/assets/contrast.png"><img src="docs/assets/contrast.png" width="100%" alt="声画对照，显示各分支的三类分数及等权结果"></a></td>
+    <td valign="top"><a href="docs/assets/reaction.png"><img src="docs/assets/reaction.png" width="100%" alt="F1 的读数面板，愉快分数为 81.5%"></a></td>
+    <td valign="top"><a href="docs/assets/contrast.png"><img src="docs/assets/contrast.png" width="100%" alt="F2 的读数面板，愉快分数为 32.1%"></a></td>
   </tr>
 </table>
 
-**核对原话**时，可以把「为什么留下了那段空镜头？」作为前文，再单独写下想核实的问题。大模型复核可选，发送前能预览所选材料。界面中的「测谎模式（Beta）」用于整理复核线索，表情、停顿和模型评分都不能证明一个人是否说谎。
+两人都有嘴角上扬的迹象，模型给出的「愉快」分数却相差近 50 个百分点。读数面板显示当前位置的分数，主图时间轴开启了平滑。要看笑容持续了多久，可以把整句话选出来。
 
 <details>
-<summary>查看大模型复核页面</summary>
+<summary>查看这 6.3 秒内的两次笑容和前后对照</summary>
 
-![复核页面将视频中的陈述、前文、手写问题和准备发送的观测分开显示](docs/assets/review.png)
+选中 **00:57.920–01:04.224**，在「本地观察」中选择 F1。工作台标出了两次笑容，第一次持续 401 毫秒，第二次从 00:59.600 开始，持续约 4 秒。右侧可以对照这句话之前、期间和之后的表情分数及全音轨音高。
+
+![本地观察页面，左下列出两次笑容的起点和持续时间，右侧对照选段前后的读数](docs/assets/review.png)
 
 </details>
+
+> **素材与方法** · AMI Consortium 的 [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。取自[情景式设计会议 ES2004a](https://groups.inf.ed.ac.uk/ami/download/) 原片 00:30–03:00，裁切并排展示 Closeup4 和 Closeup1，配同步的 Mix-Headset 混音。截图时间从片段开头算起。转写、曲线和动作均由本地模型生成，未经人工修正，不能据此确定参与者的内心感受。
 
 按 `M` 标记当前位置，滚轮缩放时间轴，拖选一段可以对照或导出。桌面分析跟随播放，暂停时会停下，快进跳过的部分会留空。连续处理多个文件可用[命令行批处理](docs/使用说明.md#命令行批处理)。
 
@@ -166,6 +164,6 @@ uv pip install --python $py --no-deps "onnx==1.17.0"
 
 ## 许可证
 
-EmotionScope 的源代码和文档采用 [MIT 许可证](LICENSE)。模型权重、训练数据和第三方组件不在这份授权范围内。
+EmotionScope 的源代码和文档采用 [MIT 许可证](LICENSE)。截图中的 AMI 录像画面、模型权重、训练数据和第三方组件不在这份授权范围内。
 
 Py-Feat 的代码和预训练权重适用不同条款。项目使用的 `face_multitask_v28.safetensors` 标注为非商业研究用途。各模型的来源和许可见[模型清单](models/manifest.json)。
