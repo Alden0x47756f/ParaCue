@@ -1,4 +1,6 @@
-<h1 align="center">ParaCue</h1>
+<h1 align="center">
+  <img src="docs/assets/paracue-wordmark.svg" alt="ParaCue" width="600">
+</h1>
 
 <p align="center">
   <strong>帮助你分析人物说话时的表情、语气和动作。</strong><br>

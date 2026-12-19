@@ -1,4 +1,6 @@
-<h1 align="center">ParaCue</h1>
+<h1 align="center">
+  <img src="docs/assets/paracue-wordmark.svg" alt="ParaCue" width="600">
+</h1>
 
 <p align="center">
   <strong>Analyze facial expressions, tone of voice, and gestures as people speak.</strong><br>
