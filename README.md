@@ -1,42 +1,118 @@
-# EmotionScope
+<h1 align="center">
+  <img src="docs/assets/emotionscope.svg" alt="EmotionScope" width="100%">
+</h1>
 
-EmotionScope 是一款 Windows 桌面应用，用来回看访谈、对话和录屏。它把台词、说话人、面部动作和声音变化放在同一条时间轴上。比如，你可以搜到一句回答，点回原片，听一听对方开口前停了多久，再看看说到一半时画面里发生了什么。
+<p align="center"><strong>在同一条时间轴上回看原话、语气和动作</strong></p>
 
-**0.2.0**（Windows 11 x64）
+<p align="center">
+  <a href="#工作台实览"><strong>工作台实览</strong></a> ·
+  <a href="#核心改进">核心改进</a> ·
+  <a href="#模型训练与评测"><strong>模型训练与评测</strong></a> ·
+  <a href="#从源码运行">从源码运行</a> ·
+  <a href="docs/使用说明.md">使用说明</a> ·
+  <a href="#本机接口">开发者接口</a>
+</p>
 
-[使用说明](docs/使用说明.md)　[从源码运行](#从源码运行)　[本机接口](#本机接口)
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows_11-x64-235b9d?style=flat-square" alt="Windows 11 x64">
+  <a href="desktop/package.json"><img src="https://img.shields.io/badge/version-0.2.0-126b5c?style=flat-square" alt="版本 0.2.0"></a>
+  <img src="https://img.shields.io/badge/Tauri_2-Svelte_5-485768?style=flat-square" alt="Tauri 2 和 Svelte 5">
+  <a href="engine/pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-346e87?style=flat-square" alt="Python 3.12"></a>
+  <a href="#许可证"><img src="https://img.shields.io/badge/code-MIT-126b5c?style=flat-square" alt="源码采用 MIT 许可证"></a>
+</p>
 
-## 回看一段对话
+**EmotionScope** 是一款在 Windows 本机运行的访谈与对话分析工具。搜到一句回答，就能跳回原片，听清开口前停了多久，看看笑容出现在提问时还是回答后。转写、说话人区分、表情和动作分析都能离线运行，无需 API Key。
 
-1. 把视频拖到工作台，勾选「画面」「声音」「字幕」。需要看手部动作时，再打开「肢体动作」。
-2. 在「转写」里搜索原话，核对发言人。点「变化」里的时间可以回到对应画面，按 `M` 留下标记。
-3. 打开「反应」，对照提问前、回答中和回答后的表现。多人访谈里，先确认画面中的人与发言人是否一致。
+![EmotionScope 工作台，视频停在 00:26.500，右侧选中导演的回答，下方同步显示表情、嘴角动作、语音活动和能量](docs/assets/workbench.png)
 
-桌面端跟着播放进度分析。暂停时分析也会停下，快进跳过的部分会留空。要连续处理多个文件，可以用[命令行批处理](docs/使用说明.md#命令行批处理)。
+<p align="center"><sub>截图来自 0.2.0 工作台。访谈画面由 AI 生成，台词、曲线和读数均为演示数据。模型评测使用下文列出的数据集。</sub></p>
 
-也可以导入录音、图片或网页视频，或选定一个窗口再框出要观察的区域。
+## 工作台实览
 
-## 复核原话
+把访谈拖进工作台，勾选「画面」「声音」「字幕」，点「开始分析」。以上图为例，在「转写」里搜索「旧报纸」，就能找到导演的回答。
 
-在「测谎模式（Beta）」中选择一段对话，先看本地记录。需要进一步核对时，可以在「大模型复核」里写下问题，例如「他有没有给出具体日期？请引用原话」。有前文时还可以单独引用，手写问题与视频台词分开显示。
+<table>
+  <tr>
+    <th width="50%"><a href="docs/使用说明.md#反应过程">反应过程</a></th>
+    <th width="50%"><a href="docs/使用说明.md#声画对照">声画对照</a></th>
+  </tr>
+  <tr>
+    <td>主持人问完 <strong>1.2 秒</strong>后，导演开始回答。点「峰值」跳到 00:26.500，展开读数就能对照她此前独自说话时的音高。</td>
+    <td>选中这 <strong>4.3 秒</strong>，展开「分路读数」。单看这句台词，模型判断偏中性。加入声音与画面后，整段倾向偏正向。</td>
+  </tr>
+  <tr>
+    <td valign="top"><a href="docs/assets/reaction.png"><img src="docs/assets/reaction.png" width="100%" alt="问答详情，含起点、峰值、回到常态和个人参照"></a></td>
+    <td valign="top"><a href="docs/assets/contrast.png"><img src="docs/assets/contrast.png" width="100%" alt="声画对照，显示各分支的三类分数及等权结果"></a></td>
+  </tr>
+</table>
 
-选择「预览发送内容」可以先检查材料，也可以点「直接发送」交给当前模型。复核结果中的分数是模型对所选材料的判断。停顿、目光变化或一次微笑都可能有多种解释，不能据此判断一个人是否说谎。
+**核对原话**时，可以把「为什么留下了那段空镜头？」作为前文，再单独写下想核实的问题。大模型复核可选，发送前能预览所选材料。界面中的「测谎模式（Beta）」用于整理复核线索，表情、停顿和模型评分都不能证明一个人是否说谎。
 
-## 哪些数据会离开电脑
+<details>
+<summary>查看大模型复核页面</summary>
 
-本地文件分析和转写可以离线运行，无需大模型或 API Key。会话记录、缓存和媒体副本保存在 `data/`，个人设置保存在 `config/settings.json`。本机 HTTP 接口默认关闭。
+![复核页面将视频中的陈述、前文、手写问题和准备发送的观测分开显示](docs/assets/review.png)
 
-导入网页视频会访问对应网站。配置远程模型后，测试连接会向服务商发出请求，发送分析或复核时，所选服务会收到本次提交的材料。处理私人访谈时，可以先在预览里核对原话、问题和附带的观测记录。
+</details>
+
+按 `M` 标记当前位置，滚轮缩放时间轴，拖选一段可以对照或导出。桌面分析跟随播放，暂停时会停下，快进跳过的部分会留空。连续处理多个文件可用[命令行批处理](docs/使用说明.md#命令行批处理)。
+
+## 核心改进
+
+| 回看时的问题 | EmotionScope 的做法 |
+| --- | --- |
+| 刚才的表情变化只出现了一帧吗？ | [Conv16](engine/src/emotionscope/vision/temporal.py) 读取同一张脸最近最多 4 秒的变化。可以切回 Py-Feat 单帧分数，逐帧核对转折。 |
+| 这个人这次回答得比平时慢吗？ | [问答分析](engine/src/emotionscope/analysis/responses.py)在提问前固定个人参照，只用同一连续段内此前最多 5 分钟的记录。重叠讲话单列，样本不足时显示正在积累参照。 |
+| 镜头里笑的人正在说话吗？ | 每帧最多跟踪 4 张脸。人脸与发言人独立编号，可以[分时段校订对应关系](docs/使用说明.md#多人分别分析)。归属不清时，[声画对照](engine/src/emotionscope/analysis/alignment.py)分开显示各路证据。 |
+| 托腮几秒会记成多少次动作？ | [时序融合](engine/src/emotionscope/vision/posture.py)结合手、脸和上肢的连续位置，把持续动作合为一条记录并更新结束时间。肢体分析按需开启，动作不参与整段倾向打分。 |
+
+## 模型训练与评测
+
+### 用连续画面识别表情
+
+保持 Py-Feat 权重不变，用它的输出训练了一个只有 **1,046 个参数**的时序卷积分类器。它把表情分数、20 个面部动作单元、效价和唤醒度合成 29 维输入，只用当前和过去的画面。下表比较六类表情的宏 F1，每类权重相同。
+
+| 测试集 | Py-Feat 逐帧投票 | 线性统计模型 | Conv16 | 相对投票提升 |
+| --- | ---: | ---: | ---: | ---: |
+| CREMA-D · 留出 14 人，1,073 段 | 56.71% | 65.03% | **65.97%** | **+9.27 个百分点** |
+| RAVDESS · 跨库 24 人，1,055 段 | 61.57% | **74.77%** | 74.23% | **+12.67 个百分点** |
+
+提升按未舍入的分数计算。两套数据都是表演视频。Conv16 在两套数据上都优于投票，和只看均值、标准差的线性模型各有胜负。
+
+### 把声音和原话加回来
+
+在 CH-SIMS v2(s) 的同一批 **715 段中文视频**上，任务是判断整段表达偏负向、中性还是正向。从 Py-Feat 逐帧投票到默认的声画等权，宏 F1 从 **39.70% 升至 57.06%**，多判对 **154 段**。单看加入声音和自动转写这一步，相对视觉融合 V1 改对了 78 段，也改错了 26 段。
+
+![CH-SIMS v2(s) 的五种方法对比。宏 F1 依次为 39.70%、48.30%、51.09%、57.06%、57.85%。默认等权判对 428 段，按语气加权判对 437 段。](docs/assets/fusion.svg)
+
+与逐帧投票相比，等权融合多认出了 126 段负向表达，代价是中性召回率从 **91.15% 降至 55.75%**。可选的「按语气加权」让宏 F1 再提高 0.79 个百分点。这批视频中有 44 段单看画面偏正向，结合整段内容却偏中性或负向。两种融合策略都只判对其中 22 段。
+
+### 动作检测与推理速度
+
+- **手部靠近脸部**　IFADV 和 AMI 的 18 场自然对话里，时序融合与连续确认让事件 F1 从 **24.8% 提高到 47.5%**。73 次标注动作命中 52 次，146 条提示中还有 94 条未匹配，适合用来筛选回看位置。
+- **多人跟踪**　把 SFace 计算图中的量化与反量化操作显式展开后，在 RTX 5080 上，单张人脸的特征提取延迟中位数从 **101.521 ms 降到 2.067 ms**。计时只覆盖这一步，未计入视频解码与人脸检测。
+
+[查看训练方法、置信区间和失败案例 →](docs/evaluation.md)　[获取混淆矩阵和事件计数 →](docs/evaluation.json)
+
+## 数据与隐私
+
+本地会话、缓存和媒体副本保存在 `data/`，个人设置保存在 `config/settings.json`。本机 HTTP 接口默认关闭。可在「设置 → 存储与联网」调整[保存策略](docs/使用说明.md#实时和隐私)。
+
+导入网页视频会访问对应网站。测试远程模型连接、发送复核或开启分段分析会向所选服务发出请求。使用私人材料前，可在「预览发送内容」里检查原话、问题和附带观测。
 
 ## 从源码运行
 
-仓库提供源码。桌面程序、Python 环境和 `models/` 下的第三方模型文件需要在本机准备。已有完整开发环境时，直接运行项目根目录的 `EmotionScope.exe`。
+仓库包含桌面端、分析引擎和项目训练的小模型权重。首次运行需要在本机安装依赖、下载第三方权重并构建桌面程序。已有完整开发环境时，直接运行项目根目录的 `EmotionScope.exe`。
 
-以下命令在项目根目录的 PowerShell 中执行。需要 Python 3.12、uv、Node.js 22、pnpm、Rust MSVC、Visual Studio C++ 构建工具、Windows SDK、WebView2 和 FFmpeg。请确认 `ffmpeg` 在 PATH 中。使用 NVIDIA 加速还需要兼容的显卡驱动。
+在 Windows 11 x64 上准备 Git、Python 3.12、uv、Node.js 22、pnpm、Rust MSVC、Visual Studio C++ 构建工具、Windows SDK、WebView2 和 FFmpeg。请确认 `ffmpeg` 在 PATH 中。使用 NVIDIA 加速还需要兼容的显卡驱动。
 
-### 1. 安装依赖
+### 1. 获取源码并安装依赖
+
+在 PowerShell 中执行。已有本地仓库时，从项目根目录的 `uv sync` 开始。
 
 ```powershell
+git clone https://github.com/Alden0x47756f/EmotionScope.git
+Set-Location EmotionScope
 uv sync --project engine --locked
 pnpm --dir desktop install --frozen-lockfile
 $py = ".\engine\.venv\Scripts\python.exe"
@@ -68,11 +144,14 @@ uv pip install --python $py --no-deps "onnx==1.17.0"
 
 ## 本机接口
 
+[命令行批处理](docs/使用说明.md#命令行批处理)可以在授权目录内按顺序分析视频，无需开启 HTTP。用 `.\EmotionScope.exe --headless` 可[隐藏主窗口启动](docs/使用说明.md#后台启动)。
+
 - [输出主题](docs/modules.md)和[事件结构](docs/event.schema.json)说明各项读数、时间范围和字段含义。
 - [HTTP 接口](docs/openapi.json)及 [Python 只读示例](examples/read_turns.py)展示如何读取已授权的会话。
 - [示例事件](tests/fixtures/session.jsonl)可用于查看数据格式。
 
-## 代码目录
+<details>
+<summary>代码目录</summary>
 
 | 路径 | 内容 |
 | --- | --- |
@@ -82,6 +161,8 @@ uv pip install --python $py --no-deps "onnx==1.17.0"
 | `config/`、`models/` | 默认设置、第三方模型来源、校验值和许可说明 |
 | `tools/` | 构建、模型准备、校验和测试脚本 |
 | `engine/tests/`、`desktop/e2e/`、`tests/` | 引擎测试、桌面交互测试和示例数据 |
+
+</details>
 
 ## 许可证
 

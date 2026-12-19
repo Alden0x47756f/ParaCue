@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="160" viewBox="0 0 1000 160" role="img" aria-labelledby="title">
+  <title id="title">EmotionScope</title>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".25">
+      <stop stop-color="#133437"/>
+      <stop offset=".48" stop-color="#131f27"/>
+      <stop offset="1" stop-color="#1e2b38"/>
+    </linearGradient>
+    <linearGradient id="wave">
+      <stop stop-color="#81ded1" stop-opacity=".25"/>
+      <stop offset=".45" stop-color="#92ecd6"/>
+      <stop offset="1" stop-color="#92ecd6" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="fill" x2="0" y2="1">
+      <stop stop-color="#80e6cf" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#80e6cf" stop-opacity="0"/>
+    </linearGradient>
+    <path id="curve" d="M762 98 C803 98 795 73 823 73 S859 111 894 57 S940 90 964 80 S989 67 1000 69"/>
+  </defs>
+  <rect width="1000" height="160" rx="20" fill="url(#paper)"/>
+  <g stroke="#c4e7e9" stroke-opacity=".08">
+    <path d="M0 40H233M0 80H254M0 120H233M768 40H1000M758 80H1000M768 120H1000"/>
+    <path d="M47 0V160M97 0V160M147 0V160M197 0V160M803 0V160M853 0V160M903 0V160M953 0V160"/>
+  </g>
+  <path d="M2 74v12M7 69.5v21M12 72.5v15M17 76v8M22 75.5v9M27 73v14M32 66v28M37 57v46M42 65.5v29M47 75v10M52 77v6M57 72.5v15M62 64v32M67 57.5v45M72 69v22M77 73v14M82 68.5v23M87 59v42M92 48v64M97 37v86M102 46v68M107 56.5v47M112 64.5v31M117 66.5v27M122 60v40M127 52v56M132 63v34M137 70v20M142 72.5v15M147 76v8M152 74.5v11M157 72.5v15M162 68v24M167 57v46M172 45v70M177 53v54M182 64.5v31M187 70v20M192 74v12M197 75.5v9M202 72.5v15M207 75.5v9M212 77v6M217 77.5v5M222 76v8M227 75v10M232 77v6M237 78v4M242 78.5v3" fill="none" stroke="url(#wave)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M762 98 C803 98 795 73 823 73 S859 111 894 57 S940 90 964 80 S989 67 1000 69 V139H762Z" fill="url(#fill)"/>
+  <use href="#curve" fill="none" stroke="#89e5d0" stroke-width="2.8"/>
+  <path d="M762 109 C795 109 790 83 814 89 S848 130 882 101 S919 74 945 99 S979 103 1000 99" fill="none" stroke="#ffbc69" stroke-width="2.6"/>
+  <path d="M894 21V138" stroke="#cfefeb" stroke-dasharray="3 4" opacity=".65"/>
+  <circle cx="894" cy="57" r="5.5" fill="#92ecd6" stroke="#193235" stroke-width="2"/>
+  <!-- The workbench mark, in the same 32-unit coordinate system as desktop/src/mark.svg. -->
+  <g transform="translate(260 39) scale(2.56)">
+    <rect width="32" height="32" rx="9" fill="#142129" stroke="#668d8d" stroke-width=".5"/>
+    <g fill="none" stroke="#f8fbfc" stroke-width="3" stroke-linecap="round">
+      <path d="M5.5 11.5V9a3.5 3.5 0 0 1 3.5-3.5h2.5"/>
+      <path d="M26.5 20.5V23a3.5 3.5 0 0 1-3.5 3.5h-2.5" stroke="#90ebd4"/>
+      <path d="M10.5 19c3.2 3.4 8.3 3.3 11-1"/>
+      <path d="M18.5 12.5q1.7-1.7 3.5 0" stroke-width="2.5"/>
+    </g>
+    <circle cx="12" cy="13" r="1.95" fill="#f8fbfc"/>
+  </g>
+  <text x="360" y="101" fill="#f8fbfc" font-family="Segoe UI, Arial, sans-serif" font-size="59" font-weight="700" letter-spacing="-2" textLength="377" lengthAdjust="spacingAndGlyphs">EmotionScope</text>
+</svg>

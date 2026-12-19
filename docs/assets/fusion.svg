@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="337" viewBox="0 0 980 337" role="img" aria-labelledby="title desc">
+  <title id="title">CH-SIMS v2(s) 同一批 715 段中文视频的三分类结果</title>
+  <desc id="desc">从逐帧投票到声画等权，宏 F1 从 39.70% 提高至 57.06%，中性召回率从 91.15% 降至 55.75%。条形长度对应 0 到 100%。</desc>
+  <rect x="1" y="1" width="978" height="335" rx="16" fill="#fafcfd" stroke="#dfe6ed"/>
+  <path d="M24 58H956M24 114H956M24 168H956" stroke="#dce4ea"/>
+  <rect x="10" y="222" width="960" height="54" rx="8" fill="#dff4ed"/>
+  <g font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="20" fill="#243b4b" style="font-variant-numeric:tabular-nums">
+  <g font-size="18" font-weight="600" fill="#435a68">
+    <text x="24" y="37">方法</text>
+    <text x="200" y="37">宏 F1</text>
+    <text x="566" y="37" text-anchor="end" font-size="16" font-weight="400">0 – 100%</text>
+    <g text-anchor="end">
+      <text x="692" y="37">负向召回率</text>
+      <text x="827" y="37">中性召回率</text>
+      <text x="954" y="37">判对段数</text>
+    </g>
+  </g>
+  <g transform="translate(0 87)">
+    <text x="24" y="6">Py-Feat 投票</text>
+    <rect x="200" y="-9" width="366" height="18" rx="5" fill="#e8edf2"/>
+    <rect x="200" y="-9" width="145.3" height="18" rx="5" fill="#8295ab"/>
+    <text x="360" y="6" font-weight="700">39.70%</text>
+    <g text-anchor="end">
+      <text x="692" y="6">22.38%</text>
+      <text x="827" y="6">91.15%</text>
+      <text x="954" y="6">274</text>
+    </g>
+  </g>
+  <g transform="translate(0 141)">
+    <text x="24" y="6">Conv16 投票</text>
+    <rect x="200" y="-9" width="366" height="18" rx="5" fill="#e8edf2"/>
+    <rect x="200" y="-9" width="176.8" height="18" rx="5" fill="#6689ab"/>
+    <text x="392" y="6" font-weight="700">48.30%</text>
+    <g text-anchor="end">
+      <text x="692" y="6">51.16%</text>
+      <text x="827" y="6">80.53%</text>
+      <text x="954" y="6">352</text>
+    </g>
+  </g>
+  <g transform="translate(0 195)">
+    <text x="24" y="6">视觉融合 V1</text>
+    <rect x="200" y="-9" width="366" height="18" rx="5" fill="#e8edf2"/>
+    <rect x="200" y="-9" width="187.0" height="18" rx="5" fill="#477694"/>
+    <text x="402" y="6" font-weight="700">51.09%</text>
+    <g text-anchor="end">
+      <text x="692" y="6">42.44%</text>
+      <text x="827" y="6">60.18%</text>
+      <text x="954" y="6">376</text>
+    </g>
+  </g>
+  <g transform="translate(0 249)" font-weight="700" fill="#074b41">
+    <text x="24" y="6">声画等权</text>
+    <rect x="200" y="-9" width="366" height="18" rx="5" fill="#cee9e1"/>
+    <rect x="200" y="-9" width="208.8" height="18" rx="5" fill="#087963"/>
+    <text x="424" y="6" font-weight="700">57.06%</text>
+    <g text-anchor="end">
+      <text x="692" y="6">59.01%</text>
+      <text x="827" y="6">55.75%</text>
+      <text x="954" y="6">428</text>
+    </g>
+  </g>
+  <g transform="translate(0 303)">
+    <text x="24" y="6">按语气加权</text>
+    <rect x="200" y="-9" width="366" height="18" rx="5" fill="#e8edf2"/>
+    <rect x="200" y="-9" width="211.7" height="18" rx="5" fill="#4d988c"/>
+    <text x="427" y="6" font-weight="700">57.85%</text>
+    <g text-anchor="end">
+      <text x="692" y="6">64.53%</text>
+      <text x="827" y="6">53.98%</text>
+      <text x="954" y="6">437</text>
+    </g>
+  </g>
+  </g>
+</svg>
