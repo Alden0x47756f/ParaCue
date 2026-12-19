@@ -1,12 +1,13 @@
 """Generate offline protocol references without starting a server."""
 
 import json
-import sys
-import subprocess
 import shutil
-from emotionscope.api import make_app
+import subprocess
+import sys
+
 from emotionscope.access import Tokens
-from emotionscope.contracts import SignalEvent, Payloads, manifests
+from emotionscope.api import make_app
+from emotionscope.contracts import Payloads, SignalEvent, manifests
 from emotionscope.settings import ROOT
 
 DOCS = ROOT / "docs"
@@ -22,7 +23,60 @@ def write(path, obj):
         if path.read_text("utf8") != content:
             raise SystemExit(f"Schema drift: {path.name}")
     else:
-        path.write_text(content, encoding="utf8")
+        path.write_text(
+            content, encoding="utf8", newline="\n" if path.suffix == ".md" else None
+        )
+
+
+def module_reference() -> str:
+    intro = """# ParaCue 输出主题
+
+[命令行批处理](使用说明.md#命令行批处理) · [事件结构](event.schema.json) · [HTTP 接口](openapi.json) · [全部主题](#主题与字段)
+
+说这句话时，嘴角有没有上扬？用 `speech.text` 找到原话的起止时间，再查同一连续段内与它重叠的 `face.action`，筛选 `data.kind` 为 `mouth_corner_raise` 的记录。动作的 `track_id` 指向人脸，转写的 `data.speaker_id` 标记发言人。多人同框时，先[核对发言人和人脸](使用说明.md#校订一句话)。
+
+## 选择输出
+
+[授予命令行权限](使用说明.md#命令行批处理)后，用 `--channels` 选输入通道，用 `--modules` 选要写进结果的主题。多个值用英文逗号分隔。
+
+| 要查的内容 | `--channels` | `--modules` |
+| --- | --- | --- |
+| 表情分数和动作单元 | `visual` | `face.box,face.expression,face.au` |
+| 哪句话里出现了眨眼、点头或嘴角上扬 | `visual,audio` | `face.box,face.action,audio.vad,speech.text` |
+| 托腮持续了多久，手臂移动有多快 | `visual` | `face.box,body.action,body.motion` |
+| 说话时的音高、能量和停顿 | `audio` | `audio.vad,audio.prosody` |
+
+表情分类和动作单元需要 Py-Feat。批处理要保存字幕，还需授予「转写」权限并加上 `--save-transcript`。
+
+## 按时间读取事件
+
+转写从草稿变成定稿、动作持续时间延长时，程序会修订已有记录。直接数输出行会重复计数。
+
+1. **合并修订。** 按 `session_id` 和 `event_id` 分组，保留 `rev` 最大的一条。修订号相同时取 `seq` 较大的一条。
+2. **检查状态。** `status` 为 `ok` 时读 `data`。遇到 `unavailable`、`ambiguous`、`gap` 或 `warming_up` 时读 `reason`，例如 `face_lost` 表示人脸跟踪中断。
+3. **定位时间。** 用 `segment_id` 区分连续段。`start_ms` 和 `end_ms` 从原片起点开始计时，单位为毫秒。区间包含起点，排除终点。两者相同表示点事件，查询快照时按[点值有效期](#主题与字段)取值。
+
+仓库的 `tests/fixtures/session.jsonl` 里有两条转写记录，事件编号都是 `e3`。第 1 版只识别出“我想”。保留第 2 版后，把这句完整的转写与嘴角上扬事件 `e2` 放到同一条时间轴上看。
+
+| 事件 | 开始（ms） | 结束（ms） | 12,400 ms 快照 | 12,540 ms 快照 |
+| --- | ---: | ---: | --- | --- |
+| `e3` 转写，第 2 版 | 11,500 | 12,800 | 我想再看一遍。 | 我想再看一遍。 |
+| `e2` 嘴角上扬 | 12,280 | 12,540 | 到达峰值 | 动作已结束 |
+
+## 主题与字段
+
+表里的字段都在事件的 `data` 内。`any` 表示输入可来自任一通道，`manual` 表示人工添加。点值有效期为 0 ms 时，只在采样时刻命中。区间事件按自身的起止时间查询。
+
+| 主题 | 读数 | 必需输入 | 字段 | 点值有效期 |
+| --- | --- | --- | --- | ---: |
+"""
+    rows = []
+    for name, desc in manifests().items():
+        fields = "、".join(f"`{field}`" for field in desc["fields"])
+        rows.append(
+            f"| `{name}` | {desc['label']} | `{desc['input']}` | {fields} | {desc['ttl_ms']} ms |"
+        )
+    return intro + "\n".join(rows) + "\n"
 
 
 if __name__ == "__main__":
@@ -50,29 +104,7 @@ if __name__ == "__main__":
     spec["security"] = [{"Bearer": []}]
     spec["servers"] = [{"url": "http://127.0.0.1:18765"}]
     write(DOCS / "openapi.json", spec)
-    text = [
-        "# ParaCue 输出主题",
-        "",
-        "时间使用源媒体毫秒。区间为左闭右开。点事件的起止相同。按同一会话内的事件 ID 保留最新修订。",
-        "",
-        "| 主题 | 读数 | 必需输入 | 字段 | 点值有效期 |",
-        "|---|---|---|---|---|",
-    ]
-    for name, desc in manifests().items():
-        text.append(
-            "| "
-            + " | ".join(
-                [
-                    "\x60" + name + "\x60",
-                    desc["label"],
-                    desc["input"],
-                    "、".join(desc["fields"]),
-                    str(desc["ttl_ms"]) + " ms",
-                ]
-            )
-            + " |"
-        )
-    write(DOCS / "modules.md", "\n".join(text) + "\n")
+    write(DOCS / "modules.md", module_reference())
     basic = SignalEvent.model_json_schema()
     basic["properties"]["topic"]["enum"] = list(Payloads)
     result = subprocess.run(
