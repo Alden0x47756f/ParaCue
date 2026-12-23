@@ -23,7 +23,9 @@
   <a href="https://github.com/Alden0x47756f/ParaCue/issues">Report an issue</a>
 </p>
 
-![ParaCue at 00:51.185 with the face mesh, movement log, and speech timeline](docs/assets/workbench.png)
+https://github.com/user-attachments/assets/17c8703e-bdd3-4dbb-adb1-a11f2e8bf11a
+
+50-second trailer · [Download in 4K](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue_EN_16x9_4K60.mp4) · Videos by [Coverr](https://coverr.co/license)
 
 ## Portable download
 
@@ -58,6 +60,8 @@ AI agents can use the built-in CLI to analyze files in batches. Structured JSON 
 [Workbench screenshots](#workbench-screenshots) · [Data and privacy](#data-and-privacy) · [Local interfaces](#local-interfaces)
 
 ## Workbench screenshots
+
+![ParaCue at 00:51.185 with the face mesh, movement log, and speech timeline](docs/assets/workbench.png)
 
 <table>
   <tr>
