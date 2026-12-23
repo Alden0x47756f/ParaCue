@@ -25,7 +25,7 @@
 
 https://github.com/user-attachments/assets/17c8703e-bdd3-4dbb-adb1-a11f2e8bf11a
 
-英文宣传片 · 50 秒 · [下载 4K 原片](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue_EN_16x9_4K60.mp4) · Videos by [Coverr](https://coverr.co/license)
+功能展示[4K 原片](https://github.com/Alden0x47756f/ParaCue/releases/download/v0.2.1/ParaCue_EN_16x9_4K60.mp4) · Videos by [Coverr](https://coverr.co/license)
 
 ## 便携版下载
 
