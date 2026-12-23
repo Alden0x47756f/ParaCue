@@ -18,7 +18,7 @@
   <a href="#便携版下载"><strong>下载便携版</strong></a> ·
   <a href="#功能">功能</a> ·
   <a href="docs/使用说明.md">使用说明</a> ·
-  <a href="#模型训练与评测">研究报告</a> ·
+  <a href="#模型训练报告">研究报告</a> ·
   <a href="#从源码构建">从源码构建</a> ·
   <a href="https://github.com/Alden0x47756f/ParaCue/issues">反馈问题</a>
 </p>

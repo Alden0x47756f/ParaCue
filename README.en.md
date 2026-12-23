@@ -18,7 +18,7 @@
   <a href="#portable-download"><strong>Download portable version</strong></a> ·
   <a href="#features">Features</a> ·
   <a href="docs/使用说明.md">Guide (Chinese)</a> ·
-  <a href="#model-training-and-evaluation">Research</a> ·
+  <a href="#model-training-reports">Research</a> ·
   <a href="#build-from-source">Build from source</a> ·
   <a href="https://github.com/Alden0x47756f/ParaCue/issues">Report an issue</a>
 </p>
@@ -76,7 +76,7 @@ AI agents can use the built-in CLI to analyze files in batches. Structured JSON 
   </tr>
 </table>
 
-## Model training and evaluation
+## Model training and applications
 
 ### When should I use “By tone”?
 
@@ -84,11 +84,11 @@ A speaker might smile while sounding annoyed, or keep a calm expression even as 
 
 In [**Audio and video**](docs/使用说明.md#声画对照), ParaCue gives equal weight to facial expressions (50%) and the voice and transcript combined (50%). With **By tone** enabled, ParaCue checks whether the voice and transcript together suggest negative sentiment while the face suggests otherwise. If it also detects an angry or sad tone for enough of the clip, the weight shifts to 72% for the voice and transcript and 28% for facial expressions. Otherwise, the default weights stay in place.
 
-### Model training reports (in Chinese)
+### Model training reports
 
-- [Facial Expression Recognition and Multimodal Sentiment Analysis](docs/面部表情识别与多模态情绪倾向分析.md)<br>
+- [Facial Expression Recognition and Multimodal Sentiment Analysis](docs/facial-expression-recognition-and-multimodal-sentiment-analysis.md)<br>
   Compared with frame-by-frame Py-Feat voting, Conv16 raised macro F1 for expression recognition on CREMA-D from **56.71% to 65.97%**. Giving equal weight to facial expressions and the combined audio and transcript raised macro F1 for sentiment classification on CH-SIMS v2(s) from **39.70% to 57.06%**.
-- [Question–Answer Matching and Reaction Localization in Conversations](docs/对话中的问答匹配与反应定位.md)<br>
+- [Question–Answer Matching and Reaction Localization in Conversations](docs/question-answer-matching-and-reaction-localization-in-conversations.md)<br>
   On manual transcripts of 20 AMI meetings, the model improved question–answer matching F1 from **16.92% to 26.00%** and reduced false matches per hour from **22.42 to 7.56** compared with the original rules.
 
 [Evaluation summary](docs/evaluation.md) | [Confusion matrices and event counts](docs/evaluation.json) | [Recalculate the main scores](docs/evaluation.md#复算首页数字)
