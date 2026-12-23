@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>帮助你分析人物说话时的表情、语气和动作。</strong><br>
-  Windows 图片、视频与语音情绪分析工具，支持离线转写、区分发言人。
+  在 Windows 上离线转写、区分发言人，或用 Android 手机实时查看表情和语气。
 </p>
 
 <p align="center">
@@ -15,7 +15,8 @@
 </p>
 
 <p align="center">
-  <a href="#便携版下载"><strong>下载便携版</strong></a> ·
+  <a href="#便携版下载"><strong>Windows 便携版</strong></a> ·
+  <a href="android/README.md"><strong>Android Beta 0.1.0</strong></a> ·
   <a href="#功能">功能</a> ·
   <a href="docs/使用说明.md">使用说明</a> ·
   <a href="#模型训练报告">研究报告</a> ·

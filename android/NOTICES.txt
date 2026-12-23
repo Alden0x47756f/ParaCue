@@ -1,0 +1,26 @@
+ParaCue Android
+Copyright (c) 2026 Alden0x47756f. See ParaCue.LICENSE.
+https://github.com/Alden0x47756f/ParaCue
+
+Model sources and versions
+https://github.com/Alden0x47756f/ParaCue/blob/main/models/manifest.json
+
+SenseVoiceSmall, Alibaba Group / FunAudioLLM (2024-07-17)
+https://huggingface.co/FunAudioLLM/SenseVoiceSmall
+INT8 weights and tokens from k2-fsa/sherpa-onnx. Normalization parameters
+extracted for the Android frontend. FunASR Model Open Source License:
+https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
+
+Silero VAD by Silero Team. See silero.LICENSE.
+CAM++ by 3D-Speaker, Alibaba. See campplus.LICENSE.
+pyannote segmentation 3.0 by CNRS. See pyannote.LICENSE.
+YuNet by Shiqi Yu and SFace from OpenCV Zoo.
+YuNet input fixed to 320 x 320. Removed redundant graph inputs in SFace.
+See yunet.LICENSE and sface.LICENSE.
+
+Py-Feat by the Py-Feat contributors. The user supplies the v2.8 checkpoint.
+The graph uses a fixed input and seven outputs. See py-feat.LICENSE.
+https://github.com/cosanlab/py-feat
+
+ONNX Runtime by Microsoft. See onnxruntime/LICENSE and ThirdPartyNotices.txt.
+Qualcomm QNN runtime. See qnn/LICENSE.pdf.

@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>Analyze facial expressions, tone of voice, and gestures as people speak.</strong><br>
-  Emotion analysis for images, video, and audio on Windows, with offline transcription and speaker diarization.
+  Transcribe and identify speakers offline on Windows, or follow expressions and tone in real time on Android.
 </p>
 
 <p align="center">
@@ -15,7 +15,8 @@
 </p>
 
 <p align="center">
-  <a href="#portable-download"><strong>Download portable version</strong></a> ·
+  <a href="#portable-download"><strong>Windows portable</strong></a> ·
+  <a href="android/README.en.md"><strong>Android Beta 0.1.0</strong></a> ·
   <a href="#features">Features</a> ·
   <a href="docs/使用说明.md">Guide (Chinese)</a> ·
   <a href="#model-training-reports">Research</a> ·
